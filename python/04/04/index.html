@@ -1,0 +1,56 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구구단 퀴즈 · 파이썬 선택 프로젝트</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:32px 20px 64px;font:16px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;color:#333d4b;word-break:keep-all;overflow-wrap:anywhere}
+a{color:#1b64da;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}header{border-bottom:1px solid #e5e8eb;padding-bottom:20px;margin-bottom:24px}small{display:block;color:#1b64da;margin-top:32px;font-weight:700}h1,h2,h3{color:#191f28;line-height:1.4}h1{font-size:28px;margin:4px 0 0}h2{margin:32px 0 12px;font-size:22px}h3{font-size:18px;margin:24px 0 8px}pre{background:#f2f4f6;padding:16px;border-radius:12px;overflow:auto}code{font:15px/1.6 Menlo,monospace}li{margin:8px 0}ol,ul{padding-left:24px}.task{list-style:none;margin-left:-24px}input{accent-color:#0064ff;width:16px;height:16px;vertical-align:middle}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border:1px solid #e5e8eb}th{background:#f2f4f6}label{cursor:pointer}
+</style></head><body><header><a href="../../../">← 파이썬 학생용 교재</a><small>04단원 · 선택 프로젝트</small><h1>구구단 퀴즈</h1></header><main><p>친구가 풀 수 있는 여섯 문제짜리 퀴즈를 만드세요. 친구가 틀리면 그 자리에서 올바른 곱도 알려 주세요.</p>
+<h2>게임 규칙</h2>
+<ol>
+<li>2단을 먼저, 3단을 다음에 냅니다. 각 단에서는 1, 2, 3을 차례로 곱합니다.</li>
+<li>문제를 한 줄 출력하고 정수 답 하나를 입력받습니다.</li>
+<li>맞으면 정답을 출력하고 1점을 더합니다. 틀리면 다시 확인 뒤에 공백 한 칸과 올바른 답을 출력합니다.</li>
+<li>마지막 줄에는 맞힌 수와 전체 문제 수를 4/6처럼 표시합니다.</li>
+</ol>
+<h2>설계하기</h2>
+<ul>
+<li>바깥 반복이 한 번 돌 때 안쪽에서는 몇 문제를 내나요?</li>
+<li>점수를 0으로 만드는 줄은 어디에 두면 좋을까요?</li>
+<li>답을 입력받는 줄은 총 몇 번 실행해야 하나요?</li>
+</ul>
+<h2>시험하기</h2>
+<p>파이썬 편집기에서 실행하세요. 질문이 나올 때마다 숫자 하나를 입력하고 Enter를 누르세요. 아래는 두 번째와 다섯 번째 답만 틀리는 경우입니다.</p>
+<p>입력 순서</p>
+<pre><code class="language-text">2
+5
+6
+3
+7
+9
+</code></pre>
+<p>예상 출력</p>
+<pre><code class="language-text">2 × 1 = ?
+정답
+2 × 2 = ?
+다시 확인 4
+2 × 3 = ?
+정답
+3 × 1 = ?
+정답
+3 × 2 = ?
+다시 확인 6
+3 × 3 = ?
+정답
+4/6
+</code></pre>
+<p>모두 맞히는 경우와 모두 틀리는 경우도 확인하세요. 더 도전하려면 4단까지 늘리고 마지막에 전체 문제 수도 직접 세어 표시하세요.</p>
+<h2>완성 기록</h2>
+<ul>
+<li class="task"><label><input type="checkbox"> 3단에서 곱하는 수가 1로 돌아왔습니다.</label></li>
+<li class="task"><label><input type="checkbox"> 중간에 오답이 있어도 다음 문제가 나왔습니다.</label></li>
+<li class="task"><label><input type="checkbox"> 모든 문제를 맞히면 6/6, 모두 틀리면 0/6이 나왔습니다.</label></li>
+<li class="task"><label><input type="checkbox"> 직접 만든 결과를 시연하고 코드 한 부분을 설명했습니다.</label></li>
+</ul>
+<p>저장한 파일 이름 __________</p>
+<p>처음 예상과 달랐던 결과와 수정한 줄 __________</p>
+<p>친구에게 설명한 반복문의 역할 __________</p>
+</main></body></html>
