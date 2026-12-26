@@ -1,0 +1,292 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리스트</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#191f28;font:16px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}header{background:white;border-bottom:1px solid #e5e8eb;position:sticky;top:0;z-index:1}header div,main{max-width:1180px;margin:auto;padding:16px 24px}header div,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header b{margin-right:auto}main{display:grid;grid-template-columns:236px 1fr;gap:24px;padding-top:32px}article,aside{min-width:0}aside{position:sticky;top:96px;align-self:start}section{background:white;padding:24px;border-radius:10px;border:1px solid #e5e8eb;margin-bottom:16px}h1,h2,p{margin:0 0 12px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px}small,p{color:#4e5968}label,b,summary{font-weight:700}button,select,input{font:inherit;border:0;border-radius:12px;background:#e8f3ff;color:#1b64da;padding:8px 14px;font-weight:600;cursor:pointer}button:hover{filter:brightness(.96)}button.on,.go{background:#3182f6;color:white}aside button{background:transparent;color:#4e5968;width:100%;text-align:left;margin-bottom:4px}aside small{display:block;margin:16px 12px}progress{accent-color:#3182f6;width:115px}pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f4f6;font:16px/1.75 Menlo,monospace;padding:16px;border:0;border-radius:12px;width:100%;margin:8px 0 16px}textarea{background:#191f28;color:white;min-height:156px;resize:vertical;tab-size:4}summary{cursor:pointer;color:#1b64da}details{padding:12px 0;border-top:1px solid #e5e8eb}.pill,mark{background:#e8f3ff;color:#1b64da;border-radius:8px;padding:4px 8px;font-size:14px;font-weight:700}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>*{min-width:0}.warn{color:#e42939}#msg{white-space:pre-wrap;margin-top:12px}#nav{margin-bottom:16px}#task{white-space:pre-wrap}#clock{font-variant-numeric:tabular-nums}button:disabled{opacity:.5}footer{font-size:14px;color:#4e5968;padding:8px} @media(max-width:800px){main,.cols{display:block}main,header div{padding:12px}aside{position:static}aside button{width:auto}section{padding:16px}header progress{display:none}h1{font-size:24px}}
+
+:root{--sea:#086f67;--deep:#203547;--soft:#eaf5f2}
+body{background:#f2f6f5;color:var(--deep);line-height:1.8}
+header{z-index:5}header div,main{max-width:1104px}header div{padding-block:12px}header b:first-child{color:var(--sea);font-size:14px;letter-spacing:1px}#clock{margin:0}
+progress{accent-color:var(--sea)}button,select,input,.pill,mark{background:var(--soft);color:var(--sea);border-radius:10px}button.on,.go{background:var(--sea)}summary,.num,.kicker{color:var(--sea)}
+section{padding:32px;margin-bottom:24px}h1,h2{line-height:1.4;text-wrap:balance}h2{font-size:24px;margin:12px 0 20px}p{margin-bottom:20px}
+textarea,pre{background:#152c39;color:#f2f6f5;border-radius:10px;line-height:1.8}
+#app label+pre,#app #out{background:var(--soft);color:var(--deep)}
+.study main{display:block;padding-top:24px;max-width:1008px}
+.study #side{display:flex;gap:8px;align-items:center;overflow:auto;position:static;padding:0 0 8px;scrollbar-width:thin}
+.study #side button{width:auto;white-space:nowrap;margin:0;font-size:15px}
+.study #side button:last-child{margin-left:auto;background:white;color:var(--sea);border:1px solid #e5e8eb}
+.study #side:empty{display:none}
+.guide{display:flex;gap:20px;overflow:auto;white-space:nowrap;max-width:100%;scrollbar-width:thin}
+.guide button{background:transparent;padding:0;color:var(--sea);font-size:15px}.guide a{color:var(--deep);font-size:15px;text-decoration:none;font-weight:600}
+.guide a:hover{text-decoration:underline}
+html{scroll-padding-top:112px}
+.hero{padding:40px 8px 24px}.hero h1{font-size:clamp(32px,4vw,48px);margin:12px 0 16px;letter-spacing:-.045em}.hero p{font-size:19px;max-width:760px}
+.kicker,.num{font-weight:700;font-size:15px;letter-spacing:.04em}.num{margin-right:16px}
+.read section{padding:36px 40px;font-size:18px;line-height:1.9}.read h2{margin-top:0;font-size:26px}
+.flow{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--sea)}.flow b{flex:1;background:var(--soft);text-align:center;padding:12px 8px;border-radius:10px}
+.sample{border-radius:10px;overflow:hidden;background:#152c39;color:white;margin-bottom:24px}.sample pre{margin:0;padding:20px}.codehead{display:flex;align-items:center;justify-content:space-between;background:#213d4c;padding:8px 16px;font-weight:600;font-size:14px;min-height:52px}.codehead button{padding:4px 12px;color:white;background:#405968}
+.result{background:var(--soft)}.result .codehead{background:var(--sea)}.result pre{background:transparent;color:var(--deep)}
+.note{background:var(--soft);border-left:4px solid var(--sea);padding:16px 20px;margin:20px 0;border-radius:0 10px 10px 0}.caution{background:#fff7e7;border-color:#c17612}
+.read details{padding:16px 0}.read summary{margin-bottom:8px}.read mark{font:600 16px Menlo,monospace}
+#nav{gap:8px}#nav button{min-width:44px}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #3182f6;outline-offset:2px}
+@media(max-width:800px){header div{gap:4px 12px}header b:first-child{font-size:12px}#status{font-size:13px}.guide{width:100%;gap:16px}.guide a{font-size:14px}.study main{padding:12px}.hero{padding:24px 4px 12px}.hero p{font-size:17px}section,.read section{padding:20px 16px;font-size:16px}.read h2,h2{font-size:21px}.flow{flex-direction:column;gap:4px}.flow b{width:100%}.flow span{transform:rotate(90deg)}.sample{margin-bottom:16px}button{padding:8px 12px}.study #side button{font-size:14px}.read mark{font-size:14px}html{scroll-padding-top:132px}}
+@media(max-width:760px){.study #side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.study #side button{margin:0!important;width:100%;padding:8px 4px;text-align:center;white-space:normal;font-size:13px}}
+#helpBox{margin:16px 0}#helpBox details[open]{background:#e8f3ff;padding:12px 16px;border-radius:12px}#helpBox details pre{white-space:pre-wrap;color:#191f28;background:transparent;padding:0;margin:8px 0;font:inherit}#helpBox p{font-size:14px;margin:8px 0}
+@media(max-width:600px){.study #side{display:grid;grid-template-columns:1fr 1fr;gap:4px}.study #side button,.study #side button:last-child{margin:0;width:100%;padding:6px;font-size:14px}}.flow b,#task{overflow-wrap:anywhere}#task{white-space:pre-line}</style>
+<header><div><b>IN-CODING · PYTHON LAB</b><span id="status"></span><progress id="meter"></progress><b id="clock"></b><nav class="guide" id="guide" aria-label="학습 단계"></nav></div></header>
+<main><aside id="side"></aside><article id="app"></article></main><dialog id="report" style="width:min(540px,94vw);border:1px solid #e5e8eb;border-radius:10px"><form method="dialog"><button>닫기</button></form></dialog>
+<script>
+const D={"title": "리스트", "units": [{"t": "생성과 조회", "note": "리스트는 대괄호에 값을 순서대로 담아요.", "reading": {"title": "득점판", "story": "경기 점수를 차례대로 기록해요.", "goal": "두 번째 값을 직접 찾아봐요.", "idea": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "flow": ["a = [13, 3, 7, 2]", "a[1]", "3"], "source": "a = [13, 3, 7, 2]\nprint(a[1])", "output": "3", "heading": "자료를 읽고 결과를 따라가요", "parts": [["시작 자료", "경기 점수를 차례대로 기록해요. 첫 줄에서 자료의 순서를 확인해요."], ["결과 확인", "a[1] 부분이 두 번째 값을 구해요."]], "why": "끝에서 두 번째는 -2로도 읽을 수 있어요.", "mistake": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요.", "question": "첫 칸 번호는?", "options": ["0", "1"], "right": 0, "reason": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "talk": "첫 점수와 마지막 점수가 같아도 칸 수가 줄어들까요?"}, "example": {"p": "처음 두 값의 합을 확인하세요. 실행 후 첫 줄의 값을 바꾸고 다시 실행하세요.", "c": "a = [16, 3, 7, 2]\nprint(a[0] + a[1])", "a": "a = [16, 3, 7, 2]\nprint(a[0] + a[1])", "y": "19", "t": "실행 예시", "e": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다. 처음 두 값의 합을 구하는 마지막 식은 a[0] + a[1]입니다. 실행 결과는 19입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=16), Constant(value=3), Constant(value=7), Constant(value=2)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[BinOp(left=Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=0), ctx=Load()), op=Add(), right=Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=1), ctx=Load()))], keywords=[]))], type_ignores=[])", "ins": [], "h1": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "h2": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요. 먼저 시작 자료에 표시한 뒤 처음 두 값의 합을 찾아보세요.", "h3": "a = [16, 3, 7, 2]\nprint(□)"}, "rows": [{"p": "득점판 자료에서 두 번째 값을 한 줄로 출력하세요. □에 출력할 식을 넣으세요.", "c": "a = [17, 3, 7, 2]\nprint(□)", "a": "a = [17, 3, 7, 2]\nprint(a[1])", "y": "3", "t": "따라 하기 · 빈칸 채우기", "e": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다. 두 번째 값을 구하는 마지막 식은 a[1]입니다. 실행 결과는 3입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=17), Constant(value=3), Constant(value=7), Constant(value=2)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=1), ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "h2": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요. 먼저 시작 자료에 표시한 뒤 두 번째 값을 찾아보세요.", "h3": "a = [17, 3, 7, 2]\nprint(□)  # 두 번째 값"}, {"p": "득점판 자료에서 마지막 값을 한 줄로 출력하세요. 다음 시작 자료를 직접 작성한 뒤 이어서 푸세요.\na = [18, 3, 7, 2]", "c": "", "a": "a = [18, 3, 7, 2]\nprint(a[-1])", "y": "2", "t": "따라 하기 · 직접 작성", "e": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다. 마지막 값을 구하는 마지막 식은 a[-1]입니다. 실행 결과는 2입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=18), Constant(value=3), Constant(value=7), Constant(value=2)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Subscript(value=Name(id='a', ctx=Load()), slice=UnaryOp(op=USub(), operand=Constant(value=1)), ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "h2": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요. 먼저 시작 자료에 표시한 뒤 마지막 값을 찾아보세요.", "h3": "a = [18, 3, 7, 2]\nprint(□)"}, {"p": "먼저 원래 출력을 줄 순서대로 예측하세요. 현재 항목 수가 나옵니다. 시작 자료는 유지하고 처리 방법을 바꾸세요. 득점판 자료에서 첫 값을 한 줄로 출력하세요.", "c": "a = [19, 3, 7, 2]\nprint(len(a))", "a": "a = [19, 3, 7, 2]\nprint(a[0])", "y": "19", "t": "기본 · 예측 후 코드 변경하기", "e": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다. 첫 값을 구하는 마지막 식은 a[0]입니다. 실행 결과는 19입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=19), Constant(value=3), Constant(value=7), Constant(value=2)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=0), ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "h2": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요. 먼저 시작 자료에 표시한 뒤 첫 값을 찾아보세요.", "h3": "a = [19, 3, 7, 2]\nprint(□)", "predict": ["a = [19, 3, 7, 2]\nprint(len(a))", "4"]}, {"p": "현재 세 번째 값이 나옵니다. 잘못된 코드를 고치세요. 득점판 자료에서 항목 수를 한 줄로 출력하세요.", "c": "a = [20, 3, 7, 2]\nprint(a[2])", "a": "a = [20, 3, 7, 2]\nprint(len(a))", "y": "4", "t": "기본 · 코드 고치기", "e": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다. 항목 수를 구하는 마지막 식은 len(a)입니다. 실행 결과는 4입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=20), Constant(value=3), Constant(value=7), Constant(value=2)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Call(func=Name(id='len', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[])], keywords=[]))], type_ignores=[])", "ins": [], "h1": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "h2": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요. 먼저 시작 자료에 표시한 뒤 항목 수를 찾아보세요.", "h3": "a = [20, 3, 7, 2]\nprint(□)"}, {"p": "현재 처음 두 값의 합이 나옵니다. 시작 자료는 유지하고 처리 방법을 바꾸세요. 득점판 자료에서 세 번째 값을 한 줄로 출력하세요.", "c": "a = [21, 3, 7, 2]\nprint(a[0] + a[1])", "a": "a = [21, 3, 7, 2]\nprint(a[2])", "y": "7", "t": "기본 · 코드 변경하기", "e": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다. 세 번째 값을 구하는 마지막 식은 a[2]입니다. 실행 결과는 7입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=21), Constant(value=3), Constant(value=7), Constant(value=2)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=2), ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "h2": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요. 먼저 시작 자료에 표시한 뒤 세 번째 값을 찾아보세요.", "h3": "a = [21, 3, 7, 2]\nprint(□)"}, {"p": "도서관의 요일별 대출 권수 자료에서 처음 두 값의 합을 한 줄로 출력하세요. 주어진 코드 아래에 필요한 처리와 출력을 완성하세요.", "c": "a = [22, 3, 7, 2]\n", "a": "a = [22, 3, 7, 2]\nprint(a[0] + a[1])", "y": "25", "t": "응용 · 새 상황에 맞게 완성하기", "e": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다. 처음 두 값의 합을 구하는 마지막 식은 a[0] + a[1]입니다. 실행 결과는 25입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=22), Constant(value=3), Constant(value=7), Constant(value=2)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[BinOp(left=Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=0), ctx=Load()), op=Add(), right=Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=1), ctx=Load()))], keywords=[]))], type_ignores=[])", "ins": [], "h1": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "h2": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요. 먼저 시작 자료에 표시한 뒤 처음 두 값의 합을 찾아보세요.", "h3": "a = [22, 3, 7, 2]\nprint(□)"}, {"p": "도서관의 요일별 대출 권수 자료에서 첫 값에서 마지막 값을 뺀 차를 한 줄로 출력하세요. 주어진 코드 아래에 필요한 처리와 출력을 완성하세요.", "c": "a = [23, 3, 7, 2]\n", "a": "a = [23, 3, 7, 2]\nprint(a[0] - a[-1])", "y": "21", "t": "응용 · 복합 코드 완성하기", "e": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다. 첫 값에서 마지막 값을 뺀 차를 구하는 마지막 식은 a[0] - a[-1]입니다. 실행 결과는 21입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=23), Constant(value=3), Constant(value=7), Constant(value=2)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[BinOp(left=Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=0), ctx=Load()), op=Sub(), right=Subscript(value=Name(id='a', ctx=Load()), slice=UnaryOp(op=USub(), operand=Constant(value=1)), ctx=Load()))], keywords=[]))], type_ignores=[])", "ins": [], "h1": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "h2": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요. 먼저 시작 자료에 표시한 뒤 첫 값에서 마지막 값을 뺀 차를 찾아보세요.", "h3": "a = [23, 3, 7, 2]\nprint(□)"}, {"p": "도서관의 요일별 대출 권수 자료에서 두 번째와 네 번째 값의 곱을 한 줄로 출력하세요. 주어진 코드 아래에 필요한 처리와 출력을 완성하세요.", "c": "a = [24, 3, 7, 2]\n", "a": "a = [24, 3, 7, 2]\nprint(a[1] * a[3])", "y": "6", "t": "선택 도전 · 코드 완성하기", "e": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다. 두 번째와 네 번째 값의 곱을 구하는 마지막 식은 a[1] * a[3]입니다. 실행 결과는 6입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=24), Constant(value=3), Constant(value=7), Constant(value=2)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[BinOp(left=Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=1), ctx=Load()), op=Mult(), right=Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=3), ctx=Load()))], keywords=[]))], type_ignores=[])", "ins": [], "h1": "리스트는 대괄호에 값을 순서대로 담아요. 위치 번호인 인덱스는 0부터 시작하고 -1은 마지막이에요. len은 항목 수를 셉니다.", "h2": "길이를 인덱스로 쓰면 끝을 한 칸 넘어요. 먼저 시작 자료에 표시한 뒤 두 번째와 네 번째 값의 곱을 찾아보세요.", "h3": "a = [24, 3, 7, 2]\nprint(□)"}]}, {"t": "추가와 삭제", "note": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요.", "reading": {"title": "대기표", "story": "새 손님은 맨 뒤에 서고 취소한 손님은 줄에서 빠져요.", "goal": "9를 끝에 추가한 목록을 직접 찾아봐요.", "idea": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "flow": ["a = [4, 13, 6, 4]", "a", "[4, 13, 6, 4, 9]"], "source": "a = [4, 13, 6, 4]\na.append(9)\nprint(a)", "output": "[4, 13, 6, 4, 9]", "heading": "자료를 읽고 결과를 따라가요", "parts": [["시작 자료", "새 손님은 맨 뒤에 서고 취소한 손님은 줄에서 빠져요. 첫 줄에서 자료의 순서를 확인해요."], ["결과 확인", "a 부분이 9를 끝에 추가한 목록을 구해요."]], "why": "append와 remove는 목록을 바꿔요. 바뀐 목록은 다음 줄에서 출력해요.", "mistake": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요.", "question": "remove에 줄 것은?", "options": ["위치 번호", "지울 값"], "right": 1, "reason": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "talk": "같은 번호가 두 개라면 어느 쪽이 남을까요?"}, "example": {"p": "두 번째를 꺼낸 뒤 남은 목록을 확인하세요. 실행 후 첫 줄의 값을 바꾸고 다시 실행하세요.", "c": "a = [4, 16, 6, 4]\na.pop(1)\nprint(a)", "a": "a = [4, 16, 6, 4]\na.pop(1)\nprint(a)", "y": "[4, 6, 4]", "t": "실행 예시", "e": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요. 두 번째를 꺼낸 뒤 남은 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [4, 6, 4]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=4), Constant(value=16), Constant(value=6), Constant(value=4)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='pop', ctx=Load()), args=[Constant(value=1)], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "h2": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요. 먼저 시작 자료에 표시한 뒤 두 번째를 꺼낸 뒤 남은 목록을 찾아보세요.", "h3": "a = [4, 16, 6, 4]\n□\nprint(a)"}, "rows": [{"p": "대기표 자료에서 9를 끝에 추가한 목록을 한 줄로 출력하세요. □에 자료를 바꾸는 명령을 넣으세요.", "c": "a = [4, 17, 6, 4]\n□\nprint(a)", "a": "a = [4, 17, 6, 4]\na.append(9)\nprint(a)", "y": "[4, 17, 6, 4, 9]", "t": "따라 하기 · 빈칸 채우기", "e": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요. 9를 끝에 추가한 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [4, 17, 6, 4, 9]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=4), Constant(value=17), Constant(value=6), Constant(value=4)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='append', ctx=Load()), args=[Constant(value=9)], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "h2": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요. 먼저 시작 자료에 표시한 뒤 9를 끝에 추가한 목록을 찾아보세요.", "h3": "a = [4, 17, 6, 4]\n□\nprint(a)  # 9를 끝에 추가한 목록"}, {"p": "대기표 자료에서 6을 지운 목록을 한 줄로 출력하세요. 다음 시작 자료를 직접 작성한 뒤 이어서 푸세요.\na = [4, 18, 6, 4]", "c": "", "a": "a = [4, 18, 6, 4]\na.remove(6)\nprint(a)", "y": "[4, 18, 4]", "t": "따라 하기 · 직접 작성", "e": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요. 6을 지운 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [4, 18, 4]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=4), Constant(value=18), Constant(value=6), Constant(value=4)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='remove', ctx=Load()), args=[Constant(value=6)], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "h2": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요. 먼저 시작 자료에 표시한 뒤 6을 지운 목록을 찾아보세요.", "h3": "a = [4, 18, 6, 4]\n□\nprint(a)"}, {"p": "먼저 원래 출력을 줄 순서대로 예측하세요. 현재 맨 앞을 꺼낸 뒤 남은 목록이 나옵니다. 시작 자료는 유지하고 처리 방법을 바꾸세요. 대기표 자료에서 맨 뒤를 꺼낸 뒤 남은 목록을 한 줄로 출력하세요.", "c": "a = [4, 19, 6, 4]\na.pop(0)\nprint(a)", "a": "a = [4, 19, 6, 4]\na.pop()\nprint(a)", "y": "[4, 19, 6]", "t": "기본 · 예측 후 코드 변경하기", "e": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요. 맨 뒤를 꺼낸 뒤 남은 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [4, 19, 6]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=4), Constant(value=19), Constant(value=6), Constant(value=4)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='pop', ctx=Load()), args=[], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "h2": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요. 먼저 시작 자료에 표시한 뒤 맨 뒤를 꺼낸 뒤 남은 목록을 찾아보세요.", "h3": "a = [4, 19, 6, 4]\n□\nprint(a)", "predict": ["a = [4, 19, 6, 4]\na.pop(0)\nprint(a)", "[19, 6, 4]"]}, {"p": "현재 9를 끝에 추가한 목록이 나옵니다. 잘못된 코드를 고치세요. 대기표 자료에서 맨 앞을 꺼낸 뒤 남은 목록을 한 줄로 출력하세요.", "c": "a = [4, 20, 6, 4]\na.append(9)\nprint(a)", "a": "a = [4, 20, 6, 4]\na.pop(0)\nprint(a)", "y": "[20, 6, 4]", "t": "기본 · 코드 고치기", "e": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요. 맨 앞을 꺼낸 뒤 남은 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [20, 6, 4]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=4), Constant(value=20), Constant(value=6), Constant(value=4)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='pop', ctx=Load()), args=[Constant(value=0)], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "h2": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요. 먼저 시작 자료에 표시한 뒤 맨 앞을 꺼낸 뒤 남은 목록을 찾아보세요.", "h3": "a = [4, 20, 6, 4]\n□\nprint(a)"}, {"p": "현재 두 번째를 꺼낸 뒤 남은 목록이 나옵니다. 시작 자료는 유지하고 처리 방법을 바꾸세요. 대기표 자료에서 첫 4를 지운 목록을 한 줄로 출력하세요.", "c": "a = [4, 21, 6, 4]\na.pop(1)\nprint(a)", "a": "a = [4, 21, 6, 4]\na.remove(4)\nprint(a)", "y": "[21, 6, 4]", "t": "기본 · 코드 변경하기", "e": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요. 첫 4를 지운 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [21, 6, 4]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=4), Constant(value=21), Constant(value=6), Constant(value=4)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='remove', ctx=Load()), args=[Constant(value=4)], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "h2": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요. 먼저 시작 자료에 표시한 뒤 첫 4를 지운 목록을 찾아보세요.", "h3": "a = [4, 21, 6, 4]\n□\nprint(a)"}, {"p": "놀이공원 탑승 순번 자료에서 두 번째를 꺼낸 뒤 남은 목록을 한 줄로 출력하세요. 주어진 코드 아래에 필요한 처리와 출력을 완성하세요.", "c": "a = [4, 22, 6, 4]\n", "a": "a = [4, 22, 6, 4]\na.pop(1)\nprint(a)", "y": "[4, 6, 4]", "t": "응용 · 새 상황에 맞게 완성하기", "e": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요. 두 번째를 꺼낸 뒤 남은 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [4, 6, 4]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=4), Constant(value=22), Constant(value=6), Constant(value=4)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='pop', ctx=Load()), args=[Constant(value=1)], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "h2": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요. 먼저 시작 자료에 표시한 뒤 두 번째를 꺼낸 뒤 남은 목록을 찾아보세요.", "h3": "a = [4, 22, 6, 4]\n□\nprint(a)"}, {"p": "놀이공원 탑승 순번 자료에서 8을 추가하고 6을 지운 목록을 한 줄로 출력하세요. 주어진 코드 아래에 필요한 처리와 출력을 완성하세요.", "c": "a = [4, 23, 6, 4]\n", "a": "a = [4, 23, 6, 4]\na.append(8)\na.remove(6)\nprint(a)", "y": "[4, 23, 4, 8]", "t": "응용 · 복합 코드 완성하기", "e": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요. 8을 추가하고 6을 지운 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [4, 23, 4, 8]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=4), Constant(value=23), Constant(value=6), Constant(value=4)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='append', ctx=Load()), args=[Constant(value=8)], keywords=[])), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='remove', ctx=Load()), args=[Constant(value=6)], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "h2": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요. 먼저 시작 자료에 표시한 뒤 8을 추가하고 6을 지운 목록을 찾아보세요.", "h3": "a = [4, 23, 6, 4]\n□\nprint(a)"}, {"p": "놀이공원 탑승 순번 자료에서 첫 값을 뒤에 추가한 뒤 첫 칸을 지운 목록을 한 줄로 출력하세요. 주어진 코드 아래에 필요한 처리와 출력을 완성하세요.", "c": "a = [4, 24, 6, 4]\n", "a": "a = [4, 24, 6, 4]\na.append(a[0])\na.pop(0)\nprint(a)", "y": "[24, 6, 4, 4]", "t": "선택 도전 · 코드 완성하기", "e": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요. 첫 값을 뒤에 추가한 뒤 첫 칸을 지운 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [24, 6, 4, 4]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=4), Constant(value=24), Constant(value=6), Constant(value=4)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='append', ctx=Load()), args=[Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=0), ctx=Load())], keywords=[])), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='pop', ctx=Load()), args=[Constant(value=0)], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "append는 끝에 추가하고 remove는 같은 값 중 첫 항목을 지워요. pop은 지정한 위치를 꺼내며 위치를 생략하면 마지막을 꺼내요.", "h2": "삭제하면 뒤에 있던 항목의 번호도 바뀌어요. 먼저 시작 자료에 표시한 뒤 첫 값을 뒤에 추가한 뒤 첫 칸을 지운 목록을 찾아보세요.", "h3": "a = [4, 24, 6, 4]\n□\nprint(a)"}]}, {"t": "정렬과 검색", "note": "sort()는 원래 리스트를 작은 값부터 정렬해요.", "reading": {"title": "달리기 기록", "story": "완주 시간을 짧은 순서로 정리해요.", "goal": "5의 첫 위치를 직접 찾아봐요.", "idea": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "flow": ["a = [8, 13, 5, 8, 3]", "a.index(5)", "2"], "source": "a = [8, 13, 5, 8, 3]\nprint(a.index(5))", "output": "2", "heading": "자료를 읽고 결과를 따라가요", "parts": [["시작 자료", "완주 시간을 짧은 순서로 정리해요. 첫 줄에서 자료의 순서를 확인해요."], ["결과 확인", "a.index(5) 부분이 5의 첫 위치를 구해요."]], "why": "최솟값은 정렬한 뒤 첫 칸에 있어요.", "mistake": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요.", "question": "index가 찾는 위치는?", "options": ["처음", "마지막"], "right": 0, "reason": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "talk": "정렬 전후에 위치와 등장 횟수 중 무엇이 바뀔까요?"}, "example": {"p": "정렬한 뒤 두 번째 값을 확인하세요. 실행 후 첫 줄의 값을 바꾸고 다시 실행하세요.", "c": "a = [8, 16, 5, 8, 3]\na.sort()\nprint(a[1])", "a": "a = [8, 16, 5, 8, 3]\na.sort()\nprint(a[1])", "y": "5", "t": "실행 예시", "e": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다. 정렬한 뒤 두 번째 값을 구하는 마지막 식은 a[1]입니다. 실행 결과는 5입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=8), Constant(value=16), Constant(value=5), Constant(value=8), Constant(value=3)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='sort', ctx=Load()), args=[], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=1), ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "h2": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요. 먼저 시작 자료에 표시한 뒤 정렬한 뒤 두 번째 값을 찾아보세요.", "h3": "a = [8, 16, 5, 8, 3]\n□\nprint(a[1])"}, "rows": [{"p": "달리기 기록 자료에서 5의 첫 위치를 한 줄로 출력하세요. □에 출력할 식을 넣으세요.", "c": "a = [8, 17, 5, 8, 3]\nprint(□)", "a": "a = [8, 17, 5, 8, 3]\nprint(a.index(5))", "y": "2", "t": "따라 하기 · 빈칸 채우기", "e": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다. 5의 첫 위치를 구하는 마지막 식은 a.index(5)입니다. 실행 결과는 2입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=8), Constant(value=17), Constant(value=5), Constant(value=8), Constant(value=3)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='index', ctx=Load()), args=[Constant(value=5)], keywords=[])], keywords=[]))], type_ignores=[])", "ins": [], "h1": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "h2": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요. 먼저 시작 자료에 표시한 뒤 5의 첫 위치를 찾아보세요.", "h3": "a = [8, 17, 5, 8, 3]\nprint(□)  # 5의 첫 위치"}, {"p": "달리기 기록 자료에서 8의 등장 횟수를 한 줄로 출력하세요. 다음 시작 자료를 직접 작성한 뒤 이어서 푸세요.\na = [8, 18, 5, 8, 3]", "c": "", "a": "a = [8, 18, 5, 8, 3]\nprint(a.count(8))", "y": "2", "t": "따라 하기 · 직접 작성", "e": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다. 8의 등장 횟수를 구하는 마지막 식은 a.count(8)입니다. 실행 결과는 2입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=8), Constant(value=18), Constant(value=5), Constant(value=8), Constant(value=3)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='count', ctx=Load()), args=[Constant(value=8)], keywords=[])], keywords=[]))], type_ignores=[])", "ins": [], "h1": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "h2": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요. 먼저 시작 자료에 표시한 뒤 8의 등장 횟수를 찾아보세요.", "h3": "a = [8, 18, 5, 8, 3]\nprint(□)"}, {"p": "먼저 원래 출력을 줄 순서대로 예측하세요. 현재 오름차순으로 정렬한 목록이 나옵니다. 시작 자료는 유지하고 처리 방법을 바꾸세요. 달리기 기록 자료에서 4의 포함 여부를 한 줄로 출력하세요.", "c": "a = [8, 19, 5, 8, 3]\na.sort()\nprint(a)", "a": "a = [8, 19, 5, 8, 3]\nprint(4 in a)", "y": "False", "t": "기본 · 예측 후 코드 변경하기", "e": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다. 4의 포함 여부를 구하는 마지막 식은 4 in a입니다. 실행 결과는 False입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=8), Constant(value=19), Constant(value=5), Constant(value=8), Constant(value=3)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Compare(left=Constant(value=4), ops=[In()], comparators=[Name(id='a', ctx=Load())])], keywords=[]))], type_ignores=[])", "ins": [], "h1": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "h2": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요. 먼저 시작 자료에 표시한 뒤 4의 포함 여부를 찾아보세요.", "h3": "a = [8, 19, 5, 8, 3]\nprint(□)", "predict": ["a = [8, 19, 5, 8, 3]\na.sort()\nprint(a)", "[3, 5, 8, 8, 19]"]}, {"p": "현재 3의 첫 위치가 나옵니다. 잘못된 코드를 고치세요. 달리기 기록 자료에서 오름차순으로 정렬한 목록을 한 줄로 출력하세요.", "c": "a = [8, 20, 5, 8, 3]\nprint(a.index(3))", "a": "a = [8, 20, 5, 8, 3]\na.sort()\nprint(a)", "y": "[3, 5, 8, 8, 20]", "t": "기본 · 코드 고치기", "e": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다. 오름차순으로 정렬한 목록을 구하는 마지막 식은 a입니다. 실행 결과는 [3, 5, 8, 8, 20]입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=8), Constant(value=20), Constant(value=5), Constant(value=8), Constant(value=3)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='sort', ctx=Load()), args=[], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='a', ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "h2": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요. 먼저 시작 자료에 표시한 뒤 오름차순으로 정렬한 목록을 찾아보세요.", "h3": "a = [8, 20, 5, 8, 3]\n□\nprint(a)"}, {"p": "현재 정렬한 뒤 두 번째 값이 나옵니다. 시작 자료는 유지하고 처리 방법을 바꾸세요. 달리기 기록 자료에서 3의 첫 위치를 한 줄로 출력하세요.", "c": "a = [8, 21, 5, 8, 3]\na.sort()\nprint(a[1])", "a": "a = [8, 21, 5, 8, 3]\nprint(a.index(3))", "y": "4", "t": "기본 · 코드 변경하기", "e": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다. 3의 첫 위치를 구하는 마지막 식은 a.index(3)입니다. 실행 결과는 4입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=8), Constant(value=21), Constant(value=5), Constant(value=8), Constant(value=3)], ctx=Load())), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='index', ctx=Load()), args=[Constant(value=3)], keywords=[])], keywords=[]))], type_ignores=[])", "ins": [], "h1": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "h2": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요. 먼저 시작 자료에 표시한 뒤 3의 첫 위치를 찾아보세요.", "h3": "a = [8, 21, 5, 8, 3]\nprint(□)"}, {"p": "게임 완주 시간 자료에서 정렬한 뒤 두 번째 값을 한 줄로 출력하세요. 주어진 코드 아래에 필요한 처리와 출력을 완성하세요.", "c": "a = [8, 22, 5, 8, 3]\n", "a": "a = [8, 22, 5, 8, 3]\na.sort()\nprint(a[1])", "y": "5", "t": "응용 · 새 상황에 맞게 완성하기", "e": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다. 정렬한 뒤 두 번째 값을 구하는 마지막 식은 a[1]입니다. 실행 결과는 5입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=8), Constant(value=22), Constant(value=5), Constant(value=8), Constant(value=3)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='sort', ctx=Load()), args=[], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=1), ctx=Load())], keywords=[]))], type_ignores=[])", "ins": [], "h1": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "h2": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요. 먼저 시작 자료에 표시한 뒤 정렬한 뒤 두 번째 값을 찾아보세요.", "h3": "a = [8, 22, 5, 8, 3]\n□\nprint(a[1])"}, {"p": "게임 완주 시간 자료에서 정렬한 뒤 8의 첫 위치를 한 줄로 출력하세요. 주어진 코드 아래에 필요한 처리와 출력을 완성하세요.", "c": "a = [8, 23, 5, 8, 3]\n", "a": "a = [8, 23, 5, 8, 3]\na.sort()\nprint(a.index(8))", "y": "2", "t": "응용 · 복합 코드 완성하기", "e": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다. 정렬한 뒤 8의 첫 위치를 구하는 마지막 식은 a.index(8)입니다. 실행 결과는 2입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=8), Constant(value=23), Constant(value=5), Constant(value=8), Constant(value=3)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='sort', ctx=Load()), args=[], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='index', ctx=Load()), args=[Constant(value=8)], keywords=[])], keywords=[]))], type_ignores=[])", "ins": [], "h1": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "h2": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요. 먼저 시작 자료에 표시한 뒤 정렬한 뒤 8의 첫 위치를 찾아보세요.", "h3": "a = [8, 23, 5, 8, 3]\n□\nprint(a.index(8))"}, {"p": "게임 완주 시간 자료에서 정렬로 구한 최댓값과 최솟값의 차를 한 줄로 출력하세요. 주어진 코드 아래에 필요한 처리와 출력을 완성하세요.", "c": "a = [8, 24, 5, 8, 3]\n", "a": "a = [8, 24, 5, 8, 3]\na.sort()\nprint(a[-1] - a[0])", "y": "21", "t": "선택 도전 · 코드 완성하기", "e": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다. 정렬로 구한 최댓값과 최솟값의 차를 구하는 마지막 식은 a[-1] - a[0]입니다. 실행 결과는 21입니다.", "sig": "Module(body=[Assign(targets=[Name(id='a', ctx=Store())], value=List(elts=[Constant(value=8), Constant(value=24), Constant(value=5), Constant(value=8), Constant(value=3)], ctx=Load())), Expr(value=Call(func=Attribute(value=Name(id='a', ctx=Load()), attr='sort', ctx=Load()), args=[], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[BinOp(left=Subscript(value=Name(id='a', ctx=Load()), slice=UnaryOp(op=USub(), operand=Constant(value=1)), ctx=Load()), op=Sub(), right=Subscript(value=Name(id='a', ctx=Load()), slice=Constant(value=0), ctx=Load()))], keywords=[]))], type_ignores=[])", "ins": [], "h1": "sort()는 원래 리스트를 작은 값부터 정렬해요. in은 포함 여부를 True 또는 False로 알려 주고 index는 처음 찾은 위치를 돌려줘요. count는 등장 횟수를 셉니다.", "h2": "없는 값을 index로 찾으면 오류가 나요. 먼저 in으로 확인하세요. 먼저 시작 자료에 표시한 뒤 정렬로 구한 최댓값과 최솟값의 차를 찾아보세요.", "h3": "a = [8, 24, 5, 8, 3]\n□\nprint(a[-1] - a[0])"}]}], "exam": false}, E=D.exam,$=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let u=0,j=E?0:-2,answers={},done={},sent=false,timer,anim,worker,serial=0,queue={},started=false
+const engine=()=>{
+let lib
+onmessage=async({data:{id,c,inputs}})=>{
+try{
+if(!lib){const url='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';importScripts(url+'pyodide.js');lib=loadPyodide({indexURL:url})}
+const py=await lib
+py.globals.set('src',c);py.globals.set('raw',JSON.stringify(inputs))
+let lines=JSON.parse(py.runPython(`
+import ast,json
+def trace(src,inputs):
+    env={}
+    out=[]
+    data=iter(inputs)
+    tree=ast.parse(src)
+    if not tree.body or len(src)>1800:raise ValueError("코드를 1~1800자로 작성하세요.")
+    for n in ast.walk(tree):
+        if not isinstance(n,(ast.List,ast.Tuple,ast.Set,ast.Dict,ast.BitOr,ast.BitAnd,ast.Attribute,ast.For,ast.While,ast.Break,ast.Continue,ast.AugAssign,ast.If,ast.Compare,ast.cmpop,ast.BoolOp,ast.And,ast.Or,ast.Not,ast.Module,ast.Assign,ast.Expr,ast.Name,ast.Store,ast.Load,ast.Call,ast.Constant,ast.BinOp,ast.Add,ast.Sub,ast.Mult,ast.Div,ast.FloorDiv,ast.Mod,ast.UnaryOp,ast.USub,ast.UAdd,ast.Subscript,ast.Slice,ast.JoinedStr,ast.FormattedValue)):
+            raise ValueError("이번 단원에서 배운 자료구조과 앞서 배운 명령으로 작성하세요.")
+        if isinstance(n,ast.Attribute) and n.attr not in ('append','remove','pop','sort','index','count','add','discard','get'):raise ValueError("배운 자료구조의 기능을 사용하세요.")
+        if isinstance(n,ast.Call) and not isinstance(n.func,ast.Attribute) and (not isinstance(n.func,ast.Name) or n.func.id not in ('print','input','int','float','str','range','len','set')):raise ValueError("배운 명령을 사용하세요.")
+        if isinstance(n,ast.FormattedValue) and n.format_spec:raise ValueError("중괄호에는 이름이나 식만 적으세요.")
+    sig=ast.dump(tree)
+    vals=[]
+    def snap(num,flag=None):
+        if len(out)>=1200:raise ValueError("실행이 1200단계를 넘었어요. 종료 조건과 변수 갱신, continue 위치를 확인하세요. 입력이 크면 줄여 보세요.")
+        if any(len(str(v))>1500 for v in env.values()):raise ValueError("한 변수의 값이 너무 깁니다.")
+        out.append([num,vals[:],None,[k+' = '+repr(v) for k,v in env.items()]+([] if flag is None else ['조건 → '+str(bool(flag))])])
+        vals.clear()
+        return flag
+    def mark(n):
+        return ast.Expr(ast.Call(ast.Name('_snap',ast.Load()),[ast.Constant(n.lineno)],[]))
+    def decorate(block):
+        seq=[]
+        for n in block:
+            if isinstance(n,(ast.While,ast.If,ast.For)):
+                n.body=decorate(n.body)
+                n.orelse=decorate(n.orelse)
+                if isinstance(n,ast.For):n.body.insert(0,mark(n))
+                else:n.test=ast.Call(ast.Name('_snap',ast.Load()),[ast.Constant(n.lineno),n.test],[])
+                seq.append(n)
+            elif isinstance(n,(ast.Break,ast.Continue)):seq.extend([mark(n),n])
+            else:seq.extend([n,mark(n)])
+        return seq
+    if any(isinstance(n,ast.Name) and n.id=='_snap' for n in ast.walk(tree)):raise ValueError("다른 변수 이름을 쓰세요.")
+    tree.body=decorate(tree.body)
+    g={'__builtins__':{},'_snap':snap,'len':len,'set':set,'range':range,'print':lambda v:vals.append(str(v)),'input':lambda:next(data),'int':int,'str':str,'float':float}
+    try:exec(compile(ast.fix_missing_locations(tree),'lesson','exec'),g,env)
+    except SyntaxError:raise
+    except Exception as ex:
+        if isinstance(ex,ValueError) and str(ex).startswith(('실행이','한 변수')):raise
+        raise ValueError({KeyError:"키가 있는지 확인하세요.",NameError:"변수 이름과 시작값을 확인하세요.",IndexError:"항목 위치가 범위를 벗어났어요.",ValueError:"range의 간격은 0이 될 수 없어요. 입력한 숫자 형식도 확인하세요.",TypeError:"반복 대상과 숫자 자료형을 확인하세요.",StopIteration:"입력 줄이 부족해요.",ZeroDivisionError:"0으로 나눌 수 없어요."}.get(type(ex),"식과 반복 범위를 확인하세요."))
+    return [out,sig]
+def result(src,raw):
+    try:return json.dumps(trace(src,json.loads(raw)))
+    except SyntaxError as ex:raise ValueError(str(ex.lineno)+"행 · 들여쓰기, 따옴표, 괄호, 콜론(:), 비교 기호와 빈칸을 확인하세요.")
+result(src,raw)`))
+postMessage({id,lines:lines[0],sig:lines[1]})
+
+}catch(e){
+ const m=Array.from(String(e).matchAll(/\nValueError: ([^\n]*)/g)).pop()
+ postMessage(m?{id,error:m[1]}:{id,infra:true,error:'실행기를 준비하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.'})
+}
+}}
+function run(c,inputs=[]){return new Promise(resolve=>{
+ const fail=()=>{worker?.terminate();worker=null;Object.values(queue).forEach(f=>f({infra:true,error:'실행 환경을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.'}))}
+ const id=++serial,tm=setTimeout(fail,60000)
+ queue[id]=d=>{clearTimeout(tm);delete queue[id];resolve(d)}
+ try{
+ if(!worker){
+ const url=URL.createObjectURL(new Blob(['('+engine.toString()+')()'],{type:'text/javascript'}))
+ const w=worker=new Worker(url);URL.revokeObjectURL(url)
+ w.onerror=w.onmessageerror=()=>{if(worker===w)fail()}
+ w.onmessage=({data:d})=>{if(worker!==w)return;if(d.infra)fail();else queue[d.id]?.(d)}
+ }
+ worker.postMessage({id,c,inputs})
+ }catch{fail()}
+})}
+const key=()=>u+'-'+j, item=()=>E?D.items[j]:j<0?D.units[u].example:D.units[u].rows[j], initial=x=>E&&x.t<2?'':x.c
+function progress(){
+const n=E?Object.values(answers).filter(s=>s.trim()).length:Object.keys(done).filter(k=>!k.endsWith('-7')).length
+$('meter').max=E?10:21;$('meter').value=n;$('status').textContent=E?'답안 '+n+' / 10':(n===21?D.title+' 배지 획득':'레벨 '+(1+Math.floor(n/7)))+' · 필수 '+n+' / 21'
+}
+function go(a,b){if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}u=a;j=b;render();scrollTo(0,0)}
+function pick(i){
+ const r=D.units[u].reading,ok=i===r.right
+ $('feedback').textContent=(ok?'맞아요. ':'다시 생각해 보세요. ')+r.reason
+ $('choices').querySelectorAll('button').forEach((b,k)=>b.className=k===i?'on':'')
+}
+async function copySample(btn){
+ const src=D.units[u].reading.source
+ try{await navigator.clipboard.writeText(src);btn.textContent='복사 완료'}
+ catch{const r=document.createRange();r.selectNodeContents(btn.closest('.sample').querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='선택됨 · 직접 복사'}
+}
+function preview(l){
+ const r=l.reading
+ const flow=r.flow
+ $('app').innerHTML=`<div class="read"><div class="hero" id="intro"><div class="kicker">${D.title}　/　0${u+1}　${l.t}　·　미리 읽기 약 3분</div><h1>${esc(r.title)}</h1><p>${esc(r.story)}</p></div>
+ <section><h2><span class="num">01</span>오늘 배울 내용</h2><div class="note"><b>목표　</b>${esc(r.goal)}</div>${r.idea}
+ <div class="flow">${flow.map(v=>'<b>'+esc(v)+'</b>').join('<span>→</span>')}</div></section>
+ <section id="explain"><h2><span class="num">02</span>${esc(r.heading)}</h2>
+ <div class="cols"><div class="sample"><div class="codehead">파이썬 코드<button onclick="copySample(this)">복사</button></div><pre>${esc(r.source)}</pre></div><div class="sample result"><div class="codehead">실행 결과</div><pre>${esc(r.output)}</pre></div></div>
+ ${r.parts.map(([a,b])=>`<p><mark>${esc(a)}</mark>　${esc(b)}</p>`).join('')}
+ <details open><summary>조금 더 알아보기</summary>${esc(r.why)}</details><div class="note caution"><b>자주 하는 실수</b><br>${esc(r.mistake)}</div></section>
+ <section id="quiz"><h2><span class="num">03</span>스스로 확인하기</h2><p>${esc(r.question)}</p><div class="bar" id="choices">${r.options.map((a,i)=>`<button onclick="pick(${i})">${esc(a)}</button>`).join('')}</div><p id="feedback" role="status"></p><small>점수에 포함되지 않아요.</small>
+ <div class="note"><b>선생님과 이야기해 봐요</b><br>${esc(r.talk)}</div>
+ <div class="bar"><button class="go" onclick="go(u,-1)">예시 실행하러 가기 →</button><button onclick="go(u,0)">실습 1로 이동</button></div></section></div>`
+}
+const logs={}
+function record(k=key()){return logs[k]??={tries:0,h:0,wrong:0}}
+function predict(){
+ const r=record(),x=item()
+ r.guess=$('guess').value
+ $('guessmsg').textContent=r.guess.trimEnd()===x.predict[1]?'맞아요. 아래 문제에도 적용해 보세요.':'다시 생각해 보세요. '+x.h1
+}
+function report(){
+ const box=$('report')
+ box.innerHTML='<h2>선생님과 함께 보는 학습 기록</h2><p>실행과 채점으로 답을 확인한 횟수와 처음 맞힐 때까지 사용한 도움을 표시해요. 채점 후 열어 본 풀이도 따로 표시해요. 새로고침하면 기록이 사라져요.</p>'+D.units.map((l,a)=>{
+ const help=[]
+ const rows=l.rows.map((x,b)=>{
+ const k=a+'-'+b,r=logs[k]||{},state=r.pass||(r.pending?'선생님 확인':r.tries?'다시 도전':'미채점')
+ if(r.wrong||r.pending||r.pass&&r.pass!=='스스로 해결')help.push(b+1)
+ return '<p><button onclick="document.querySelector(&quot;dialog&quot;).close();go('+a+','+b+')">'+(b+1)+'번</button> '+state+' · 채점 '+(r.tries||0)+'회 · '+(r.h?'힌트 '+r.h+'단계':'힌트 없음')+(r.seen?' · 풀이 열람':'')+'</p>'
+ }).join('')
+ return '<h3>'+l.t+'</h3>함께 짚어 볼 문제 '+(help.join(', ')||'없음')+rows
+ }).join('')+'<button onclick="document.querySelector(`dialog`).close()">닫기</button>'
+ box.showModal()
+}
+function showHelp(){
+ const r=record(),x=item(),box=$('helpBox'),limit=r.pass?4:r.limit||0
+ const opened=Array.from(box.querySelectorAll('details'),el=>el.open)
+ const titles=['힌트 1 · 개념','힌트 2 · 풀이 순서','힌트 3 · 코드 뼈대','풀이 예시 확인']
+ const guide=r.pass?'완료한 문제예요. 원하면 풀이 예시를 확인하세요.':limit===4?'풀이 예시를 열어 내 코드와 비교해 보세요.':limit?'힌트 '+limit+'까지 공개됐어요.':'실행이나 채점을 눌러 답이 틀리면 힌트가 하나씩 펼쳐져요.'
+ box.innerHTML='<p role="status">'+guide+'</p>'+titles.map((name,i)=>i>=limit?'<div style="border-top:1px solid #e5e8eb;padding:12px 0;color:#6b7684">'+name+' · 잠김</div>':'<details><summary>'+name+'</summary><pre>'+esc([x.h1,x.h2,x.h3,x.a][i])+'</pre>'+(i===3?esc(x.e):'')+'</details>').join('')
+ box.querySelectorAll('details').forEach((el,i)=>{
+ el.open=!!opened[i]
+ el.querySelector('summary').onclick=()=>{
+ if(el.open)return
+ if(i===3)r.seen=true
+ else r.h=Math.max(r.h,i+1)
+ }
+ })
+}
+function updateHelp(err){
+ const r=record(),msg=$('msg')
+ const needsHelp=!!err
+ if(needsHelp)r.limit=Math.min(4,(r.limit||0)+1)
+ showHelp()
+ const n=needsHelp?r.limit:r.pass?4:0
+ if(!n)return
+ const el=$('helpBox').querySelectorAll('details')[n-1]
+ if(n<4){
+ el.open=true
+ r.h=Math.max(r.h,n)
+ msg.textContent+=' 힌트 '+n+'을 펼쳤어요.'
+ requestAnimationFrame(()=>{if(el.isConnected)el.querySelector('pre').scrollIntoView({block:'center'})})
+ }else{
+ const btn=document.createElement('button')
+ btn.className='go'
+ btn.textContent='풀이 예시 보기'
+ btn.onclick=()=>{
+ if(!el.open)el.querySelector('summary').click()
+ el.scrollIntoView({block:'center'})
+ }
+ msg.append(document.createElement('br'),btn)
+ }
+}
+function render(){
+clearInterval(anim);progress()
+let x=item(),l=E?null:D.units[u],can=!E||x.t>=2
+$('side').innerHTML=E?'<small>단원 평가 · 100점</small><button onclick="submitExam()" class="go">평가 제출</button>':'<button onclick="report()">학습 기록</button><small>05　자료구조</small>'+D.units.map((s,i)=>`<button class="${u===i?'on':''}" onclick="go(${i},-2)">0${i+1}　${s.t}</button>`).join('')+'<small>미리 읽기 → 예시 → 따라 하기 → 기본 → 응용<br>도전 문제는 선택입니다.</small>'
+if(!E){
+ document.body.classList.add('study')
+ $('side').innerHTML=D.units.map((s,i)=>`<button class="${u===i?'on':''}" onclick="go(${i},-2)">0${i+1}　${s.t}</button>`).join('')+'<button onclick="report()">학습 기록</button>'
+ $('guide').innerHTML=(j===-2?'<a href="#intro">개념</a><a href="#explain">코드 읽기</a><a href="#quiz">확인 질문</a>':'<button onclick="go(u,-2)">개념 읽기</button>')+'<button onclick="go(u,-1)">예시</button><button onclick="go(u,0)">실습</button>'
+
+}
+if(!E&&j===-2)return preview(l)
+$('app').innerHTML=`<h1>${E?D.title:l.t}</h1>`+ (E?'':`<div class="bar" style="margin-bottom:16px"><button onclick="go(u,-2)">← 미리 읽기</button><small>${l.note}</small></div>`)+
+`<div class="bar" id="nav">${E?'':`<button class="${j<0?'on':''}" onclick="go(u,-1)">예시</button>`}${(E?D.items:l.rows).map((_,i)=>`<button class="${i===j?'on':''}" onclick="go(u,${i})">${i+1}${E?(answers['0-'+i]?.trim()?' ·':''):(done[u+'-'+i]?' 완료':'')}</button>`).join('')}</div>
+${x.predict?'<section><h2>먼저 결과를 예측해 보세요</h2><pre>'+esc(x.predict[0])+'</pre><label for="guess">실행하면 어떤 결과가 나올까요?</label><textarea id="guess" style="height:84px"></textarea><button onclick="predict()">예측 확인</button><p role="status" id="guessmsg"></p></section>':''}
+<section><span class="pill">${E?['개념 확인','실행 결과 예측','빈칸 채우기','오류 수정','전체 코드 작성'][x.t]+' · 10점':x.t}</span><h2 id="task">${esc(x.p)}</h2>
+${E?(x.t===1?'<pre>'+esc(x.c)+'</pre>':x.t===0?'번호 1 또는 2를 적으세요.':''):(j<0?'<label>예상 출력</label><pre>':'<label>목표 출력 · 문제에서 요구한 방법을 사용하세요</label><pre>')+esc(x.y)+'</pre>'}
+${can&&x.ins.length?'<label>입력할 값<textarea id="stdin" style="min-height:64px;height:76px" '+(E?'readonly':'')+'>'+esc(x.ins.join('\n'))+'</textarea></label>':''}<label for="edit">${can?'파이썬 코드':'답안'}</label><textarea spellcheck="false" id="edit"></textarea>
+<div class="bar">${can?'<button class="go" onclick="execute(false)">실행</button>':''}
+${E||j<0?'':'<button onclick="execute(true)">채점</button>'}${E?'':'<button onclick="copyCode()">복사</button><button onclick="downloadCode()">.py 저장</button>'}
+<button onclick="resetCode()">초기화</button><button onclick="nextTask()">${j<0?"실습 1 시작 →":j===(E?9:7)&& (E||u===2)?(E?'제출 확인':'처음으로'):'다음 →'}</button></div>
+<div id="msg" role="status"></div>${E||j<0?'':'<div id="helpBox"></div>'}<div id="trace"></div></section>`+
+'<footer>'+(!E&&x.ins.length?'채점할 때는 문제에 주어진 입력값을 사용해요. ':'')+'다른 풀이도 선생님과 확인할 수 있어요. 첫 실행은 인터넷 연결이 필요합니다. 새로고침하면 이 창의 기록이 지워집니다.</footer>'
+if(!E&&j>=0){if(x.predict)$('guess').value=record().guess||'';showHelp()}
+$('edit').value=answers[key()]??initial(x)
+$('edit').oninput=()=>{answers[key()]=$('edit').value;clearInterval(anim);$('msg').textContent='';$('trace').innerHTML='';progress()}
+}
+function nextTask(){if(E&&j===9)return submitExam();let last=j===(E?9:7);go(last?(u+1)%3:u,last?-2:j+1)}
+function resetCode(){ $('edit').value=initial(item());$('edit').oninput();if(E){delete answers[key()];progress()}}
+async function copyCode(){try{await navigator.clipboard.writeText($('edit').value)}catch{$('edit').select();document.execCommand('copy')}}
+function downloadCode(){let a=document.createElement('a');let name=prompt('저장할 파일 이름을 입력하세요.',D.title+'-'+(u+1)+'-'+(j+1));if(!name?.trim())return;a.download=name.trim().replace(/\.py$/i,'')+'.py';a.href=URL.createObjectURL(new Blob([$('edit').value],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function check(d,x){
+if(d.error)return d.error
+if(d.lines.flatMap(r=>r[1]).join('\n')!==x.y)return '출력 순서와 값을 살펴보세요. '
+if(d.sig===x.sig)return ''
+if(d.sig.includes('Assign(')&&!d.sig.includes('Load())], keywords=')&&d.sig.includes('args=[Constant('))return '선생님 확인 · 출력할 때 계산한 값을 사용했는지 확인하세요.'
+if(!d.sig.includes('Compare(')&&!d.sig.includes('If(')&&!d.sig.includes('Assign(')&&!d.sig.includes('BinOp(')&&!d.sig.includes('Subscript(')&&!d.sig.includes('JoinedStr(')&&!d.sig.includes("id='input'"))return '결과를 바로 적었어요. 문제의 값과 명령으로 만들어 보세요.'
+if(d.sig===x.sig)return ''
+if((x.sig.includes('For(')||x.sig.includes('While('))&&!d.sig.includes('For(')&&!d.sig.includes('While('))return '반복문으로 결과를 만들어 보세요.'
+if(x.sig.includes('If(')&&!d.sig.includes('If('))return '조건에 따라 실행할 부분을 나눠 보세요.'
+
+if(!d.sig.includes("id='input'")&&x.ins.length)return '주어진 값을 직접 쓰지 말고 한 줄씩 입력받으세요.'
+return '선생님 확인 · 출력은 같아요. 결과만 적었는지, 요구한 방법으로 풀었는지 함께 확인하세요.'
+}
+let steps,pos,source
+async function execute(grade){
+const practice=!E&&j>=0
+const custom=practice&&!grade&&$('stdin')&&$('stdin').value!==item().ins.join('\n')
+if(practice&&!custom)grade=true
+const ed=$('edit'),c=ed.value,x=item();clearInterval(anim);$('msg').textContent='파이썬 실행 중…';$('trace').innerHTML=''
+const d=await run(c,grade?x.ins:($('stdin')?.value?$('stdin').value.split('\n'):[]));if(ed!==$('edit')||ed.value!==c)return
+if(custom&&!d.infra){
+ const original=await run(c,x.ins)
+ if(ed!==$('edit')||ed.value!==c)return
+ if(original.infra){$('msg').textContent=original.error;return}grade=true;d.checked=original
+}
+let err=grade?check(d.checked||d,x):d.error; if(grade&&!custom&&x.ins.length)$('stdin').value=x.ins.join('\n')
+$('msg').className=err?'warn':'';$('msg').textContent=err||(grade?'정답입니다.':'실행 완료')
+if(custom)$('msg').textContent+=' 출력은 바꾼 입력값 기준이고, 채점은 원래 입력값 기준이에요.'+(d.error?' '+d.error:'')
+if(grade&&!d.infra){const r=record();r.tries++;r.pending=err.includes('선생님 확인');if(!err)r.pass??=r.seen?'풀이 참고 후 해결':r.h?'힌트로 해결':'스스로 해결';else if(!r.pending)r.wrong++;updateHelp(err)}
+if(grade&&!err){done[key()]=true;progress();$('nav').children[j+1].textContent=(j+1)+' 완료'}
+if(d.error)return
+if(E){$('trace').innerHTML='<pre>'+esc(d.lines.flatMap(r=>r[1]).join('\n'))+'</pre>';return}
+steps=d.lines;source=c.split('\n');pos=steps.length
+$('trace').innerHTML='<div class="cols"><div>실행한 줄<pre id="lines"></pre></div><div>누적 출력<pre id="out"></pre></div></div><b>이 줄까지 저장된 변수</b><pre id="math"></pre><div class="bar"><button onclick="step(-1)">이전 단계</button><button onclick="step(1)">다음 단계</button><button onclick="play()">자동 재생</button><button onclick="clearInterval(anim)">일시 정지</button><select aria-label="재생 속도" id="speed"><option value="1500">느리게</option><option selected value="800">보통</option><option value="350">빠르게</option></select><small id="counter"></small></div>';step(0)
+}
+function step(dx){pos=Math.min(steps.length,Math.max(0,pos+dx));$('lines').innerHTML=source.map((s,i)=>steps[pos-1]?.[0]===i+1?'<mark>'+esc(s)+'</mark>':esc(s)).join('\n');$('out').textContent=steps.slice(0,pos).flatMap(r=>r[1]).join('\n');$('math').textContent=steps[pos-1]?.[3].join('\n')||'아직 저장한 변수가 없어요.';$('counter').textContent=pos+' / '+steps.length;if(pos===steps.length)clearInterval(anim)}
+function play(){clearInterval(anim);if(pos===steps.length)step(-pos);anim=setInterval(()=>step(1),+$('speed').value)}
+function startExam(){
+let m=+$('minutes').value;if(!Number.isInteger(m)||m<1||m>120)return alert('1~120분을 선택하세요.')
+run('print(0)');let end=Date.now()+m*60000
+timer=setInterval(()=>{let s=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=Math.floor(s/60)+'분 '+s%60+'초';if(!s)submitExam(true)},500);render()
+}
+async function submitExam(auto=false){
+if(sent||(!auto&&!confirm('현재 답안을 제출할까요? 미작성 문항은 0점입니다.')))return
+sent=true;clearInterval(timer);$('side').innerHTML='';$('clock').textContent='';$('app').textContent='채점 중입니다…'
+let score=0,review='',miss=[],pending=[]
+for(const [i,x] of D.items.entries()){
+let v=answers['0-'+i]??'',err
+if(x.t<2)err=(x.t===0?v.trim().replace('①','1').replace('②','2'):v.trimEnd())===x.a?'':'다시 확인하세요.'
+else if(!v.trim())err='미작성'
+else{let d=await run(v,x.ins);if(d.infra){$('app').innerHTML='실행 환경 오류로 채점을 보류했습니다. 인터넷 연결을 확인하세요.<button onclick="sent=false;submitExam(true)">같은 답안 재채점</button>';return}err=check(d,x)}
+if(!err)score+=10;else if(err.includes('선생님 확인'))pending.push(i+1);else miss.push(i+1)
+review+='<section><h2>'+ (i+1)+'번 · '+esc(err||'정답')+'</h2><pre>'+esc(x.p)+(x.c?'\n'+esc(x.c):'')+'</pre>내 답안<pre>'+esc(v)+'</pre>정답 예시<pre>'+esc(x.a)+'</pre>'+esc(x.e)+'</section>'
+}
+$('app').innerHTML='<section><h1>'+(pending.length?'점수 확정 보류</h1>자동 채점 정답 '+score+'점 · 선생님 확인 '+pending.join(', ')+'번 (각 10점). 아래 식을 함께 확인하세요.':score+'점 / 100점</h1>'+(score>=80?'평가 기준을 충족했습니다. 다음 진도는 선생님과 확인하세요.':D.title.includes('재평가')?'담당 선생님과 다음 학습을 정하세요.':'평가에서 '+miss.join(', ')+'번을 보충 자료와 함께 연습한 뒤 재평가에 도전하세요.'))+'</section>'+review;scrollTo(0,0)
+}
+if(E){$('app').innerHTML='<section><h1>'+D.title+'</h1><p>10문항 · 각 10점 · 80점 이상 기준 충족</p><p>1~4번은 실행 없이 풉니다. 5~10번은 문제의 조건에 맞게 전체 코드를 작성하세요. 시간 종료 시 자동 제출됩니다. 새로고침하면 답안이 사라집니다. 결과는 선생님께 직접 보여 주세요.</p><label>제한 시간 <input type="number" id="minutes" min="1" max="120" value="30">분</label> <button class="go" onclick="startExam()">평가 시작</button></section>';$('meter').value=0}else render()
+</script></html>

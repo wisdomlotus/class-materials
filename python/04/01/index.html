@@ -1,0 +1,289 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>for문</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#191f28;font:16px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}header{background:white;border-bottom:1px solid #e5e8eb;position:sticky;top:0;z-index:1}header div,main{max-width:1180px;margin:auto;padding:16px 24px}header div,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header b{margin-right:auto}main{display:grid;grid-template-columns:236px 1fr;gap:24px;padding-top:32px}article,aside{min-width:0}aside{position:sticky;top:96px;align-self:start}section{background:white;padding:24px;border-radius:10px;border:1px solid #e5e8eb;margin-bottom:16px}h1,h2,p{margin:0 0 12px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px}small,p{color:#4e5968}label,b,summary{font-weight:700}button,select,input{font:inherit;border:0;border-radius:12px;background:#e8f3ff;color:#1b64da;padding:8px 14px;font-weight:600;cursor:pointer}button:hover{filter:brightness(.96)}button.on,.go{background:#3182f6;color:white}aside button{background:transparent;color:#4e5968;width:100%;text-align:left;margin-bottom:4px}aside small{display:block;margin:16px 12px}progress{accent-color:#3182f6;width:115px}pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f4f6;font:16px/1.75 Menlo,monospace;padding:16px;border:0;border-radius:12px;width:100%;margin:8px 0 16px}textarea{background:#191f28;color:white;min-height:156px;resize:vertical;tab-size:4}summary{cursor:pointer;color:#1b64da}details{padding:12px 0;border-top:1px solid #e5e8eb}.pill,mark{background:#e8f3ff;color:#1b64da;border-radius:8px;padding:4px 8px;font-size:14px;font-weight:700}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>*{min-width:0}.warn{color:#e42939}#msg{white-space:pre-wrap;margin-top:12px}#nav{margin-bottom:16px}#task{white-space:pre-wrap}#clock{font-variant-numeric:tabular-nums}button:disabled{opacity:.5}footer{font-size:14px;color:#4e5968;padding:8px} @media(max-width:800px){main,.cols{display:block}main,header div{padding:12px}aside{position:static}aside button{width:auto}section{padding:16px}header progress{display:none}h1{font-size:24px}}
+
+:root{--sea:#086f67;--deep:#203547;--soft:#eaf5f2}
+body{background:#f2f6f5;color:var(--deep);line-height:1.8}
+header{z-index:5}header div,main{max-width:1104px}header div{padding-block:12px}header b:first-child{color:var(--sea);font-size:14px;letter-spacing:1px}#clock{margin:0}
+progress{accent-color:var(--sea)}button,select,input,.pill,mark{background:var(--soft);color:var(--sea);border-radius:10px}button.on,.go{background:var(--sea)}summary,.num,.kicker{color:var(--sea)}
+section{padding:32px;margin-bottom:24px}h1,h2{line-height:1.4;text-wrap:balance}h2{font-size:24px;margin:12px 0 20px}p{margin-bottom:20px}
+textarea,pre{background:#152c39;color:#f2f6f5;border-radius:10px;line-height:1.8}
+#app label+pre,#app #out{background:var(--soft);color:var(--deep)}
+.study main{display:block;padding-top:24px;max-width:1008px}
+.study #side{display:flex;gap:8px;align-items:center;overflow:auto;position:static;padding:0 0 8px;scrollbar-width:thin}
+.study #side button{width:auto;white-space:nowrap;margin:0;font-size:15px}
+.study #side button:last-child{margin-left:auto;background:white;color:var(--sea);border:1px solid #e5e8eb}
+.study #side:empty{display:none}
+.guide{display:flex;gap:20px;overflow:auto;white-space:nowrap;max-width:100%;scrollbar-width:thin}
+.guide button{background:transparent;padding:0;color:var(--sea);font-size:15px}.guide a{color:var(--deep);font-size:15px;text-decoration:none;font-weight:600}
+.guide a:hover{text-decoration:underline}
+html{scroll-padding-top:112px}
+.hero{padding:40px 8px 24px}.hero h1{font-size:clamp(32px,4vw,48px);margin:12px 0 16px;letter-spacing:-.045em}.hero p{font-size:19px;max-width:760px}
+.kicker,.num{font-weight:700;font-size:15px;letter-spacing:.04em}.num{margin-right:16px}
+.read section{padding:36px 40px;font-size:18px;line-height:1.9}.read h2{margin-top:0;font-size:26px}
+.flow{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--sea)}.flow b{flex:1;background:var(--soft);text-align:center;padding:12px 8px;border-radius:10px}
+.sample{border-radius:10px;overflow:hidden;background:#152c39;color:white;margin-bottom:24px}.sample pre{margin:0;padding:20px}.codehead{display:flex;align-items:center;justify-content:space-between;background:#213d4c;padding:8px 16px;font-weight:600;font-size:14px;min-height:52px}.codehead button{padding:4px 12px;color:white;background:#405968}
+.result{background:var(--soft)}.result .codehead{background:var(--sea)}.result pre{background:transparent;color:var(--deep)}
+.note{background:var(--soft);border-left:4px solid var(--sea);padding:16px 20px;margin:20px 0;border-radius:0 10px 10px 0}.caution{background:#fff7e7;border-color:#c17612}
+.read details{padding:16px 0}.read summary{margin-bottom:8px}.read mark{font:600 16px Menlo,monospace}
+#nav{gap:8px}#nav button{min-width:44px}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #3182f6;outline-offset:2px}
+@media(max-width:800px){header div{gap:4px 12px}header b:first-child{font-size:12px}#status{font-size:13px}.guide{width:100%;gap:16px}.guide a{font-size:14px}.study main{padding:12px}.hero{padding:24px 4px 12px}.hero p{font-size:17px}section,.read section{padding:20px 16px;font-size:16px}.read h2,h2{font-size:21px}.flow{flex-direction:column;gap:4px}.flow b{width:100%}.flow span{transform:rotate(90deg)}.sample{margin-bottom:16px}button{padding:8px 12px}.study #side button{font-size:14px}.read mark{font-size:14px}html{scroll-padding-top:132px}}
+@media(max-width:760px){.study #side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.study #side button{margin:0!important;width:100%;padding:8px 4px;text-align:center;white-space:normal;font-size:13px}}
+#helpBox{margin:16px 0}#helpBox details[open]{background:#e8f3ff;padding:12px 16px;border-radius:12px}#helpBox details pre{white-space:pre-wrap;color:#191f28;background:transparent;padding:0;margin:8px 0;font:inherit}#helpBox p{font-size:14px;margin:8px 0}
+@media(max-width:600px){.study #side{display:grid;grid-template-columns:1fr 1fr;gap:4px}.study #side button,.study #side button:last-child{margin:0;width:100%;padding:6px;font-size:14px}}</style>
+<header><div><b>IN-CODING · PYTHON LAB</b><span id="status"></span><progress id="meter"></progress><b id="clock"></b><nav class="guide" id="guide" aria-label="학습 단계"></nav></div></header>
+<main><aside id="side"></aside><article id="app"></article></main><dialog id="report" style="width:min(540px,94vw);border:1px solid #e5e8eb;border-radius:10px"><form method="dialog"><button>닫기</button></form></dialog>
+<script>
+const D={"title": "for문", "units": [{"t": "순회", "note": "문자열은 한 글자씩 방문해요.", "reading": {"title": "응원 깃발을 한 장씩 넘겨요", "story": "깃발에 적힌 글자를 왼쪽부터 한 글자씩 읽고 싶어요.", "goal": "문자열을 순서대로 방문해요.", "idea": "순회란 여러 값을 차례로 하나씩 꺼내 보는 일이에요. for 뒤에 이번 차례의 값을 담을 이름을 쓰고 in 뒤에 반복 대상을 써요. 콜론 아래에서 들여쓴 줄이 반복돼요.", "flow": ["출발", "출 → 발", "두 번 출력"], "source": "for ch in \"출발\":\n    print(ch)\nprint(\"끝\")", "output": "출\n발\n끝", "heading": "한 줄씩 따라가며 결과를 확인해요", "parts": [["첫 단계", "ch에 출, 발이 차례로 들어와요."], ["다음 단계", "끝은 들여쓰기 밖이어서 마지막에 한 번 나와요."]], "why": "같은 글자도 위치가 다르면 다시 방문해요.", "mistake": "print(\"ch\")는 변수 이름 자체를 출력해요.", "question": "‘토마토’를 순회하면 몇 번일까요?", "options": ["2번", "3번"], "right": 1, "reason": "토가 두 번 등장해도 모두 세요.", "talk": "공백도 한 차례를 차지할까요?"}, "example": {"p": "word에 저장할 단어는 “사과”입니다. for로 모든 글자를 앞에서부터 방문해 글자만 한 줄씩 출력하세요. 실행 후 첫 줄의 값을 바꿔 보세요.", "a": "word = '사과'\nfor ch in word:\n    print(ch)", "c": "word = '사과'\nfor ch in word:\n    print(ch)", "t": "실행 예시", "e": "첫 글자부터 마지막 글자까지 한 차례에 한 글자씩 ch에 들어갑니다. 출력은 사 → 과입니다.", "ins": [], "y": "사\n과", "sig": "Module(body=[Assign(targets=[Name(id='word', ctx=Store())], value=Constant(value='사과')), For(target=Name(id='ch', ctx=Store()), iter=Name(id='word', ctx=Load()), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='ch', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "문자열은 한 글자씩 방문해요.", "h2": "이번 글자와 문자열 전체를 구분하세요.", "h3": "word = '사과'\nfor ch in word:\n    print(□)"}, "rows": [{"p": "word에 저장할 단어는 “꽃잎”입니다. for로 모든 글자를 앞에서부터 방문해 글자만 한 줄씩 출력하세요. □에 출력할 식을 넣으세요.", "a": "word = '꽃잎'\nfor ch in word:\n    print(ch)", "c": "word = '꽃잎'\nfor ch in word:\n    print(□)", "t": "따라 하기 · 빈칸 채우기", "e": "첫 글자부터 마지막 글자까지 한 차례에 한 글자씩 ch에 들어갑니다. 출력은 꽃 → 잎입니다.", "ins": [], "y": "꽃\n잎", "sig": "Module(body=[Assign(targets=[Name(id='word', ctx=Store())], value=Constant(value='꽃잎')), For(target=Name(id='ch', ctx=Store()), iter=Name(id='word', ctx=Load()), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='ch', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "문자열은 한 글자씩 방문해요.", "h2": "이번 글자와 문자열 전체를 구분하세요.", "h3": "word = '꽃잎'\nfor ch in word:\n    print(□)"}, {"p": "word에 저장할 단어는 “물결”입니다. for로 모든 글자를 앞에서부터 방문해 글자를 대괄호로 감싸서 한 줄씩 출력하세요.", "a": "word = '물결'\nfor ch in word:\n    print(f\"[{ch}]\")", "c": "", "t": "따라 하기 · 직접 작성", "e": "첫 글자부터 마지막 글자까지 한 차례에 한 글자씩 ch에 들어갑니다. 출력은 [물] → [결]입니다.", "ins": [], "y": "[물]\n[결]", "sig": "Module(body=[Assign(targets=[Name(id='word', ctx=Store())], value=Constant(value='물결')), For(target=Name(id='ch', ctx=Store()), iter=Name(id='word', ctx=Load()), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[JoinedStr(values=[Constant(value='['), FormattedValue(value=Name(id='ch', ctx=Load()), conversion=-1), Constant(value=']')])], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "문자열은 한 글자씩 방문해요.", "h2": "이번 글자와 문자열 전체를 구분하세요.", "h3": "word = '물결'\nfor ch in word:\n    print(□)"}, {"p": "먼저 위 코드의 출력을 줄 순서대로 적으세요. 그다음 아래 코드를 바꾸세요. word에 저장할 단어는 “하늘”입니다. for로 모든 글자를 앞에서부터 방문해 같은 글자를 두 번 붙여 한 줄씩 출력하세요. 기존에는 매번 단어 전체를 출력해요. 출력식만 바꾸세요.", "a": "word = '하늘'\nfor ch in word:\n    print(ch + ch)", "c": "word = '하늘'\nfor ch in word:\n    print(word)", "t": "기본 · 예측 후 코드 변경하기", "e": "첫 글자부터 마지막 글자까지 한 차례에 한 글자씩 ch에 들어갑니다. 출력은 하하 → 늘늘입니다.", "ins": [], "y": "하하\n늘늘", "sig": "Module(body=[Assign(targets=[Name(id='word', ctx=Store())], value=Constant(value='하늘')), For(target=Name(id='ch', ctx=Store()), iter=Name(id='word', ctx=Load()), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[BinOp(left=Name(id='ch', ctx=Load()), op=Add(), right=Name(id='ch', ctx=Load()))], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "문자열은 한 글자씩 방문해요.", "h2": "이번 글자와 문자열 전체를 구분하세요.", "h3": "word = '하늘'\nfor ch in word:\n    print(□)", "predict": ["word = '하늘'\nfor ch in word:\n    print(word)", "하늘\n하늘"]}, {"p": "word에 저장할 단어는 “오로라”입니다. for로 모든 글자를 앞에서부터 방문해 글자를 대괄호로 감싸서 한 줄씩 출력하세요. 현재 3줄이 나오며 첫 줄은 ‘오로라’입니다. 목표에 맞게 출력식을 고치세요.", "a": "word = '오로라'\nfor ch in word:\n    print(f\"[{ch}]\")", "c": "word = '오로라'\nfor ch in word:\n    print(word)", "t": "기본 · 코드 고치기", "e": "첫 글자부터 마지막 글자까지 한 차례에 한 글자씩 ch에 들어갑니다. 출력은 [오] → [로] → [라]입니다.", "ins": [], "y": "[오]\n[로]\n[라]", "sig": "Module(body=[Assign(targets=[Name(id='word', ctx=Store())], value=Constant(value='오로라')), For(target=Name(id='ch', ctx=Store()), iter=Name(id='word', ctx=Load()), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[JoinedStr(values=[Constant(value='['), FormattedValue(value=Name(id='ch', ctx=Load()), conversion=-1), Constant(value=']')])], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "문자열은 한 글자씩 방문해요.", "h2": "이번 글자와 문자열 전체를 구분하세요.", "h3": "word = '오로라'\nfor ch in word:\n    print(□)"}, {"p": "word에 저장할 단어는 “바람”입니다. for로 모든 글자를 앞에서부터 방문해 글자 뒤에 느낌표를 붙여 한 줄씩 출력하세요. 기존에는 매번 단어 전체를 출력해요. 출력식만 바꾸세요.", "a": "word = '바람'\nfor ch in word:\n    print(f\"{ch}!\")", "c": "word = '바람'\nfor ch in word:\n    print(word)", "t": "기본 · 코드 변경하기", "e": "첫 글자부터 마지막 글자까지 한 차례에 한 글자씩 ch에 들어갑니다. 출력은 바! → 람!입니다.", "ins": [], "y": "바!\n람!", "sig": "Module(body=[Assign(targets=[Name(id='word', ctx=Store())], value=Constant(value='바람')), For(target=Name(id='ch', ctx=Store()), iter=Name(id='word', ctx=Load()), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[JoinedStr(values=[FormattedValue(value=Name(id='ch', ctx=Load()), conversion=-1), Constant(value='!')])], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "문자열은 한 글자씩 방문해요.", "h2": "이번 글자와 문자열 전체를 구분하세요.", "h3": "word = '바람'\nfor ch in word:\n    print(□)"}, {"p": "한 줄로 문자열을 입력받아 word에 저장하세요. for로 모든 글자를 앞에서부터 방문해 글자만 한 줄씩 출력하세요. 주어진 첫 줄에 이어 작성하세요.", "a": "word = input()\nfor ch in word:\n    print(ch)", "c": "word = input()\n", "t": "응용 · 이어 쓰기", "e": "첫 글자부터 마지막 글자까지 한 차례에 한 글자씩 ch에 들어갑니다. 출력은 봄 → 비입니다.", "ins": ["봄비"], "y": "봄\n비", "sig": "Module(body=[Assign(targets=[Name(id='word', ctx=Store())], value=Call(func=Name(id='input', ctx=Load()), args=[], keywords=[])), For(target=Name(id='ch', ctx=Store()), iter=Name(id='word', ctx=Load()), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='ch', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "문자열은 한 글자씩 방문해요.", "h2": "이번 글자와 문자열 전체를 구분하세요.", "h3": "word = input()\nfor ch in word:\n    print(□)"}, {"p": "한 줄로 문자열을 입력받아 word에 저장하세요. for로 모든 글자를 앞에서부터 방문해 같은 글자를 두 번 붙여 한 줄씩 출력하세요. 이어서 코드를 완성하고 모든 출력 다음 줄에 완료를 한 번만 표시하세요.", "a": "word = input()\nfor ch in word:\n    print(ch + ch)\nprint(\"완료\")", "c": "word = input()\n", "t": "응용 · 계산과 판단 이어 쓰기", "e": "첫 글자부터 마지막 글자까지 한 차례에 한 글자씩 ch에 들어갑니다. 출력은 달달 → 빛빛입니다. 반복 바깥에서 완료를 출력합니다.", "ins": ["달빛"], "y": "달달\n빛빛\n완료", "sig": "Module(body=[Assign(targets=[Name(id='word', ctx=Store())], value=Call(func=Name(id='input', ctx=Load()), args=[], keywords=[])), For(target=Name(id='ch', ctx=Store()), iter=Name(id='word', ctx=Load()), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[BinOp(left=Name(id='ch', ctx=Load()), op=Add(), right=Name(id='ch', ctx=Load()))], keywords=[]))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Constant(value='완료')], keywords=[]))], type_ignores=[])", "h1": "문자열은 한 글자씩 방문해요.", "h2": "이번 글자와 문자열 전체를 구분하세요.", "h3": "word = input()\nfor ch in word:\n    print(□)"}, {"p": "입력받은 한 단어를 for로 순회하세요. 글자마다 한 줄씩 출력하되 A 대신 별표 한 개를 표시하세요.", "a": "word = input()\nfor ch in word:\n    if ch == \"A\":\n        print(\"*\")\n    else:\n        print(ch)", "c": "", "t": "선택 도전 · 직접 작성", "e": "같은 A도 매번 다시 만나므로 세 곳이 별표로 바뀝니다.", "ins": ["BANANA"], "y": "B\n*\nN\n*\nN\n*", "sig": "Module(body=[Assign(targets=[Name(id='word', ctx=Store())], value=Call(func=Name(id='input', ctx=Load()), args=[], keywords=[])), For(target=Name(id='ch', ctx=Store()), iter=Name(id='word', ctx=Load()), body=[If(test=Compare(left=Name(id='ch', ctx=Load()), ops=[Eq()], comparators=[Constant(value='A')]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Constant(value='*')], keywords=[]))], orelse=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='ch', ctx=Load())], keywords=[]))])], orelse=[])], type_ignores=[])", "h1": "문자열은 한 글자씩 방문해요.", "h2": "이번 글자와 문자열 전체를 구분하세요.", "h3": "word = input()\nfor ch in word:\n    □"}]}, {"t": "range", "note": "끝으로 지정한 수는 제외돼요.", "reading": {"title": "마지막 정류장 바로 앞에서 내려요", "story": "2번부터 6번까지 짝수 정류장만 안내해요.", "goal": "시작, 끝, 간격을 정해 정수를 만들어요.", "idea": "range는 일정한 간격으로 정수를 꺼내게 해요. range(끝)은 0부터, range(시작, 끝)은 시작부터 1씩 움직여요. 세 번째 값은 간격이에요. 끝은 포함하지 않아요.", "flow": ["2에서 시작", "2씩 이동", "8 앞에서 정지"], "source": "for i in range(2, 8, 2):\n    print(i)", "output": "2\n4\n6", "heading": "한 줄씩 따라가며 결과를 확인해요", "parts": [["첫 단계", "2, 4, 6을 차례로 i에 넣어요."], ["다음 단계", "다음 값 8은 끝이라 출력하지 않아요."]], "why": "거꾸로 가려면 시작을 더 크게 하고 간격을 음수로 써요.", "mistake": "간격 0은 오류이고 방향이 거꾸로면 한 번도 돌지 않아요.", "question": "range(3)의 마지막 값은?", "options": ["2", "3"], "right": 0, "reason": "0, 1, 2 세 값이에요.", "talk": "3부터 1까지 내려가려면 끝과 간격을 어떻게 정할까요?"}, "example": {"p": "n의 시작값은 3입니다. for와 range로 1부터 n까지 1씩 한 줄에 하나씩 출력하세요. 실행 후 첫 줄의 값을 바꿔 보세요.", "a": "n = 3\nfor i in range(1, n + 1):\n    print(i)", "c": "n = 3\nfor i in range(1, n + 1):\n    print(i)", "t": "실행 예시", "e": "range의 끝값을 제외하고 지정한 간격으로 이동합니다. 출력은 1 → 2 → 3입니다.", "ins": [], "y": "1\n2\n3", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=3)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='i', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "끝으로 지정한 수는 제외돼요.", "h2": "첫 값, 다음 값, 마지막 값을 적어 보세요.", "h3": "n = 3\nfor i in range(□):\n    print(i)"}, "rows": [{"p": "n의 시작값은 3입니다. for와 range로 1부터 n까지 1씩 한 줄에 하나씩 출력하세요. □에 범위를 정할 값들을 넣으세요.", "a": "n = 3\nfor i in range(1, n + 1):\n    print(i)", "c": "n = 3\nfor i in range(□):\n    print(i)", "t": "따라 하기 · 빈칸 채우기", "e": "range의 끝값을 제외하고 지정한 간격으로 이동합니다. 출력은 1 → 2 → 3입니다.", "ins": [], "y": "1\n2\n3", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=3)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='i', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "끝으로 지정한 수는 제외돼요.", "h2": "첫 값, 다음 값, 마지막 값을 적어 보세요.", "h3": "n = 3\nfor i in range(□):\n    print(i)"}, {"p": "n의 시작값은 4입니다. for와 range로 n부터 1까지 1씩 거꾸로 한 줄에 하나씩 출력하세요.", "a": "n = 4\nfor i in range(n, 0, -1):\n    print(i)", "c": "", "t": "따라 하기 · 직접 작성", "e": "range의 끝값을 제외하고 지정한 간격으로 이동합니다. 출력은 4 → 3 → 2 → 1입니다.", "ins": [], "y": "4\n3\n2\n1", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=4)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Name(id='n', ctx=Load()), Constant(value=0), UnaryOp(op=USub(), operand=Constant(value=1))], keywords=[]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='i', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "끝으로 지정한 수는 제외돼요.", "h2": "첫 값, 다음 값, 마지막 값을 적어 보세요.", "h3": "n = 4\nfor i in range(□):\n    print(i)"}, {"p": "먼저 위 코드의 출력을 줄 순서대로 적으세요. 그다음 아래 코드를 바꾸세요. n의 시작값은 5입니다. for와 range로 0부터 n 이하의 짝수만 한 줄에 하나씩 출력하세요. 기존에는 0부터 n 직전까지 세요. range의 범위만 바꾸세요.", "a": "n = 5\nfor i in range(0, n + 1, 2):\n    print(i)", "c": "n = 5\nfor i in range(n):\n    print(i)", "t": "기본 · 예측 후 코드 변경하기", "e": "range의 끝값을 제외하고 지정한 간격으로 이동합니다. 출력은 0 → 2 → 4입니다.", "ins": [], "y": "0\n2\n4", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=5)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=0), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1)), Constant(value=2)], keywords=[]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='i', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "끝으로 지정한 수는 제외돼요.", "h2": "첫 값, 다음 값, 마지막 값을 적어 보세요.", "h3": "n = 5\nfor i in range(□):\n    print(i)", "predict": ["n = 5\nfor i in range(n):\n    print(i)", "0\n1\n2\n3\n4"]}, {"p": "n의 시작값은 6입니다. for와 range로 n부터 1까지 1씩 거꾸로 한 줄에 하나씩 출력하세요. 현재 6줄이 나오며 첫 줄은 ‘0’입니다. 목표에 맞게 반복 범위를 고치세요.", "a": "n = 6\nfor i in range(n, 0, -1):\n    print(i)", "c": "n = 6\nfor i in range(n):\n    print(i)", "t": "기본 · 코드 고치기", "e": "range의 끝값을 제외하고 지정한 간격으로 이동합니다. 출력은 6 → 5 → 4 → 3 → 2 → 1입니다.", "ins": [], "y": "6\n5\n4\n3\n2\n1", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=6)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Name(id='n', ctx=Load()), Constant(value=0), UnaryOp(op=USub(), operand=Constant(value=1))], keywords=[]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='i', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "끝으로 지정한 수는 제외돼요.", "h2": "첫 값, 다음 값, 마지막 값을 적어 보세요.", "h3": "n = 6\nfor i in range(□):\n    print(i)"}, {"p": "n의 시작값은 3입니다. for와 range로 1부터 홀수 n개를 작은 순서로 한 줄에 하나씩 출력하세요. 기존에는 0부터 n 직전까지 세요. range의 범위만 바꾸세요.", "a": "n = 3\nfor i in range(1, 2 * n, 2):\n    print(i)", "c": "n = 3\nfor i in range(n):\n    print(i)", "t": "기본 · 코드 변경하기", "e": "range의 끝값을 제외하고 지정한 간격으로 이동합니다. 출력은 1 → 3 → 5입니다.", "ins": [], "y": "1\n3\n5", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=3)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Constant(value=2), op=Mult(), right=Name(id='n', ctx=Load())), Constant(value=2)], keywords=[]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='i', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "끝으로 지정한 수는 제외돼요.", "h2": "첫 값, 다음 값, 마지막 값을 적어 보세요.", "h3": "n = 3\nfor i in range(□):\n    print(i)"}, {"p": "3 이상 8 이하의 정수 한 개를 입력받아 n에 저장하세요. for와 range로 1부터 n까지 1씩 한 줄에 하나씩 출력하세요. 주어진 첫 줄에 이어 작성하세요.", "a": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)", "c": "n = int(input())\n", "t": "응용 · 이어 쓰기", "e": "range의 끝값을 제외하고 지정한 간격으로 이동합니다. 출력은 1 → 2 → 3 → 4입니다.", "ins": ["4"], "y": "1\n2\n3\n4", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Call(func=Name(id='int', ctx=Load()), args=[Call(func=Name(id='input', ctx=Load()), args=[], keywords=[])], keywords=[])), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='i', ctx=Load())], keywords=[]))], orelse=[])], type_ignores=[])", "h1": "끝으로 지정한 수는 제외돼요.", "h2": "첫 값, 다음 값, 마지막 값을 적어 보세요.", "h3": "n = int(input())\nfor i in range(□):\n    print(i)"}, {"p": "3 이상 8 이하의 정수 한 개를 입력받아 n에 저장하세요. for와 range로 0부터 n 이하의 짝수만 한 줄에 하나씩 출력하세요. 이어서 코드를 완성하고 모든 출력 다음 줄에 완료를 한 번만 표시하세요.", "a": "n = int(input())\nfor i in range(0, n + 1, 2):\n    print(i)\nprint(\"완료\")", "c": "n = int(input())\n", "t": "응용 · 계산과 판단 이어 쓰기", "e": "range의 끝값을 제외하고 지정한 간격으로 이동합니다. 출력은 0 → 2 → 4입니다. 반복 바깥에서 완료를 출력합니다.", "ins": ["5"], "y": "0\n2\n4\n완료", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Call(func=Name(id='int', ctx=Load()), args=[Call(func=Name(id='input', ctx=Load()), args=[], keywords=[])], keywords=[])), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=0), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1)), Constant(value=2)], keywords=[]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='i', ctx=Load())], keywords=[]))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Constant(value='완료')], keywords=[]))], type_ignores=[])", "h1": "끝으로 지정한 수는 제외돼요.", "h2": "첫 값, 다음 값, 마지막 값을 적어 보세요.", "h3": "n = int(input())\nfor i in range(□):\n    print(i)"}, {"p": "정수 n(3~8)을 한 줄 입력받으세요. range로 n부터 1까지 내려가며 짝수만 한 줄에 하나씩 출력하세요.", "a": "n = int(input())\nfor i in range(n, 0, -1):\n    if i % 2 == 0:\n        print(i)", "c": "", "t": "선택 도전 · 직접 작성", "e": "0을 제외하고 거꾸로 방문하면서 2로 나눈 나머지가 0인 수만 고릅니다.", "ins": ["7"], "y": "6\n4\n2", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Call(func=Name(id='int', ctx=Load()), args=[Call(func=Name(id='input', ctx=Load()), args=[], keywords=[])], keywords=[])), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Name(id='n', ctx=Load()), Constant(value=0), UnaryOp(op=USub(), operand=Constant(value=1))], keywords=[]), body=[If(test=Compare(left=BinOp(left=Name(id='i', ctx=Load()), op=Mod(), right=Constant(value=2)), ops=[Eq()], comparators=[Constant(value=0)]), body=[Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='i', ctx=Load())], keywords=[]))], orelse=[])], orelse=[])], type_ignores=[])", "h1": "끝으로 지정한 수는 제외돼요.", "h2": "첫 값, 다음 값, 마지막 값을 적어 보세요.", "h3": "n = int(input())\nfor i in range(□):\n    □"}]}, {"t": "누적합", "note": "이전 합을 이어 받아요.", "reading": {"title": "저금통을 매일 비우면 어떻게 될까요?", "story": "첫날 1개, 둘째 날 2개, 셋째 날 3개씩 구슬을 모아요.", "goal": "이전 합에 새 값을 더해요.", "idea": "누적합은 지금까지 더한 결과예요. 반복 전에 합을 준비하고 매번 이전 합과 오늘 값을 더해 다시 저장해요.", "flow": ["0에서 시작", "1 → 3 → 6", "마지막 합 6"], "source": "total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)", "output": "6", "heading": "한 줄씩 따라가며 결과를 확인해요", "parts": [["첫 단계", "등호 오른쪽은 갱신 전 합을 읽어요."], ["다음 단계", "반복이 끝나면 total은 6이에요."]], "why": "출력 줄을 안으로 옮기면 중간 합도 관찰할 수 있어요.", "mistake": "반복 안에서 매번 0을 넣으면 앞서 모은 값이 사라져요.", "question": "둘째 날 직후 합은?", "options": ["2", "3"], "right": 1, "reason": "첫날 1에 둘째 날 2를 더해요.", "talk": "저금통에 이미 5개가 있었다면 무엇을 바꿀까요?"}, "example": {"p": "n의 시작값은 6입니다. 1일부터 n일까지 매일 각 날짜 번호만큼 점수를 받아요. for로 0점부터 누적해 최종 점수만 한 줄 출력하세요. 실행 후 첫 줄의 값을 바꿔 보세요.", "a": "n = 6\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i\nprint(total)", "c": "n = 6\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i\nprint(total)", "t": "실행 예시", "e": "각 날짜에 얻은 점수 1, 2, 3, 4, 5, 6을 차례로 더합니다. 출력은 21입니다.", "ins": [], "y": "21", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=6)), Assign(targets=[Name(id='total', ctx=Store())], value=Constant(value=0)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Assign(targets=[Name(id='total', ctx=Store())], value=BinOp(left=Name(id='total', ctx=Load()), op=Add(), right=Name(id='i', ctx=Load())))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='total', ctx=Load())], keywords=[]))], type_ignores=[])", "h1": "이전 합을 이어 받아요.", "h2": "초기화, 갱신, 출력 위치를 나눠 보세요.", "h3": "n = 6\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + □\nprint(total)"}, "rows": [{"p": "n의 시작값은 6입니다. 1일부터 n일까지 매일 각 날짜 번호만큼 점수를 받아요. for로 0점부터 누적해 최종 점수만 한 줄 출력하세요. □에 하루 점수 식을 넣으세요.", "a": "n = 6\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i\nprint(total)", "c": "n = 6\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + □\nprint(total)", "t": "따라 하기 · 빈칸 채우기", "e": "각 날짜에 얻은 점수 1, 2, 3, 4, 5, 6을 차례로 더합니다. 출력은 21입니다.", "ins": [], "y": "21", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=6)), Assign(targets=[Name(id='total', ctx=Store())], value=Constant(value=0)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Assign(targets=[Name(id='total', ctx=Store())], value=BinOp(left=Name(id='total', ctx=Load()), op=Add(), right=Name(id='i', ctx=Load())))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='total', ctx=Load())], keywords=[]))], type_ignores=[])", "h1": "이전 합을 이어 받아요.", "h2": "초기화, 갱신, 출력 위치를 나눠 보세요.", "h3": "n = 6\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + □\nprint(total)"}, {"p": "n의 시작값은 3입니다. 1일부터 n일까지 매일 날짜 번호의 2배만큼 점수를 받아요. for로 0점부터 누적해 최종 점수만 한 줄 출력하세요.", "a": "n = 3\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i * 2\nprint(total)", "c": "", "t": "따라 하기 · 직접 작성", "e": "각 날짜에 얻은 점수 2, 4, 6을 차례로 더합니다. 출력은 12입니다.", "ins": [], "y": "12", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=3)), Assign(targets=[Name(id='total', ctx=Store())], value=Constant(value=0)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Assign(targets=[Name(id='total', ctx=Store())], value=BinOp(left=Name(id='total', ctx=Load()), op=Add(), right=BinOp(left=Name(id='i', ctx=Load()), op=Mult(), right=Constant(value=2))))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='total', ctx=Load())], keywords=[]))], type_ignores=[])", "h1": "이전 합을 이어 받아요.", "h2": "초기화, 갱신, 출력 위치를 나눠 보세요.", "h3": "n = 3\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + □\nprint(total)"}, {"p": "먼저 위 코드의 출력을 줄 순서대로 적으세요. 그다음 아래 코드를 바꾸세요. n의 시작값은 4입니다. 1일부터 n일까지 매일 날짜 번호를 자기 자신과 곱한 값만큼 점수를 받아요. for로 0점부터 누적해 최종 점수만 한 줄 출력하세요. 기존에는 매일 1점씩 더해요. 하루 점수 식만 바꾸세요.", "a": "n = 4\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i * i\nprint(total)", "c": "n = 4\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + 1\nprint(total)", "t": "기본 · 예측 후 코드 변경하기", "e": "각 날짜에 얻은 점수 1, 4, 9, 16을 차례로 더합니다. 출력은 30입니다.", "ins": [], "y": "30", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=4)), Assign(targets=[Name(id='total', ctx=Store())], value=Constant(value=0)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Assign(targets=[Name(id='total', ctx=Store())], value=BinOp(left=Name(id='total', ctx=Load()), op=Add(), right=BinOp(left=Name(id='i', ctx=Load()), op=Mult(), right=Name(id='i', ctx=Load()))))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='total', ctx=Load())], keywords=[]))], type_ignores=[])", "h1": "이전 합을 이어 받아요.", "h2": "초기화, 갱신, 출력 위치를 나눠 보세요.", "h3": "n = 4\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + □\nprint(total)", "predict": ["n = 4\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + 1\nprint(total)", "4"]}, {"p": "n의 시작값은 5입니다. 1일부터 n일까지 매일 날짜 번호의 3배만큼 점수를 받아요. for로 0점부터 누적해 최종 점수만 한 줄 출력하세요. 현재 1줄이 나오며 첫 줄은 ‘5’입니다. 목표에 맞게 누적하는 값을 고치세요.", "a": "n = 5\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i * 3\nprint(total)", "c": "n = 5\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + 1\nprint(total)", "t": "기본 · 코드 고치기", "e": "각 날짜에 얻은 점수 3, 6, 9, 12, 15을 차례로 더합니다. 출력은 45입니다.", "ins": [], "y": "45", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=5)), Assign(targets=[Name(id='total', ctx=Store())], value=Constant(value=0)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Assign(targets=[Name(id='total', ctx=Store())], value=BinOp(left=Name(id='total', ctx=Load()), op=Add(), right=BinOp(left=Name(id='i', ctx=Load()), op=Mult(), right=Constant(value=3))))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='total', ctx=Load())], keywords=[]))], type_ignores=[])", "h1": "이전 합을 이어 받아요.", "h2": "초기화, 갱신, 출력 위치를 나눠 보세요.", "h3": "n = 5\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + □\nprint(total)"}, {"p": "n의 시작값은 6입니다. 1일부터 n일까지 매일 날짜 번호에 3를 더한 값만큼 점수를 받아요. for로 0점부터 누적해 최종 점수만 한 줄 출력하세요. 기존에는 매일 1점씩 더해요. 하루 점수 식만 바꾸세요.", "a": "n = 6\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i + 3\nprint(total)", "c": "n = 6\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + 1\nprint(total)", "t": "기본 · 코드 변경하기", "e": "각 날짜에 얻은 점수 4, 5, 6, 7, 8, 9을 차례로 더합니다. 출력은 39입니다.", "ins": [], "y": "39", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Constant(value=6)), Assign(targets=[Name(id='total', ctx=Store())], value=Constant(value=0)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Assign(targets=[Name(id='total', ctx=Store())], value=BinOp(left=BinOp(left=Name(id='total', ctx=Load()), op=Add(), right=Name(id='i', ctx=Load())), op=Add(), right=Constant(value=3)))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='total', ctx=Load())], keywords=[]))], type_ignores=[])", "h1": "이전 합을 이어 받아요.", "h2": "초기화, 갱신, 출력 위치를 나눠 보세요.", "h3": "n = 6\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + □\nprint(total)"}, {"p": "3 이상 8 이하의 정수 한 개를 입력받아 n에 저장하세요. 1일부터 n일까지 매일 각 날짜 번호만큼 점수를 받아요. for로 0점부터 누적해 최종 점수만 한 줄 출력하세요. 주어진 첫 줄에 이어 작성하세요.", "a": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i\nprint(total)", "c": "n = int(input())\n", "t": "응용 · 이어 쓰기", "e": "각 날짜에 얻은 점수 1, 2, 3을 차례로 더합니다. 출력은 6입니다.", "ins": ["3"], "y": "6", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Call(func=Name(id='int', ctx=Load()), args=[Call(func=Name(id='input', ctx=Load()), args=[], keywords=[])], keywords=[])), Assign(targets=[Name(id='total', ctx=Store())], value=Constant(value=0)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Assign(targets=[Name(id='total', ctx=Store())], value=BinOp(left=Name(id='total', ctx=Load()), op=Add(), right=Name(id='i', ctx=Load())))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='total', ctx=Load())], keywords=[]))], type_ignores=[])", "h1": "이전 합을 이어 받아요.", "h2": "초기화, 갱신, 출력 위치를 나눠 보세요.", "h3": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + □\nprint(total)"}, {"p": "3 이상 8 이하의 정수 한 개를 입력받아 n에 저장하세요. 1일부터 n일까지 매일 날짜 번호를 자기 자신과 곱한 값만큼 점수를 받아요. for로 0점부터 누적해 최종 점수만 한 줄 출력하세요. 이어서 코드를 완성하고 모든 출력 다음 줄에 완료를 한 번만 표시하세요.", "a": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i * i\nprint(total)\nprint(\"완료\")", "c": "n = int(input())\ntotal = 0\n", "t": "응용 · 계산과 판단 이어 쓰기", "e": "각 날짜에 얻은 점수 1, 4, 9, 16을 차례로 더합니다. 출력은 30입니다. 반복 바깥에서 완료를 출력합니다.", "ins": ["4"], "y": "30\n완료", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Call(func=Name(id='int', ctx=Load()), args=[Call(func=Name(id='input', ctx=Load()), args=[], keywords=[])], keywords=[])), Assign(targets=[Name(id='total', ctx=Store())], value=Constant(value=0)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[Assign(targets=[Name(id='total', ctx=Store())], value=BinOp(left=Name(id='total', ctx=Load()), op=Add(), right=BinOp(left=Name(id='i', ctx=Load()), op=Mult(), right=Name(id='i', ctx=Load()))))], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='total', ctx=Load())], keywords=[])), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Constant(value='완료')], keywords=[]))], type_ignores=[])", "h1": "이전 합을 이어 받아요.", "h2": "초기화, 갱신, 출력 위치를 나눠 보세요.", "h3": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + □\nprint(total)"}, {"p": "정수 n(3~8)을 한 줄 입력받으세요. 1부터 n까지 홀수만 for로 누적해 합을 한 줄 출력하세요.", "a": "n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    if i % 2 == 1:\n        total = total + i\nprint(total)", "c": "", "t": "선택 도전 · 직접 작성", "e": "1, 3, 5, 7만 더해 16이 됩니다.", "ins": ["7"], "y": "16", "sig": "Module(body=[Assign(targets=[Name(id='n', ctx=Store())], value=Call(func=Name(id='int', ctx=Load()), args=[Call(func=Name(id='input', ctx=Load()), args=[], keywords=[])], keywords=[])), Assign(targets=[Name(id='total', ctx=Store())], value=Constant(value=0)), For(target=Name(id='i', ctx=Store()), iter=Call(func=Name(id='range', ctx=Load()), args=[Constant(value=1), BinOp(left=Name(id='n', ctx=Load()), op=Add(), right=Constant(value=1))], keywords=[]), body=[If(test=Compare(left=BinOp(left=Name(id='i', ctx=Load()), op=Mod(), right=Constant(value=2)), ops=[Eq()], comparators=[Constant(value=1)]), body=[Assign(targets=[Name(id='total', ctx=Store())], value=BinOp(left=Name(id='total', ctx=Load()), op=Add(), right=Name(id='i', ctx=Load())))], orelse=[])], orelse=[]), Expr(value=Call(func=Name(id='print', ctx=Load()), args=[Name(id='total', ctx=Load())], keywords=[]))], type_ignores=[])", "h1": "이전 합을 이어 받아요.", "h2": "초기화, 갱신, 출력 위치를 나눠 보세요.", "h3": "n = int(input())\ntotal = 0\nfor i in range(□):\n    □"}]}], "exam": false}, E=D.exam,$=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let u=0,j=E?0:-2,answers={},done={},sent=false,timer,anim,worker,serial=0,queue={},started=false
+const engine=()=>{
+let lib
+onmessage=async({data:{id,c,inputs}})=>{
+try{
+if(!lib){const url='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';importScripts(url+'pyodide.js');lib=loadPyodide({indexURL:url})}
+const py=await lib
+py.globals.set('src',c);py.globals.set('raw',JSON.stringify(inputs))
+let lines=JSON.parse(py.runPython(`
+import ast,json
+def trace(src,inputs):
+    env={}
+    out=[]
+    data=iter(inputs)
+    tree=ast.parse(src)
+    if not tree.body or len(src)>1800:raise ValueError("코드를 1~1800자로 작성하세요.")
+    for n in ast.walk(tree):
+        if not isinstance(n,(ast.For,ast.While,ast.Break,ast.Continue,ast.AugAssign,ast.If,ast.Compare,ast.cmpop,ast.BoolOp,ast.And,ast.Or,ast.Not,ast.Module,ast.Assign,ast.Expr,ast.Name,ast.Store,ast.Load,ast.Call,ast.Constant,ast.BinOp,ast.Add,ast.Sub,ast.Mult,ast.Div,ast.FloorDiv,ast.Mod,ast.UnaryOp,ast.USub,ast.UAdd,ast.Subscript,ast.Slice,ast.JoinedStr,ast.FormattedValue)):
+            raise ValueError("이번 단원에서 배운 반복문과 앞서 배운 명령으로 작성하세요.")
+        if isinstance(n,ast.Call) and (not isinstance(n.func,ast.Name) or n.func.id not in ('print','input','int','float','str','range') or n.func.id!='range' and len(n.args)!=(0 if n.func.id=='input' else 1)):raise ValueError("input()에는 값을 넣지 않고 print에는 값 하나만 넣으세요.")
+        if isinstance(n,ast.FormattedValue) and n.format_spec:raise ValueError("중괄호에는 이름이나 식만 적으세요.")
+    sig=ast.dump(tree)
+    vals=[]
+    def snap(num,flag=None):
+        if len(out)>=1200:raise ValueError("실행이 1200단계를 넘었어요. 종료 조건과 변수 갱신, continue 위치를 확인하세요. 입력이 크면 줄여 보세요.")
+        if any(len(str(v))>1500 for v in env.values()):raise ValueError("한 변수의 값이 너무 깁니다.")
+        out.append([num,vals[:],None,[k+' = '+repr(v) for k,v in env.items()]+([] if flag is None else ['조건 → '+str(bool(flag))])])
+        vals.clear()
+        return flag
+    def mark(n):
+        return ast.Expr(ast.Call(ast.Name('_snap',ast.Load()),[ast.Constant(n.lineno)],[]))
+    def decorate(block):
+        seq=[]
+        for n in block:
+            if isinstance(n,(ast.While,ast.If,ast.For)):
+                n.body=decorate(n.body)
+                n.orelse=decorate(n.orelse)
+                if isinstance(n,ast.For):n.body.insert(0,mark(n))
+                else:n.test=ast.Call(ast.Name('_snap',ast.Load()),[ast.Constant(n.lineno),n.test],[])
+                seq.append(n)
+            elif isinstance(n,(ast.Break,ast.Continue)):seq.extend([mark(n),n])
+            else:seq.extend([n,mark(n)])
+        return seq
+    if any(isinstance(n,ast.Name) and n.id=='_snap' for n in ast.walk(tree)):raise ValueError("다른 변수 이름을 쓰세요.")
+    tree.body=decorate(tree.body)
+    g={'__builtins__':{},'_snap':snap,'range':range,'print':lambda v:vals.append(str(v)),'input':lambda:next(data),'int':int,'str':str,'float':float}
+    try:exec(compile(ast.fix_missing_locations(tree),'lesson','exec'),g,env)
+    except SyntaxError:raise
+    except Exception as ex:
+        if isinstance(ex,ValueError) and str(ex).startswith(('실행이','한 변수')):raise
+        raise ValueError({NameError:"변수 이름과 시작값을 확인하세요.",IndexError:"글자 위치가 범위를 벗어났어요.",ValueError:"range의 간격은 0이 될 수 없어요. 입력한 숫자 형식도 확인하세요.",TypeError:"반복 대상과 숫자 자료형을 확인하세요.",StopIteration:"입력 줄이 부족해요.",ZeroDivisionError:"0으로 나눌 수 없어요."}.get(type(ex),"식과 반복 범위를 확인하세요."))
+    return [out,sig]
+def result(src,raw):
+    try:return json.dumps(trace(src,json.loads(raw)))
+    except SyntaxError as ex:raise ValueError(str(ex.lineno)+"행 · 들여쓰기, 따옴표, 괄호, 콜론(:), 비교 기호와 빈칸을 확인하세요.")
+result(src,raw)`))
+postMessage({id,lines:lines[0],sig:lines[1]})
+
+}catch(e){
+ const m=Array.from(String(e).matchAll(/\nValueError: ([^\n]*)/g)).pop()
+ postMessage(m?{id,error:m[1]}:{id,infra:true,error:'실행기를 준비하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.'})
+}
+}}
+function run(c,inputs=[]){return new Promise(resolve=>{
+ const fail=()=>{worker?.terminate();worker=null;Object.values(queue).forEach(f=>f({infra:true,error:'실행 환경을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.'}))}
+ const id=++serial,tm=setTimeout(fail,60000)
+ queue[id]=d=>{clearTimeout(tm);delete queue[id];resolve(d)}
+ try{
+ if(!worker){
+ const url=URL.createObjectURL(new Blob(['('+engine.toString()+')()'],{type:'text/javascript'}))
+ const w=worker=new Worker(url);URL.revokeObjectURL(url)
+ w.onerror=w.onmessageerror=()=>{if(worker===w)fail()}
+ w.onmessage=({data:d})=>{if(worker!==w)return;if(d.infra)fail();else queue[d.id]?.(d)}
+ }
+ worker.postMessage({id,c,inputs})
+ }catch{fail()}
+})}
+const key=()=>u+'-'+j, item=()=>E?D.items[j]:j<0?D.units[u].example:D.units[u].rows[j], initial=x=>E&&x.t<2?'':x.c
+function progress(){
+const n=E?Object.values(answers).filter(s=>s.trim()).length:Object.keys(done).filter(k=>!k.endsWith('-7')).length
+$('meter').max=E?10:21;$('meter').value=n;$('status').textContent=E?'답안 '+n+' / 10':(n===21?D.title+' 배지 획득':'레벨 '+(1+Math.floor(n/7)))+' · 필수 '+n+' / 21'
+}
+function go(a,b){if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}u=a;j=b;render();scrollTo(0,0)}
+function pick(i){
+ const r=D.units[u].reading,ok=i===r.right
+ $('feedback').textContent=(ok?'맞아요. ':'다시 생각해 보세요. ')+r.reason
+ $('choices').querySelectorAll('button').forEach((b,k)=>b.className=k===i?'on':'')
+}
+async function copySample(btn){
+ const src=D.units[u].reading.source
+ try{await navigator.clipboard.writeText(src);btn.textContent='복사 완료'}
+ catch{const r=document.createRange();r.selectNodeContents(btn.closest('.sample').querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='선택됨 · 직접 복사'}
+}
+function preview(l){
+ const r=l.reading
+ const flow=r.flow
+ $('app').innerHTML=`<div class="read"><div class="hero" id="intro"><div class="kicker">${D.title}　/　0${u+1}　${l.t}　·　미리 읽기 약 3분</div><h1>${esc(r.title)}</h1><p>${esc(r.story)}</p></div>
+ <section><h2><span class="num">01</span>오늘 배울 내용</h2><div class="note"><b>목표　</b>${esc(r.goal)}</div>${r.idea}
+ <div class="flow">${flow.map(v=>'<b>'+esc(v)+'</b>').join('<span>→</span>')}</div></section>
+ <section id="explain"><h2><span class="num">02</span>${esc(r.heading)}</h2>
+ <div class="cols"><div class="sample"><div class="codehead">파이썬 코드<button onclick="copySample(this)">복사</button></div><pre>${esc(r.source)}</pre></div><div class="sample result"><div class="codehead">실행 결과</div><pre>${esc(r.output)}</pre></div></div>
+ ${r.parts.map(([a,b])=>`<p><mark>${esc(a)}</mark>　${esc(b)}</p>`).join('')}
+ <details open><summary>조금 더 알아보기</summary>${esc(r.why)}</details><div class="note caution"><b>자주 하는 실수</b><br>${esc(r.mistake)}</div></section>
+ <section id="quiz"><h2><span class="num">03</span>스스로 확인하기</h2><p>${esc(r.question)}</p><div class="bar" id="choices">${r.options.map((a,i)=>`<button onclick="pick(${i})">${esc(a)}</button>`).join('')}</div><p id="feedback" role="status"></p><small>점수에 포함되지 않아요.</small>
+ <div class="note"><b>선생님과 이야기해 봐요</b><br>${esc(r.talk)}</div>
+ <div class="bar"><button class="go" onclick="go(u,-1)">예시 실행하러 가기 →</button><button onclick="go(u,0)">실습 1로 이동</button></div></section></div>`
+}
+const logs={}
+function record(k=key()){return logs[k]??={tries:0,h:0,wrong:0}}
+function predict(){
+ const r=record(),x=item()
+ r.guess=$('guess').value
+ $('guessmsg').textContent=r.guess.trimEnd()===x.predict[1]?'맞아요. 아래 문제에도 적용해 보세요.':'다시 생각해 보세요. '+x.h1
+}
+function report(){
+ const box=$('report')
+ box.innerHTML='<h2>선생님과 함께 보는 학습 기록</h2><p>실행과 채점으로 답을 확인한 횟수와 처음 맞힐 때까지 사용한 도움을 표시해요. 채점 후 열어 본 풀이도 따로 표시해요. 새로고침하면 기록이 사라져요.</p>'+D.units.map((l,a)=>{
+ const help=[]
+ const rows=l.rows.map((x,b)=>{
+ const k=a+'-'+b,r=logs[k]||{},state=r.pass||(r.pending?'선생님 확인':r.tries?'다시 도전':'미채점')
+ if(r.wrong||r.pending||r.pass&&r.pass!=='스스로 해결')help.push(b+1)
+ return '<p><button onclick="document.querySelector(&quot;dialog&quot;).close();go('+a+','+b+')">'+(b+1)+'번</button> '+state+' · 채점 '+(r.tries||0)+'회 · '+(r.h?'힌트 '+r.h+'단계':'힌트 없음')+(r.seen?' · 풀이 열람':'')+'</p>'
+ }).join('')
+ return '<h3>'+l.t+'</h3>함께 짚어 볼 문제 '+(help.join(', ')||'없음')+rows
+ }).join('')+'<button onclick="document.querySelector(`dialog`).close()">닫기</button>'
+ box.showModal()
+}
+function showHelp(){
+ const r=record(),x=item(),box=$('helpBox'),limit=r.pass?4:r.limit||0
+ const opened=Array.from(box.querySelectorAll('details'),el=>el.open)
+ const titles=['힌트 1 · 개념','힌트 2 · 풀이 순서','힌트 3 · 코드 뼈대','풀이 예시 확인']
+ const guide=r.pass?'완료한 문제예요. 원하면 풀이 예시를 확인하세요.':limit===4?'풀이 예시를 열어 내 코드와 비교해 보세요.':limit?'힌트 '+limit+'까지 공개됐어요.':'실행이나 채점을 눌러 답이 틀리면 힌트가 하나씩 펼쳐져요.'
+ box.innerHTML='<p role="status">'+guide+'</p>'+titles.map((name,i)=>i>=limit?'<div style="border-top:1px solid #e5e8eb;padding:12px 0;color:#6b7684">'+name+' · 잠김</div>':'<details><summary>'+name+'</summary><pre>'+esc([x.h1,x.h2,x.h3,x.a][i])+'</pre>'+(i===3?esc(x.e):'')+'</details>').join('')
+ box.querySelectorAll('details').forEach((el,i)=>{
+ el.open=!!opened[i]
+ el.querySelector('summary').onclick=()=>{
+ if(el.open)return
+ if(i===3)r.seen=true
+ else r.h=Math.max(r.h,i+1)
+ }
+ })
+}
+function updateHelp(err){
+ const r=record(),msg=$('msg')
+ const needsHelp=!!err
+ if(needsHelp)r.limit=Math.min(4,(r.limit||0)+1)
+ showHelp()
+ const n=needsHelp?r.limit:r.pass?4:0
+ if(!n)return
+ const el=$('helpBox').querySelectorAll('details')[n-1]
+ if(n<4){
+ el.open=true
+ r.h=Math.max(r.h,n)
+ msg.textContent+=' 힌트 '+n+'을 펼쳤어요.'
+ requestAnimationFrame(()=>{if(el.isConnected)el.querySelector('pre').scrollIntoView({block:'center'})})
+ }else{
+ const btn=document.createElement('button')
+ btn.className='go'
+ btn.textContent='풀이 예시 보기'
+ btn.onclick=()=>{
+ if(!el.open)el.querySelector('summary').click()
+ el.scrollIntoView({block:'center'})
+ }
+ msg.append(document.createElement('br'),btn)
+ }
+}
+function render(){
+clearInterval(anim);progress()
+let x=item(),l=E?null:D.units[u],can=!E||x.t>=2
+$('side').innerHTML=E?'<small>단원 평가 · 100점</small><button onclick="submitExam()" class="go">평가 제출</button>':'<button onclick="report()">학습 기록</button><small>04　반복문</small>'+D.units.map((s,i)=>`<button class="${u===i?'on':''}" onclick="go(${i},-2)">0${i+1}　${s.t}</button>`).join('')+'<small>미리 읽기 → 예시 → 따라 하기 → 기본 → 응용<br>도전 문제는 선택입니다.</small>'
+if(!E){
+ document.body.classList.add('study')
+ $('side').innerHTML=D.units.map((s,i)=>`<button class="${u===i?'on':''}" onclick="go(${i},-2)">0${i+1}　${s.t}</button>`).join('')+'<button onclick="report()">학습 기록</button>'
+ $('guide').innerHTML=(j===-2?'<a href="#intro">개념</a><a href="#explain">코드 읽기</a><a href="#quiz">확인 질문</a>':'<button onclick="go(u,-2)">개념 읽기</button>')+'<button onclick="go(u,-1)">예시</button><button onclick="go(u,0)">실습</button>'
+
+}
+if(!E&&j===-2)return preview(l)
+$('app').innerHTML=`<h1>${E?D.title:l.t}</h1>`+ (E?'':`<div class="bar" style="margin-bottom:16px"><button onclick="go(u,-2)">← 미리 읽기</button><small>${l.note}</small></div>`)+
+`<div class="bar" id="nav">${E?'':`<button class="${j<0?'on':''}" onclick="go(u,-1)">예시</button>`}${(E?D.items:l.rows).map((_,i)=>`<button class="${i===j?'on':''}" onclick="go(u,${i})">${i+1}${E?(answers['0-'+i]?.trim()?' ·':''):(done[u+'-'+i]?' 완료':'')}</button>`).join('')}</div>
+${x.predict?'<section><h2>먼저 결과를 예측해 보세요</h2><pre>'+esc(x.predict[0])+'</pre><label for="guess">실행하면 어떤 결과가 나올까요?</label><textarea id="guess" style="height:84px"></textarea><button onclick="predict()">예측 확인</button><p role="status" id="guessmsg"></p></section>':''}
+<section><span class="pill">${E?['개념 확인','실행 결과 예측','빈칸 채우기','오류 수정','전체 코드 작성'][x.t]+' · 10점':x.t}</span><h2 id="task">${esc(x.p)}</h2>
+${E?(x.t===1?'<pre>'+esc(x.c)+'</pre>':x.t===0?'번호 1 또는 2를 적으세요.':''):(j<0?'<label>예상 출력</label><pre>':'<label>목표 출력 · 문제에서 요구한 방법을 사용하세요</label><pre>')+esc(x.y)+'</pre>'}
+${can&&x.ins.length?'<label>입력할 값<textarea id="stdin" style="min-height:64px;height:76px" '+(E?'readonly':'')+'>'+esc(x.ins.join('\n'))+'</textarea></label>':''}<label for="edit">${can?'파이썬 코드':'답안'}</label><textarea spellcheck="false" id="edit"></textarea>
+<div class="bar">${can?'<button class="go" onclick="execute(false)">실행</button>':''}
+${E||j<0?'':'<button onclick="execute(true)">채점</button>'}${E?'':'<button onclick="copyCode()">복사</button><button onclick="downloadCode()">.py 저장</button>'}
+<button onclick="resetCode()">초기화</button><button onclick="nextTask()">${j<0?"실습 1 시작 →":j===(E?9:7)&& (E||u===2)?(E?'제출 확인':'처음으로'):'다음 →'}</button></div>
+<div id="msg" role="status"></div>${E||j<0?'':'<div id="helpBox"></div>'}<div id="trace"></div></section>`+
+'<footer>'+(!E&&x.ins.length?'채점할 때는 문제에 주어진 입력값을 사용해요. ':'')+'다른 풀이도 선생님과 확인할 수 있어요. 첫 실행은 인터넷 연결이 필요합니다. 새로고침하면 이 창의 기록이 지워집니다.</footer>'
+if(!E&&j>=0){if(x.predict)$('guess').value=record().guess||'';showHelp()}
+$('edit').value=answers[key()]??initial(x)
+$('edit').oninput=()=>{answers[key()]=$('edit').value;clearInterval(anim);$('msg').textContent='';$('trace').innerHTML='';progress()}
+}
+function nextTask(){if(E&&j===9)return submitExam();let last=j===(E?9:7);go(last?(u+1)%3:u,last?-2:j+1)}
+function resetCode(){ $('edit').value=initial(item());$('edit').oninput();if(E){delete answers[key()];progress()}}
+async function copyCode(){try{await navigator.clipboard.writeText($('edit').value)}catch{$('edit').select();document.execCommand('copy')}}
+function downloadCode(){let a=document.createElement('a');let name=prompt('저장할 파일 이름을 입력하세요.',D.title+'-'+(u+1)+'-'+(j+1));if(!name?.trim())return;a.download=name.trim().replace(/\.py$/i,'')+'.py';a.href=URL.createObjectURL(new Blob([$('edit').value],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function check(d,x){
+if(d.error)return d.error
+if(d.lines.flatMap(r=>r[1]).join('\n')!==x.y)return '출력 순서와 값을 살펴보세요. '
+if(!d.sig.includes('Compare(')&&!d.sig.includes('If(')&&!d.sig.includes('Assign(')&&!d.sig.includes('BinOp(')&&!d.sig.includes('Subscript(')&&!d.sig.includes('JoinedStr(')&&!d.sig.includes("id='input'"))return '결과를 바로 적었어요. 문제의 값과 명령으로 만들어 보세요.'
+if(d.sig===x.sig)return ''
+if((x.sig.includes('For(')||x.sig.includes('While('))&&!d.sig.includes('For(')&&!d.sig.includes('While('))return '반복문으로 결과를 만들어 보세요.'
+if(x.sig.includes('If(')&&!d.sig.includes('If('))return '조건에 따라 실행할 부분을 나눠 보세요.'
+
+if(!d.sig.includes("id='input'")&&x.ins.length)return '주어진 값을 직접 쓰지 말고 한 줄씩 입력받으세요.'
+return '선생님 확인 · 출력은 같아요. 결과만 적었는지, 요구한 방법으로 풀었는지 함께 확인하세요.'
+}
+let steps,pos,source
+async function execute(grade){
+const practice=!E&&j>=0
+const custom=practice&&!grade&&$('stdin')&&$('stdin').value!==item().ins.join('\n')
+if(practice&&!custom)grade=true
+const ed=$('edit'),c=ed.value,x=item();clearInterval(anim);$('msg').textContent='파이썬 실행 중…';$('trace').innerHTML=''
+const d=await run(c,grade?x.ins:($('stdin')?.value?$('stdin').value.split('\n'):[]));if(ed!==$('edit')||ed.value!==c)return
+if(custom&&!d.infra){
+ const original=await run(c,x.ins)
+ if(ed!==$('edit')||ed.value!==c)return
+ if(original.infra){$('msg').textContent=original.error;return}grade=true;d.checked=original
+}
+let err=grade?check(d.checked||d,x):d.error; if(grade&&!custom&&x.ins.length)$('stdin').value=x.ins.join('\n')
+$('msg').className=err?'warn':'';$('msg').textContent=err||(grade?'정답입니다.':'실행 완료')
+if(custom)$('msg').textContent+=' 출력은 바꾼 입력값 기준이고, 채점은 원래 입력값 기준이에요.'+(d.error?' '+d.error:'')
+if(grade&&!d.infra){const r=record();r.tries++;r.pending=err.includes('선생님 확인');if(!err)r.pass??=r.seen?'풀이 참고 후 해결':r.h?'힌트로 해결':'스스로 해결';else if(!r.pending)r.wrong++;updateHelp(err)}
+if(grade&&!err){done[key()]=true;progress();$('nav').children[j+1].textContent=(j+1)+' 완료'}
+if(d.error)return
+if(E){$('trace').innerHTML='<pre>'+esc(d.lines.flatMap(r=>r[1]).join('\n'))+'</pre>';return}
+steps=d.lines;source=c.split('\n');pos=steps.length
+$('trace').innerHTML='<div class="cols"><div>실행한 줄<pre id="lines"></pre></div><div>누적 출력<pre id="out"></pre></div></div><b>이 줄까지 저장된 변수</b><pre id="math"></pre><div class="bar"><button onclick="step(-1)">이전 단계</button><button onclick="step(1)">다음 단계</button><button onclick="play()">자동 재생</button><button onclick="clearInterval(anim)">일시 정지</button><select aria-label="재생 속도" id="speed"><option value="1500">느리게</option><option selected value="800">보통</option><option value="350">빠르게</option></select><small id="counter"></small></div>';step(0)
+}
+function step(dx){pos=Math.min(steps.length,Math.max(0,pos+dx));$('lines').innerHTML=source.map((s,i)=>steps[pos-1]?.[0]===i+1?'<mark>'+esc(s)+'</mark>':esc(s)).join('\n');$('out').textContent=steps.slice(0,pos).flatMap(r=>r[1]).join('\n');$('math').textContent=steps[pos-1]?.[3].join('\n')||'아직 저장한 변수가 없어요.';$('counter').textContent=pos+' / '+steps.length;if(pos===steps.length)clearInterval(anim)}
+function play(){clearInterval(anim);if(pos===steps.length)step(-pos);anim=setInterval(()=>step(1),+$('speed').value)}
+function startExam(){
+let m=+$('minutes').value;if(!Number.isInteger(m)||m<1||m>120)return alert('1~120분을 선택하세요.')
+run('print(0)');let end=Date.now()+m*60000
+timer=setInterval(()=>{let s=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=Math.floor(s/60)+'분 '+s%60+'초';if(!s)submitExam(true)},500);render()
+}
+async function submitExam(auto=false){
+if(sent||(!auto&&!confirm('현재 답안을 제출할까요? 미작성 문항은 0점입니다.')))return
+sent=true;clearInterval(timer);$('side').innerHTML='';$('clock').textContent='';$('app').textContent='채점 중입니다…'
+let score=0,review='',miss=[],pending=[]
+for(const [i,x] of D.items.entries()){
+let v=answers['0-'+i]??'',err
+if(x.t<2)err=(x.t===0?v.trim().replace('①','1').replace('②','2'):v.trimEnd())===x.a?'':'다시 확인하세요.'
+else if(!v.trim())err='미작성'
+else{let d=await run(v,x.ins);if(d.infra){$('app').innerHTML='실행 환경 오류로 채점을 보류했습니다. 인터넷 연결을 확인하세요.<button onclick="sent=false;submitExam(true)">같은 답안 재채점</button>';return}err=check(d,x)}
+if(!err)score+=10;else if(err.includes('선생님 확인'))pending.push(i+1);else miss.push(i+1)
+review+='<section><h2>'+ (i+1)+'번 · '+esc(err||'정답')+'</h2><pre>'+esc(x.p)+(x.c?'\n'+esc(x.c):'')+'</pre>내 답안<pre>'+esc(v)+'</pre>정답 예시<pre>'+esc(x.a)+'</pre>'+esc(x.e)+'</section>'
+}
+$('app').innerHTML='<section><h1>'+(pending.length?'점수 확정 보류</h1>자동 채점 정답 '+score+'점 · 선생님 확인 '+pending.join(', ')+'번 (각 10점). 아래 식을 함께 확인하세요.':score+'점 / 100점</h1>'+(score>=80?'평가 기준을 충족했습니다. 다음 진도는 선생님과 확인하세요.':D.title.includes('재평가')?'담당 선생님과 다음 학습을 정하세요.':'평가에서 '+miss.join(', ')+'번을 보충 자료와 함께 연습한 뒤 재평가에 도전하세요.'))+'</section>'+review;scrollTo(0,0)
+}
+if(E){$('app').innerHTML='<section><h1>'+D.title+'</h1><p>10문항 · 각 10점 · 80점 이상 기준 충족</p><p>1~4번은 실행 없이 풉니다. 5~10번은 문제의 조건에 맞게 전체 코드를 작성하세요. 시간 종료 시 자동 제출됩니다. 새로고침하면 답안이 사라집니다. 결과는 선생님께 직접 보여 주세요.</p><label>제한 시간 <input type="number" id="minutes" min="1" max="120" value="20">분</label> <button class="go" onclick="startExam()">평가 시작</button></section>';$('meter').value=0}else render()
+</script></html>

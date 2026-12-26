@@ -1,0 +1,274 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>계산하기_학생용</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#191f28;font:16px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}header{background:white;border-bottom:1px solid #e5e8eb;position:sticky;top:0;z-index:1}header div,main{max-width:1180px;margin:auto;padding:16px 24px}header div,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header b{margin-right:auto}main{display:grid;grid-template-columns:236px 1fr;gap:24px;padding-top:32px}article,aside{min-width:0}aside{position:sticky;top:96px;align-self:start}section{background:white;padding:24px;border-radius:10px;border:1px solid #e5e8eb;margin-bottom:16px}h1,h2,p{margin:0 0 12px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px}small,p{color:#4e5968}label,b,summary{font-weight:700}button,select,input{font:inherit;border:0;border-radius:12px;background:#e8f3ff;color:#1b64da;padding:8px 14px;font-weight:600;cursor:pointer}button:hover{filter:brightness(.96)}button.on,.go{background:#3182f6;color:white}aside button{background:transparent;color:#4e5968;width:100%;text-align:left;margin-bottom:4px}aside small{display:block;margin:16px 12px}progress{accent-color:#3182f6;width:115px}pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f4f6;font:16px/1.75 Menlo,monospace;padding:16px;border:0;border-radius:12px;width:100%;margin:8px 0 16px}textarea{background:#191f28;color:white;min-height:156px;resize:vertical;tab-size:4}summary{cursor:pointer;color:#1b64da}details{padding:12px 0;border-top:1px solid #e5e8eb}.pill,mark{background:#e8f3ff;color:#1b64da;border-radius:8px;padding:4px 8px;font-size:14px;font-weight:700}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>*{min-width:0}.warn{color:#e42939}#msg{white-space:pre-wrap;margin-top:12px}#nav{margin-bottom:16px}#task{white-space:pre-wrap}#clock{font-variant-numeric:tabular-nums}button:disabled{opacity:.5}footer{font-size:14px;color:#4e5968;padding:8px} @media(max-width:800px){main,.cols{display:block}main,header div{padding:12px}aside{position:static}aside button{width:auto}section{padding:16px}header progress{display:none}h1{font-size:24px}}
+
+:root{--sea:#086f67;--deep:#203547;--soft:#eaf5f2}
+body{background:#f2f6f5;color:var(--deep);line-height:1.8}
+header{z-index:5}header div,main{max-width:1104px}header div{padding-block:12px}header b:first-child{color:var(--sea);font-size:14px;letter-spacing:1px}#clock{margin:0}
+progress{accent-color:var(--sea)}button,select,input,.pill,mark{background:var(--soft);color:var(--sea);border-radius:10px}button.on,.go{background:var(--sea)}summary,.num,.kicker{color:var(--sea)}
+section{padding:32px;margin-bottom:24px}h1,h2{line-height:1.4;text-wrap:balance}h2{font-size:24px;margin:12px 0 20px}p{margin-bottom:20px}
+textarea,pre{background:#152c39;color:#f2f6f5;border-radius:10px;line-height:1.8}
+#app label+pre,#app #out{background:var(--soft);color:var(--deep)}
+.study main{display:block;padding-top:24px;max-width:1008px}
+.study #side{display:flex;gap:8px;align-items:center;overflow:auto;position:static;padding:0 0 8px;scrollbar-width:thin}
+.study #side button{width:auto;white-space:nowrap;margin:0;font-size:15px}
+.study #side button:last-child{margin-left:auto;background:white;color:var(--sea);border:1px solid #e5e8eb}
+.study #side:empty{display:none}
+.guide{display:flex;gap:20px;overflow:auto;white-space:nowrap;max-width:100%;scrollbar-width:thin}
+.guide button{background:transparent;padding:0;color:var(--sea);font-size:15px}.guide a{color:var(--deep);font-size:15px;text-decoration:none;font-weight:600}
+.guide a:hover{text-decoration:underline}
+html{scroll-padding-top:112px}
+.hero{padding:40px 8px 24px}.hero h1{font-size:clamp(32px,4vw,48px);margin:12px 0 16px;letter-spacing:-.045em}.hero p{font-size:19px;max-width:760px}
+.kicker,.num{font-weight:700;font-size:15px;letter-spacing:.04em}.num{margin-right:16px}
+.read section{padding:36px 40px;font-size:18px;line-height:1.9}.read h2{margin-top:0;font-size:26px}
+.flow{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--sea)}.flow b{flex:1;background:var(--soft);text-align:center;padding:12px 8px;border-radius:10px}
+.sample{border-radius:10px;overflow:hidden;background:#152c39;color:white;margin-bottom:24px}.sample pre{margin:0;padding:20px}.codehead{display:flex;align-items:center;justify-content:space-between;background:#213d4c;padding:8px 16px;font-weight:600;font-size:14px;min-height:52px}.codehead button{padding:4px 12px;color:white;background:#405968}
+.result{background:var(--soft)}.result .codehead{background:var(--sea)}.result pre{background:transparent;color:var(--deep)}
+.note{background:var(--soft);border-left:4px solid var(--sea);padding:16px 20px;margin:20px 0;border-radius:0 10px 10px 0}.caution{background:#fff7e7;border-color:#c17612}
+.read details{padding:16px 0}.read summary{margin-bottom:8px}.read mark{font:600 16px Menlo,monospace}
+#nav{gap:8px}#nav button{min-width:44px}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #3182f6;outline-offset:2px}
+@media(max-width:800px){header div{gap:4px 12px}header b:first-child{font-size:12px}#status{font-size:13px}.guide{width:100%;gap:16px}.guide a{font-size:14px}.study main{padding:12px}.hero{padding:24px 4px 12px}.hero p{font-size:17px}section,.read section{padding:20px 16px;font-size:16px}.read h2,h2{font-size:21px}.flow{flex-direction:column;gap:4px}.flow b{width:100%}.flow span{transform:rotate(90deg)}.sample{margin-bottom:16px}button{padding:8px 12px}.study #side button{font-size:14px}.read mark{font-size:14px}html{scroll-padding-top:132px}}
+@media(max-width:760px){.study #side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.study #side button{margin:0!important;width:100%;padding:8px 4px;text-align:center;white-space:normal;font-size:13px}}
+#helpBox{margin:16px 0}#helpBox details[open]{background:#e8f3ff;padding:12px 16px;border-radius:12px}#helpBox details pre{white-space:pre-wrap;color:#191f28;background:transparent;padding:0;margin:8px 0;font:inherit}#helpBox p{font-size:14px;margin:8px 0}
+</style>
+<header><div><b>IN-CODING · PYTHON LAB</b><span id="status"></span><progress id="meter"></progress><b id="clock"></b><nav class="guide" id="guide" aria-label="학습 단계"></nav></div></header>
+<main><aside id="side"></aside><article id="app"></article></main><dialog id="report" style="width:min(540px,94vw);border:1px solid #e5e8eb;border-radius:10px"><form method="dialog"><button>닫기</button></form></dialog>
+<script>
+const D={"exam": false, "units": [{"t": "사칙연산", "note": "따옴표 밖의 +, -, *, /는 두 수를 계산해요.", "reading": {"goal": "글자를 보여 주는 코드와 값을 계산하는 코드를 구별할 수 있어요.", "title": "전광판이 계산기도 될까요?", "story": "축제 부스에 연필이 6자루씩 4상자입니다. 전광판에 6 * 4라는 식을 보여 주려는 친구도 있고, 연필이 모두 몇 자루인지 알려 주려는 친구도 있어요. 두 화면을 어떻게 다르게 만들까요?", "idea": "계산에 쓰이는 기호를 연산자라고 해요. +는 더하기, -는 빼기예요. 키보드에서는 곱하기를 별표 *로, 나누기를 빗금 /로 적어요. 숫자와 기호를 따옴표로 감싸면 파이썬은 그 안을 계산하지 않고 글자로 읽어요.", "heading": "코드와 결과를 한 줄씩 짝지어 보세요", "source": "print(\"6 * 4\")\nprint(6 * 4)\nprint(24 / 4)", "output": "6 * 4\n24\n6.0", "parts": [["식 보여 주기", "따옴표 안에 들어간 6 * 4는 공백과 별표까지 그대로 보여요."], ["전체 구하기", "6을 네 번 더하면 24예요. 파이썬이 먼저 6 * 4를 계산하고 print가 그 값을 보여 줘요."], ["나누어 보기", "24를 네 상자에 똑같이 나누면 한 상자에 6자루예요. /로 계산한 값은 6.0처럼 소수점이 붙어요."]], "why": "연필 3자루를 더 받으면 24 + 3, 3자루를 나눠 주면 24 - 3이에요. 무엇을 구하는지 먼저 말해 보세요. 실습에서는 결과 숫자만 적지 말고 상황을 식으로 옮겨요.", "mistake": "곱하기는 영문자 x나 × 대신 *를 씁니다. 나눗셈에서 나누는 수는 0이 될 수 없어요.", "question": "print(\"12 - 5\")를 실행하면 무엇이 보일까요?", "options": ["7", "12 - 5"], "right": 1, "reason": "따옴표를 빼야 12에서 5를 뺀 값이 나와요.", "talk": "똑같이 6을 나타내는데 6.0이 출력되는 이유는 무엇일까요?"}, "example": {"t": "예시 · 채점 제외", "c": "print(8 + 3)\nprint(8 - 3)\nprint(8 * 3)\nprint(8 / 2)", "y": "11\n5\n24\n4.0", "p": "각 줄의 결과를 먼저 예상하세요. 8을 10으로 바꾸고 다시 실행해 보세요."}, "rows": [{"p": "별이 11개 있었는데 7개를 더 받았어요. 전체 별 개수가 나오도록 □에 연산 기호를 넣으세요.", "t": "따라 하기 · 빈칸 채우기", "c": "print(11 □ 7)", "a": "print(11 + 7)", "e": "새로 받은 만큼 더합니다.", "y": "18", "sig": [[["Add"], [7, 11]]], "h1": "각 수가 나타내는 양과 답의 단위를 말해 보세요.", "h2": "같은 양이 반복되는지, 전체를 나누는지, 양이 늘거나 줄어드는지 확인하세요."}, {"p": "색종이 20장 중 6장을 사용했어요. 남은 장수를 계산해 출력하는 코드를 한 줄로 작성하세요.", "t": "따라 하기 · 직접 작성", "c": "", "a": "print(20 - 6)", "e": "처음 장수에서 사용한 장수를 뺍니다.", "y": "14", "sig": [[["Sub"], [6, 20]]], "h1": "각 수가 나타내는 양과 답의 단위를 말해 보세요.", "h2": "같은 양이 반복되는지, 전체를 나누는지, 양이 늘거나 줄어드는지 확인하세요."}, {"p": "한 줄에 의자가 9개씩 5줄 있어요. 전체 의자 수가 나오도록 잘못된 연산 기호를 고치세요.", "t": "기본 · 코드 고치기", "c": "print(9 + 5)", "a": "print(9 * 5)", "e": "같은 개수가 다섯 번 반복됩니다.", "y": "45", "sig": [[["Mult"], [5, 9]]], "h1": "각 수가 나타내는 양과 답의 단위를 말해 보세요.", "h2": "같은 양이 반복되는지, 전체를 나누는지, 양이 늘거나 줄어드는지 확인하세요.", "predict": ["print(6 * 4)", "24"]}, {"p": "우유 18병을 3팀에 똑같이 나눠요. 한 팀이 받는 양을 소수점까지 표시하도록 □에 연산 기호를 넣으세요.", "t": "기본 · 빈칸 채우기", "c": "print(18 □ 3)", "a": "print(18 / 3)", "e": "나누기 결과는 6.0으로 보입니다.", "y": "6.0", "sig": [[["Div"], [3, 18]]], "h1": "각 수가 나타내는 양과 답의 단위를 말해 보세요.", "h2": "같은 양이 반복되는지, 전체를 나누는지, 양이 늘거나 줄어드는지 확인하세요."}, {"p": "지금은 35 - 8이라는 식이 글자로 나와요. 실행하면 계산한 값이 나오도록 코드를 고치세요.", "t": "기본 · 코드 고치기", "c": "print(\"35 - 8\")", "a": "print(35 - 8)", "e": "따옴표를 지우면 식을 계산합니다.", "y": "27", "sig": [[["Sub"], [8, 35]]], "h1": "각 수가 나타내는 양과 답의 단위를 말해 보세요.", "h2": "같은 양이 반복되는지, 전체를 나누는지, 양이 늘거나 줄어드는지 확인하세요."}, {"p": "두 경기에서 13점과 16점을 얻었어요. 첫 줄에는 합계가, 둘째 줄에는 큰 점수에서 작은 점수를 뺀 값이 나오도록 두 곳의 □를 채우세요.", "t": "응용 · 빈칸 채우기", "c": "print(13 □ 16)\nprint(16 □ 13)", "a": "print(13 + 16)\nprint(16 - 13)", "e": "첫 줄은 더하고 둘째 줄은 뺍니다.", "y": "29\n3", "sig": [[["Add"], [13, 16]], [["Sub"], [13, 16]]], "h1": "각 수가 나타내는 양과 답의 단위를 말해 보세요.", "h2": "같은 양이 반복되는지, 전체를 나누는지, 양이 늘거나 줄어드는지 확인하세요."}, {"p": "물 15리터를 4통에 똑같이 나눠요. 한 통에 담기는 양이 나오도록 나눗셈에서 두 수의 순서를 고치세요.", "t": "응용 · 코드 고치기", "c": "print(4 / 15)", "a": "print(15 / 4)", "e": "전체 양을 통 수로 나누면 소수 부분까지 알 수 있습니다.", "y": "3.75", "sig": [[["Div"], [4, 15]]], "h1": "각 수가 나타내는 양과 답의 단위를 말해 보세요.", "h2": "같은 양이 반복되는지, 전체를 나누는지, 양이 늘거나 줄어드는지 확인하세요."}, {"p": "빵이 한 봉지에 7개씩 6봉지 있어요. 첫 줄에는 전체 빵 개수를 곱셈으로, 둘째 줄에는 빵 42개를 7명에게 똑같이 나눈 양을 /로 계산해 출력하는 코드를 작성하세요.", "t": "도전 · 직접 작성", "c": "", "a": "print(7 * 6)\nprint(42 / 7)", "e": "곱셈 결과와 나눗셈 결과의 소수점 차이도 확인하세요.", "y": "42\n6.0", "sig": [[["Mult"], [6, 7]], [["Div"], [7, 42]]], "h1": "각 수가 나타내는 양과 답의 단위를 말해 보세요.", "h2": "같은 양이 반복되는지, 전체를 나누는지, 양이 늘거나 줄어드는지 확인하세요."}]}, {"t": "괄호와 우선순위", "note": "묶음 하나의 양을 먼저 구할 때는 그 부분을 괄호로 감싸세요.", "reading": {"goal": "같은 수와 기호로도 묶는 위치에 따라 답이 달라지는 이유를 설명할 수 있어요.", "title": "간식 한 봉지를 더 줄까요, 매번 더 줄까요?", "story": "세 팀에 쿠키를 4개씩 주고 2개를 더 준비해요. 그런데 2개가 전체 여분일까요, 팀마다 줄 추가 쿠키일까요? 어떤 수를 먼저 묶는지가 달라져요.", "idea": "연산을 실행하는 순서를 우선순위라고 해요. 식 안쪽 괄호를 먼저 계산하고, 곱하기와 나누기를 더하기와 빼기보다 먼저 계산해요. 같은 순위라면 왼쪽부터 진행해요.", "heading": "코드와 결과를 한 줄씩 짝지어 보세요", "source": "print(2 + 4 * 3)\nprint((2 + 4) * 3)\nprint(18 / 3 * 2)", "output": "14\n18\n12.0", "parts": [["전체 여분", "4 × 3 = 12 → 2 + 12 = 14입니다. 2개는 한 번만 더해요."], ["팀마다 여분", "2 + 4 = 6 → 6 × 3 = 18입니다. 2개가 세 번 들어가요."], ["같은 순위", "18 ÷ 3 = 6.0 → 6.0 × 2 = 12.0입니다. 곱셈을 무조건 먼저 하지는 않아요."]], "why": "print 뒤에 붙는 괄호는 무엇을 보여 줄지 알려 줘요. print((2 + 4) * 3)에서 안쪽 (2 + 4)는 합을 먼저 구하라는 뜻이에요. 괄호의 역할을 손가락으로 구분해 보세요.", "mistake": "괄호를 하나 열면 하나 닫아야 해요. 닫는 위치가 달라지면 먼저 계산하는 부분도 달라져요.", "question": "print(10 - 2 * 3)의 결과는 무엇일까요?", "options": ["4", "24"], "right": 0, "reason": "2 × 3을 먼저 구해요. 24를 만들려면 10 - 2를 괄호로 묶어야 해요.", "talk": "전체에 한 번 더할 때와 한 묶음마다 더할 때 식이 어떻게 달라지나요?"}, "example": {"t": "예시 · 채점 제외", "c": "print(3 + 5 * 2)\nprint((3 + 5) * 2)", "y": "13\n16", "p": "두 줄에 쓰인 숫자는 같아요. 계산 순서 창에서 첫 단계가 어떻게 다른지 찾아보세요."}, "rows": [{"p": "한 세트에는 사탕 3개와 젤리 2개가 있어요. 4세트에 든 사탕과 젤리의 전체 개수가 나오도록 □에 연산 기호를 넣으세요.", "t": "따라 하기 · 빈칸 채우기", "c": "print((3 □ 2) * 4)", "a": "print((3 + 2) * 4)", "e": "한 세트의 두 종류를 먼저 더합니다.", "y": "20", "sig": [[["Add", "Mult"], [2, 3, 4]]], "h1": "계산 순서가 달라지면 답도 달라질 수 있어요.", "h2": "먼저 구해야 하는 양에 밑줄을 그어 보세요. 다른 계산보다 먼저 처리되나요?"}, {"p": "한 상자에 6자루씩 든 연필 3상자와 낱개 연필 5자루가 있어요. 전체 연필 수를 계산해 출력하는 코드를 한 줄로 작성하세요.", "t": "따라 하기 · 직접 작성", "c": "", "a": "print(6 * 3 + 5)", "e": "낱개는 상자 수를 곱한 뒤 한 번만 더합니다.", "y": "23", "sig": [[["Add", "Mult"], [3, 5, 6]]], "h1": "계산 순서가 달라지면 답도 달라질 수 있어요.", "h2": "먼저 구해야 하는 양에 밑줄을 그어 보세요. 다른 계산보다 먼저 처리되나요?"}, {"p": "20점에서 4점을 뺀 뒤 남은 점수를 두 배로 만들려고 해요. 지금은 곱셈이 먼저 됩니다. 뺄셈부터 하도록 식에 괄호를 넣으세요.", "t": "기본 · 코드 고치기", "c": "print(20 - 4 * 2)", "a": "print((20 - 4) * 2)", "e": "두 배가 되는 부분 전체를 묶습니다.", "y": "32", "sig": [[["Mult", "Sub"], [2, 4, 20]]], "h1": "계산 순서가 달라지면 답도 달라질 수 있어요.", "h2": "먼저 구해야 하는 양에 밑줄을 그어 보세요. 다른 계산보다 먼저 처리되나요?", "predict": ["print(9 - 2 * 3)", "3"]}, {"p": "36을 6으로 나눈 뒤 그 결과를 3배 하려고 해요. 지금은 곱셈이 먼저 됩니다. 나눗셈부터 하도록 괄호를 고치세요.", "t": "기본 · 코드 고치기", "c": "print(36 / (6 * 3))", "a": "print(36 / 6 * 3)", "e": "같은 우선순위는 왼쪽부터 계산합니다.", "y": "18.0", "sig": [[["Div", "Mult"], [3, 6, 36]]], "h1": "계산 순서가 달라지면 답도 달라질 수 있어요.", "h2": "먼저 구해야 하는 양에 밑줄을 그어 보세요. 다른 계산보다 먼저 처리되나요?"}, {"p": "주스 12병과 8병을 합쳐 5팀에 똑같이 나눠요. 지금은 8병만 나누고 있어요. 전체를 나눈 값이 나오도록 식에 괄호를 넣으세요.", "t": "기본 · 코드 고치기", "c": "print(12 + 8 / 5)", "a": "print((12 + 8) / 5)", "e": "두 수를 더한 전체가 나눠질 양입니다.", "y": "4.0", "sig": [[["Add", "Div"], [5, 8, 12]]], "h1": "계산 순서가 달라지면 답도 달라질 수 있어요.", "h2": "먼저 구해야 하는 양에 밑줄을 그어 보세요. 다른 계산보다 먼저 처리되나요?"}, {"p": "입장료는 한 사람당 900원이고 각자 100원씩 할인받아요. 한 사람의 할인된 입장료를 먼저 계산한 뒤 3명의 요금을 구하도록 식을 고치세요.", "t": "응용 · 코드 고치기", "c": "print(900 - 100 * 3)", "a": "print((900 - 100) * 3)", "e": "먼저 한 사람의 할인된 요금을 구합니다.", "y": "2400", "sig": [[["Mult", "Sub"], [3, 100, 900]]], "h1": "계산 순서가 달라지면 답도 달라질 수 있어요.", "h2": "먼저 구해야 하는 양에 밑줄을 그어 보세요. 다른 계산보다 먼저 처리되나요?"}, {"p": "5000원을 내고 700원짜리 빵 4개를 샀어요. 거스름돈이 나오도록 □에 빵 4개의 가격을 구하는 식을 넣으세요.", "t": "응용 · 빈칸 채우기", "c": "print(5000 - □)", "a": "print(5000 - 700 * 4)", "e": "빵 전체 가격을 먼저 계산합니다.", "y": "2200", "sig": [[["Mult", "Sub"], [4, 700, 5000]]], "h1": "계산 순서가 달라지면 답도 달라질 수 있어요.", "h2": "먼저 구해야 하는 양에 밑줄을 그어 보세요. 다른 계산보다 먼저 처리되나요?"}, {"p": "8, 2, 3과 기호 +, *의 순서를 유지해 두 줄의 코드를 작성하세요. 첫 줄은 곱셈부터, 둘째 줄은 덧셈부터 계산하도록 괄호를 활용하세요.", "t": "도전 · 직접 작성", "c": "", "a": "print(8 + 2 * 3)\nprint((8 + 2) * 3)", "e": "둘째 줄에서만 두 수를 괄호로 묶습니다.", "y": "14\n30", "sig": [[["Add", "Mult"], [2, 3, 8]], [["Add", "Mult"], [2, 3, 8]]], "h1": "계산 순서가 달라지면 답도 달라질 수 있어요.", "h2": "먼저 구해야 하는 양에 밑줄을 그어 보세요. 다른 계산보다 먼저 처리되나요?"}]}, {"t": "몫과 나머지", "note": "완성한 묶음은 //, 남은 낱개는 %로 구합니다.", "reading": {"goal": "한 묶음의 크기를 보고 완성된 묶음 수와 남은 개수를 따로 구할 수 있어요.", "title": "쿠키 17개를 5개씩 포장하면 몇 봉지가 될까요?", "story": "쿠키를 부수지 않고 한 봉지에 꼭 5개씩 담아요. [5개] [5개] [5개]와 낱개 2개가 남아요. 포장한 봉지 수와 남은 쿠키 수는 서로 다른 질문이에요.", "idea": "양의 정수를 나눌 때 //는 가득 채운 묶음 수인 몫을, %는 묶음을 만들고 남은 나머지를 구해요. /는 소수 부분까지 포함한 나눗셈이에요.", "heading": "코드와 결과를 한 줄씩 짝지어 보세요", "source": "print(17 / 5)\nprint(17 // 5)\nprint(17 % 5)", "output": "3.4\n3\n2", "parts": [["3.4", "쿠키를 나눠도 된다면 한 묶음의 0.4만큼이 더 있어요."], ["3봉지", "5개씩 3번 담으면 15개를 써요. 4번째 봉지를 채우기에는 모자라요."], ["2개", "17 - 15 = 2입니다. 나머지는 언제나 한 묶음의 크기보다 작아요."]], "why": "몫과 나머지를 구했다면 거꾸로 확인하세요. 묶음 크기 × 몫 + 나머지 = 전체이므로 5 × 3 + 2 = 17이에요. //와 %도 곱셈과 같은 우선순위예요.", "mistake": "%는 여기서 퍼센트가 아니에요. 나누어떨어지면 나머지는 0이고, 한 묶음도 못 만들면 몫이 0이에요.", "question": "수첩 14권을 4권씩 묶을 때 남은 권수는 어떤 식으로 구할까요?", "options": ["14 // 4", "14 % 4"], "right": 1, "reason": "몫 3은 묶음 수이고 나머지 2가 남은 수첩 수예요.", "talk": "남은 쿠키가 5개 이상일 수 없는 이유를 설명해 보세요."}, "example": {"t": "예시 · 채점 제외", "c": "print(23 // 6)\nprint(23 % 6)", "y": "3\n5", "p": "23을 24로 바꾸면 두 번째 줄이 어떻게 달라질까요?"}, "rows": [{"p": "공 19개를 한 상자에 4개씩 담아요. 꽉 찬 상자 수가 나오도록 □에 알맞은 연산 기호를 넣으세요.", "t": "따라 하기 · 빈칸 채우기", "c": "print(19 □ 4)", "a": "print(19 // 4)", "e": "낱개를 제외한 묶음 수입니다.", "y": "4", "sig": [[["FloorDiv"], [4, 19]]], "h1": "묶음 수와 낱개 수는 서로 다른 양이에요.", "h2": "전체와 한 묶음의 크기를 찾고, 답의 단위가 무엇인지 확인하세요."}, {"p": "스티커 22장을 5장씩 묶어요. 묶음에 들어가지 못하고 남은 장수를 계산해 출력하는 코드를 한 줄로 작성하세요.", "t": "따라 하기 · 직접 작성", "c": "", "a": "print(22 % 5)", "e": "묶고 남은 개수는 나머지입니다.", "y": "2", "sig": [[["Mod"], [5, 22]]], "h1": "묶음 수와 낱개 수는 서로 다른 양이에요.", "h2": "전체와 한 묶음의 크기를 찾고, 답의 단위가 무엇인지 확인하세요."}, {"p": "12명이 3명씩 팀을 만들어요. 지금은 팀 수가 나옵니다. 팀에 들어가지 못하고 남은 사람 수가 나오도록 연산 기호를 고치세요.", "t": "기본 · 코드 고치기", "c": "print(12 // 3)", "a": "print(12 % 3)", "e": "나누어떨어지는지 확인하세요.", "y": "0", "sig": [[["Mod"], [3, 12]]], "h1": "묶음 수와 낱개 수는 서로 다른 양이에요.", "h2": "전체와 한 묶음의 크기를 찾고, 답의 단위가 무엇인지 확인하세요.", "predict": ["print(17 % 5)", "2"]}, {"p": "구슬이 3개 있고 한 묶음을 만들려면 8개가 필요해요. 완성할 수 있는 묶음 수가 나오도록 식에서 두 수의 순서를 고치세요.", "t": "기본 · 코드 고치기", "c": "print(8 // 3)", "a": "print(3 // 8)", "e": "전체 개수를 앞에 둡니다.", "y": "0", "sig": [[["FloorDiv"], [3, 8]]], "h1": "묶음 수와 낱개 수는 서로 다른 양이에요.", "h2": "전체와 한 묶음의 크기를 찾고, 답의 단위가 무엇인지 확인하세요."}, {"p": "빵 29개를 한 봉지에 6개씩 담아요. 지금은 남은 빵 수가 먼저 나와요. 가득 찬 봉지 수가 첫 줄에, 남은 빵 수가 둘째 줄에 나오도록 코드를 고치세요.", "t": "기본 · 코드 고치기", "c": "print(29 % 6)\nprint(29 // 6)", "a": "print(29 // 6)\nprint(29 % 6)", "e": "첫 줄에 몫을 출력합니다.", "y": "4\n5", "sig": [[["FloorDiv"], [6, 29]], [["Mod"], [6, 29]]], "h1": "묶음 수와 낱개 수는 서로 다른 양이에요.", "h2": "전체와 한 묶음의 크기를 찾고, 답의 단위가 무엇인지 확인하세요."}, {"p": "135초를 분과 초로 나타내세요. 1분은 60초예요. 첫 줄에는 분이, 둘째 줄에는 남은 초가 나오도록 두 곳의 □를 채우세요.", "t": "응용 · 빈칸 채우기", "c": "print(135 □ 60)\nprint(135 □ 60)", "a": "print(135 // 60)\nprint(135 % 60)", "e": "60초로 몇 묶음인지 구한 뒤 남은 초를 계산합니다.", "y": "2\n15", "sig": [[["FloorDiv"], [60, 135]], [["Mod"], [60, 135]]], "h1": "묶음 수와 낱개 수는 서로 다른 양이에요.", "h2": "전체와 한 묶음의 크기를 찾고, 답의 단위가 무엇인지 확인하세요."}, {"p": "1000원과 500원을 합쳐 한 개에 400원인 빵을 사려고 해요. 지금은 500원만 빵값으로 나누고 있어요. 가진 돈을 모두 합친 뒤 살 수 있는 최대 개수를 구하도록 식을 고치세요.", "t": "응용 · 코드 고치기", "c": "print(1000 + 500 // 400)", "a": "print((1000 + 500) // 400)", "e": "먼저 가진 돈을 괄호로 묶습니다.", "y": "3", "sig": [[["Add", "FloorDiv"], [400, 500, 1000]]], "h1": "묶음 수와 낱개 수는 서로 다른 양이에요.", "h2": "전체와 한 묶음의 크기를 찾고, 답의 단위가 무엇인지 확인하세요."}, {"p": "공책 18권과 13권을 합쳐 7권씩 묶어요. 첫 줄에는 완성한 묶음 수를, 둘째 줄에는 남은 공책 수를 계산해 출력하는 코드를 작성하세요.", "t": "도전 · 직접 작성", "c": "", "a": "print((18 + 13) // 7)\nprint((18 + 13) % 7)", "e": "같은 합을 두 번 사용하고 나눗셈 기호만 바꿉니다.", "y": "4\n3", "sig": [[["Add", "FloorDiv"], [7, 13, 18]], [["Add", "Mod"], [7, 13, 18]]], "h1": "묶음 수와 낱개 수는 서로 다른 양이에요.", "h2": "전체와 한 묶음의 크기를 찾고, 답의 단위가 무엇인지 확인하세요."}]}], "title": "계산하기"}, E=D.exam,$=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let u=0,j=E?0:-2,answers={},done={},sent=false,timer,anim,worker,serial=0,queue={},started=false
+const engine=()=>{
+let lib
+onmessage=async({data:{id,c}})=>{
+try{
+if(!lib){const url='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';importScripts(url+'pyodide.js');lib=loadPyodide({indexURL:url})}
+const py=await lib
+py.globals.set('src',c)
+let lines=JSON.parse(py.runPython(`
+import ast,io,contextlib,json
+def trace(src):
+ if len(src)>2000: raise ValueError('코드를 2,000자 이내로 줄이세요.')
+ rows=[]
+ for i,line in enumerate(src.splitlines(),1):
+  if not line.strip():continue
+  try:n=ast.parse(line,mode='eval').body
+  except IndentationError:raise ValueError(f'{i}행 맨 앞의 공백이나 탭을 지우세요.')
+  except SyntaxError as e:
+   if 'leading zeros' in e.msg:raise ValueError(f'{i}행에서 번호 앞의 0을 남기려면 따옴표로 감싸세요. 정수라면 앞의 0을 지우세요.')
+   if '□' in line:raise ValueError(f'{i}행의 □를 먼저 채우세요.')
+   raise ValueError(f'{i}행에서 괄호와 따옴표의 짝을 확인하세요.')
+  if not isinstance(n,ast.Call) or not isinstance(n.func,ast.Name) or n.func.id!='print':raise ValueError(f'{i}행에서 소문자 print를 사용하세요.')
+  if len(n.args)!=1 or n.keywords:raise ValueError(f'{i}행의 print 안에 식을 하나만 넣으세요.')
+  a=n.args[0]
+  def valid(x):
+   if isinstance(x,ast.Constant):return type(x.value)==int and x.value<=10000000
+   return isinstance(x,ast.BinOp) and isinstance(x.op,(ast.Add,ast.Sub,ast.Mult,ast.Div,ast.FloorDiv,ast.Mod)) and valid(x.left) and valid(x.right)
+  if len(list(ast.walk(a)))>80 or not ((isinstance(a,ast.Constant) and type(a.value)==str) or valid(a)):raise ValueError(f'{i}행은 양의 정수와 0으로 만든 사칙연산, //, % 또는 문구만 사용할 수 있어요.')
+  steps=[]
+  def calc(x):
+   if isinstance(x,ast.Constant):return x.value
+   left=calc(x.left)
+   right=calc(x.right)
+   sym={ast.Add:'+',ast.Sub:'-',ast.Mult:'*',ast.Div:'/',ast.FloorDiv:'//',ast.Mod:'%'}[type(x.op)]
+   if sym in ('/','//','%') and right==0:raise ValueError(f'{i}행에서 0으로 나눌 수 없어요.')
+   value=eval(compile(ast.Expression(x),'<expr>','eval'),{'__builtins__':{}})
+   steps.append(f'{left} {sym} {right} = {value}')
+   return value
+  value=calc(a)
+  sig=[sorted(type(t.op).__name__ for t in ast.walk(a) if isinstance(t,ast.BinOp)),sorted(t.value for t in ast.walk(a) if isinstance(t,ast.Constant) and type(t.value)==int)]
+  rows.append([i,str(value),sig,steps])
+ if not rows:raise ValueError('코드를 먼저 적으세요.')
+ return json.dumps(rows)
+trace(src)`))
+postMessage({id,lines})
+
+}catch(e){
+ const m=String(e).match(/\nValueError: ([^\n]*)/)
+ postMessage(m?{id,error:m[1]}:{id,infra:true,error:'실행기를 준비하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.'})
+}
+}}
+function run(c){return new Promise(resolve=>{
+ const fail=()=>{worker?.terminate();worker=null;Object.values(queue).forEach(f=>f({infra:true,error:'실행 환경을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.'}))}
+ const id=++serial,tm=setTimeout(fail,60000)
+ queue[id]=d=>{clearTimeout(tm);delete queue[id];resolve(d)}
+ try{
+ if(!worker){
+ const url=URL.createObjectURL(new Blob(['('+engine.toString()+')()'],{type:'text/javascript'}))
+ const w=worker=new Worker(url);URL.revokeObjectURL(url)
+ w.onerror=w.onmessageerror=()=>{if(worker===w)fail()}
+ w.onmessage=({data:d})=>{if(worker!==w)return;if(d.infra)fail();else queue[d.id]?.(d)}
+ }
+ worker.postMessage({id,c})
+ }catch{fail()}
+})}
+const key=()=>u+'-'+j, item=()=>E?D.items[j]:j<0?D.units[u].example:D.units[u].rows[j], initial=x=>E&&x.t<2?'':x.c
+function progress(){
+const n=E?Object.values(answers).filter(s=>s.trim()).length:Object.keys(done).filter(k=>!k.endsWith('-7')).length
+$('meter').max=E?10:21;$('meter').value=n;$('status').textContent=E?'답안 '+n+' / 10':(n===21?'계산하기 배지 획득':'레벨 '+(1+Math.floor(n/7)))+' · 필수 '+n+' / 21'
+}
+function go(a,b){if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}u=a;j=b;render();scrollTo(0,0)}
+function pick(i){
+ const r=D.units[u].reading,ok=i===r.right
+ $('feedback').textContent=(ok?'맞아요. ':'다시 생각해 보세요. ')+r.reason
+ $('choices').querySelectorAll('button').forEach((b,k)=>b.className=k===i?'on':'')
+}
+async function copySample(btn){
+ const src=D.units[u].reading.source
+ try{await navigator.clipboard.writeText(src);btn.textContent='복사 완료'}
+ catch{const r=document.createRange();r.selectNodeContents(btn.closest('.sample').querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='선택됨 · 직접 복사'}
+}
+function preview(l){
+ const r=l.reading
+ const flows=[['코드 작성','파이썬이 실행','화면에 출력'],['번호 009','따옴표로 감싸기','앞자리 0 유지'],['첫 줄 · 달리기','둘째 줄 · 운동장','셋째 줄 · 10시'],['6개씩 4묶음','6 * 4','전체 24개'],['(2 + 4) * 3','6 * 3','18'],['쿠키 17개','5개씩 3봉지','남은 쿠키 2개']]
+ const flow=flows[(D.title.includes('계산')?3:0)+u]
+ $('app').innerHTML=`<div class="read"><div class="hero" id="intro"><div class="kicker">${D.title}　/　0${u+1}　${l.t}　·　미리 읽기 약 3분</div><h1>${esc(r.title)}</h1><p>${esc(r.story)}</p></div>
+ <section><h2><span class="num">01</span>오늘 배울 내용</h2><div class="note"><b>목표　</b>${esc(r.goal)}</div>${r.idea}
+ <div class="flow">${flow.map(v=>'<b>'+esc(v)+'</b>').join('<span>→</span>')}</div></section>
+ <section id="explain"><h2><span class="num">02</span>${esc(r.heading)}</h2>
+ <div class="cols"><div class="sample"><div class="codehead">파이썬 코드<button onclick="copySample(this)">복사</button></div><pre>${esc(r.source)}</pre></div><div class="sample result"><div class="codehead">실행 결과</div><pre>${esc(r.output)}</pre></div></div>
+ ${r.parts.map(([a,b])=>`<p><mark>${esc(a)}</mark>　${esc(b)}</p>`).join('')}
+ <details open><summary>조금 더 알아보기</summary>${esc(r.why)}</details><div class="note caution"><b>자주 하는 실수</b><br>${esc(r.mistake)}</div></section>
+ <section id="quiz"><h2><span class="num">03</span>스스로 확인하기</h2><p>${esc(r.question)}</p><div class="bar" id="choices">${r.options.map((a,i)=>`<button onclick="pick(${i})">${esc(a)}</button>`).join('')}</div><p id="feedback" role="status"></p><small>점수에 포함되지 않아요.</small>
+ <div class="note"><b>선생님과 이야기해 봐요</b><br>${esc(r.talk)}</div>
+ <div class="bar"><button class="go" onclick="go(u,-1)">예시 실행하러 가기 →</button><button onclick="go(u,0)">실습 1로 이동</button></div></section></div>`
+}
+const logs={}
+function record(k=key()){return logs[k]??={tries:0,h:0,wrong:0}}
+function predict(){
+ const r=record(),x=item()
+ r.guess=$('guess').value
+ $('guessmsg').textContent=r.guess.trimEnd()===x.predict[1]?'맞아요. 아래 문제에도 적용해 보세요.':'다시 생각해 보세요. '+x.h1
+}
+function report(){
+ const box=$('report')
+ box.innerHTML='<h2>선생님과 함께 보는 학습 기록</h2><p>실행과 채점으로 답을 확인한 횟수와 처음 맞힐 때까지 사용한 도움을 표시해요. 채점 후 열어 본 풀이도 따로 표시해요. 새로고침하면 기록이 사라져요.</p>'+D.units.map((l,a)=>{
+ const help=[]
+ const rows=l.rows.map((x,b)=>{
+ const k=a+'-'+b,r=logs[k]||{},state=r.pass||(r.pending?'선생님 확인':r.tries?'다시 도전':'미채점')
+ if(r.wrong||r.pending||r.pass&&r.pass!=='스스로 해결')help.push(b+1)
+ return '<p><button onclick="document.querySelector(&quot;dialog&quot;).close();go('+a+','+b+')">'+(b+1)+'번</button> '+state+' · 채점 '+(r.tries||0)+'회 · '+(r.h?'힌트 '+r.h+'단계':'힌트 없음')+(r.seen?' · 풀이 열람':'')+'</p>'
+ }).join('')
+ return '<h3>'+l.t+'</h3>함께 짚어 볼 문제 '+(help.join(', ')||'없음')+rows
+ }).join('')+'<button onclick="document.querySelector(`dialog`).close()">닫기</button>'
+ box.showModal()
+}
+function showHelp(){
+ const l=D.units[u],r=record(),x=item(),box=$('helpBox'),limit=r.pass?4:r.limit||0
+ const opened=Array.from(box.querySelectorAll('details'),el=>el.open)
+ const titles=['힌트 1 · 개념','힌트 2 · 풀이 순서','힌트 3 · 코드 뼈대','풀이 예시 확인']
+ const guide=r.pass?'완료한 문제예요. 원하면 풀이 예시를 확인하세요.':limit===4?'풀이 예시를 열어 내 코드와 비교해 보세요.':limit?'힌트 '+limit+'까지 공개됐어요.':'실행이나 채점을 눌러 답이 틀리면 힌트가 하나씩 펼쳐져요.'
+ box.innerHTML='<p role="status">'+guide+'</p>'+titles.map((name,i)=>i>=limit?'<div style="border-top:1px solid #e5e8eb;padding:12px 0;color:#6b7684">'+name+' · 잠김</div>':'<details><summary>'+name+'</summary><pre>'+esc([x.h1||l.note,x.h2||x.e,x.a.split('\n').map(a=>'print( '+(a.match(/[0-9]+/g)||[]).map(()=>'□').join('  ?  ')+' )').join('\n')+'\n□에 수를, ?에 기호를 넣고 필요한 곳에 괄호를 더하세요.',x.a][i])+'</pre>'+(i===3?esc(x.e):'')+'</details>').join('')
+ box.querySelectorAll('details').forEach((el,i)=>{
+ el.open=!!opened[i]
+ el.querySelector('summary').onclick=()=>{
+ if(el.open)return
+ if(i===3)r.seen=true
+ else r.h=Math.max(r.h,i+1)
+ }
+ })
+}
+function updateHelp(err){
+ const r=record(),msg=$('msg')
+ const needsHelp=!!err
+ if(needsHelp)r.limit=Math.min(4,(r.limit||0)+1)
+ showHelp()
+ const n=needsHelp?r.limit:r.pass?4:0
+ if(!n)return
+ const el=$('helpBox').querySelectorAll('details')[n-1]
+ if(n<4){
+ el.open=true
+ r.h=Math.max(r.h,n)
+ msg.textContent+=' 힌트 '+n+'을 펼쳤어요.'
+ requestAnimationFrame(()=>{if(el.isConnected)el.querySelector('pre').scrollIntoView({block:'center'})})
+ }else{
+ const btn=document.createElement('button')
+ btn.className='go'
+ btn.textContent='풀이 예시 보기'
+ btn.onclick=()=>{
+ if(!el.open)el.querySelector('summary').click()
+ el.scrollIntoView({block:'center'})
+ }
+ msg.append(document.createElement('br'),btn)
+ }
+}
+function render(){
+clearInterval(anim);progress()
+let x=item(),l=E?null:D.units[u],can=!E||x.t>=2
+$('side').innerHTML=E?'<small>단원 평가 · 100점</small><button onclick="submitExam()" class="go">평가 제출</button>':'<button onclick="report()">학습 기록</button><small>01　파이썬 기초</small>'+D.units.map((s,i)=>`<button class="${u===i?'on':''}" onclick="go(${i},-2)">0${i+1}　${s.t}</button>`).join('')+'<small>미리 읽기 → 예시 → 따라 하기 → 기본 → 응용<br>도전 문제는 선택입니다.</small>'
+if(!E){
+ document.body.classList.add('study')
+ $('side').innerHTML=D.units.map((s,i)=>`<button class="${u===i?'on':''}" onclick="go(${i},-2)">0${i+1}　${s.t}</button>`).join('')+'<button onclick="report()">학습 기록</button>'
+ $('guide').innerHTML=(j===-2?'<a href="#intro">개념</a><a href="#explain">코드 읽기</a><a href="#quiz">확인 질문</a>':'<button onclick="go(u,-2)">개념 읽기</button>')+'<button onclick="go(u,-1)">예시</button><button onclick="go(u,0)">실습</button>'
+
+}
+if(!E&&j===-2)return preview(l)
+$('app').innerHTML=`<h1>${E?D.title:l.t}</h1>`+ (E?'':`<div class="bar" style="margin-bottom:16px"><button onclick="go(u,-2)">← 미리 읽기</button><small>${l.note}</small></div>`)+
+`<div class="bar" id="nav">${E?'':`<button class="${j<0?'on':''}" onclick="go(u,-1)">예시</button>`}${(E?D.items:l.rows).map((_,i)=>`<button class="${i===j?'on':''}" onclick="go(u,${i})">${i+1}${E?(answers['0-'+i]?.trim()?' ·':''):(done[u+'-'+i]?' 완료':'')}</button>`).join('')}</div>
+${x.predict?'<section><h2>먼저 결과를 예측해 보세요</h2><pre>'+esc(x.predict[0])+'</pre><label for="guess">실행하면 어떤 결과가 나올까요?</label><textarea id="guess" style="height:84px"></textarea><button onclick="predict()">예측 확인</button><p role="status" id="guessmsg"></p></section>':''}
+<section><span class="pill">${E?['개념 확인','실행 결과 예측','빈칸 채우기','오류 수정','전체 코드 작성'][x.t]+' · 10점':x.t}</span><h2 id="task">${esc(x.p)}</h2>
+${E?(x.t===1?'<pre>'+esc(x.c)+'</pre>':x.t===0?'번호 1 또는 2를 적으세요.':''):(j<0?'<label>예상 출력</label><pre>':'<label>목표 출력 · 주어진 수와 연산을 사용하세요</label><pre>')+esc(x.y)+'</pre>'}
+<label for="edit">${can?'파이썬 코드':'답안'}</label><textarea spellcheck="false" id="edit"></textarea>
+<div class="bar">${can?'<button class="go" onclick="execute(false)">실행</button>':''}
+${E||j<0?'':'<button onclick="execute(true)">채점</button>'}${E?'':'<button onclick="copyCode()">복사</button><button onclick="downloadCode()">.py 저장</button>'}
+<button onclick="resetCode()">초기화</button><button onclick="nextTask()">${j<0?"실습 1 시작 →":j===(E?9:7)&& (E||u===2)?(E?'제출 확인':'처음으로'):'다음 →'}</button></div>
+<div id="msg" role="status"></div>${E||j<0?'':'<div id="helpBox"></div>'}<div id="trace"></div></section>`+
+'<footer>이 단원은 한 줄에 print 하나와 문구 또는 계산식 하나를 사용합니다. 첫 실행은 인터넷 연결이 필요합니다. 새로고침하면 이 창의 기록이 지워집니다.</footer>'
+if(!E&&j>=0){if(x.predict)$('guess').value=record().guess||'';showHelp()}
+$('edit').value=answers[key()]??initial(x)
+$('edit').oninput=()=>{answers[key()]=$('edit').value;clearInterval(anim);$('msg').textContent='';$('trace').innerHTML='';progress()}
+}
+function nextTask(){if(E&&j===9)return submitExam();let last=j===(E?9:7);go(last?(u+1)%3:u,last?-2:j+1)}
+function resetCode(){ $('edit').value=initial(item());$('edit').oninput();if(E){delete answers[key()];progress()}}
+async function copyCode(){try{await navigator.clipboard.writeText($('edit').value)}catch{$('edit').select();document.execCommand('copy')}}
+function downloadCode(){let a=document.createElement('a');let name=prompt('저장할 파일 이름을 입력하세요.',D.title+'-'+(u+1)+'-'+(j+1));if(!name?.trim())return;a.download=name.trim().replace(/\.py$/i,'')+'.py';a.href=URL.createObjectURL(new Blob([$('edit').value],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function check(d,x){
+if(d.error)return d.error
+const got=d.lines.map(r=>r[1]),want=x.y.split('\n')
+if(got.length!==want.length)return '목표는 '+want.length+'줄입니다. print 개수를 확인하세요.'
+for(let n=0;n<want.length;n++)if(want[n]!==got[n])return (n+1)+'번째 줄을 확인하세요. '+(got[n].replaceAll(' ','')===want[n].replaceAll(' ','')?'공백 개수가 다릅니다.':got.includes(want[n])?'줄 순서를 확인하세요.':'계산 순서와 연산 기호를 확인하세요.')
+if(x.sig)for(let i=0;i<want.length;i++){
+const [ops,nums]=d.lines[i][2],[expected,values]=x.sig[i]
+if(expected.length&&!ops.length)return (i+1)+'행은 결과만 적었어요. 문제의 수로 계산식을 만드세요.'
+const norm=a=>a.map(o=>o==='Sub'?'Add':o).sort().join()
+if(nums.join()!==values.join()||norm(ops)!==norm(expected))return (i+1)+'행은 출력이 맞아요. 풀이에 사용한 수와 연산은 선생님 확인이 필요합니다.'}
+return ''
+}
+let steps,pos,source
+async function execute(grade){
+const practice=!E&&j>=0
+const custom=practice&&!grade&&$('stdin')&&$('stdin').value!==item().ins.join('\n')
+if(practice&&!custom)grade=true
+const ed=$('edit'),c=ed.value,x=item();clearInterval(anim);$('msg').textContent='파이썬 실행 중…';$('trace').innerHTML=''
+const d=await run(c);if(ed!==$('edit')||ed.value!==c)return
+let err=grade?check(d,x):d.error
+$('msg').className=err?'warn':'';$('msg').textContent=err||(grade?'정답입니다.':'실행 완료')
+if(custom)$('msg').textContent+=' 출력은 바꾼 입력값 기준이고, 채점은 원래 입력값 기준이에요.'+(d.error?' '+d.error:'')
+if(grade&&!d.infra){const r=record();r.tries++;r.pending=err.includes('선생님 확인');if(!err)r.pass??=r.seen?'풀이 참고 후 해결':r.h?'힌트로 해결':'스스로 해결';else if(!r.pending)r.wrong++;updateHelp(err)}
+if(grade&&!err){done[key()]=true;progress();$('nav').children[j+1].textContent=(j+1)+' 완료'}
+if(d.error)return
+if(E){$('trace').innerHTML='<pre>'+esc(d.lines.map(r=>r[1]).join('\n'))+'</pre>';return}
+steps=d.lines;source=c.split('\n');pos=steps.length
+$('trace').innerHTML='<div class="cols"><div>실행한 줄<pre id="lines"></pre></div><div>누적 출력<pre id="out"></pre></div></div><b>현재 줄의 계산 순서</b><pre id="math"></pre><div class="bar"><button onclick="step(-1)">이전 단계</button><button onclick="step(1)">다음 단계</button><button onclick="play()">자동 재생</button><button onclick="clearInterval(anim)">일시 정지</button><select aria-label="재생 속도" id="speed"><option value="1500">느리게</option><option selected value="800">보통</option><option value="350">빠르게</option></select><small id="counter"></small></div>';step(0)
+}
+function step(dx){pos=Math.min(steps.length,Math.max(0,pos+dx));$('lines').innerHTML=source.map((s,i)=>steps[pos-1]?.[0]===i+1?'<mark>'+esc(s)+'</mark>':esc(s)).join('\n');$('out').textContent=steps.slice(0,pos).map(r=>r[1]).join('\n');$('math').textContent=steps[pos-1]?.[3].join('\n')||'계산식이 없습니다.';$('counter').textContent=pos+' / '+steps.length;if(pos===steps.length)clearInterval(anim)}
+function play(){clearInterval(anim);if(pos===steps.length)step(-pos);anim=setInterval(()=>step(1),+$('speed').value)}
+function startExam(){
+let m=+$('minutes').value;if(!Number.isInteger(m)||m<1||m>120)return alert('1~120분을 선택하세요.')
+run('print(0)');let end=Date.now()+m*60000
+timer=setInterval(()=>{let s=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=Math.floor(s/60)+'분 '+s%60+'초';if(!s)submitExam(true)},500);render()
+}
+async function submitExam(auto=false){
+if(sent||(!auto&&!confirm('현재 답안을 제출할까요? 미작성 문항은 0점입니다.')))return
+sent=true;clearInterval(timer);$('side').innerHTML='';$('clock').textContent='';$('app').textContent='채점 중입니다…'
+let score=0,review='',miss=[],pending=[]
+for(const [i,x] of D.items.entries()){
+let v=answers['0-'+i]??'',err
+if(x.t<2)err=(x.t===0?v.trim().replace('①','1').replace('②','2'):v.trimEnd())===x.a?'':'다시 확인하세요.'
+else if(!v.trim())err='미작성'
+else{let d=await run(v);if(d.infra){$('app').innerHTML='실행 환경 오류로 채점을 보류했습니다. 인터넷 연결을 확인하세요.<button onclick="sent=false;submitExam(true)">같은 답안 재채점</button>';return}err=check(d,x)}
+if(!err)score+=10;else if(err.includes('선생님 확인'))pending.push(i+1);else miss.push(i+1)
+review+='<section><h2>'+ (i+1)+'번 · '+esc(err||'정답')+'</h2><pre>'+esc(x.p)+(x.c?'\n'+esc(x.c):'')+'</pre>내 답안<pre>'+esc(v)+'</pre>정답 예시<pre>'+esc(x.a)+'</pre>'+x.e+'</section>'
+}
+$('app').innerHTML='<section><h1>'+(pending.length?'점수 확정 보류</h1>자동 채점 정답 '+score+'점 · 선생님 확인 '+pending.join(', ')+'번 (각 10점). 아래 식을 함께 확인하세요.':score+'점 / 100점</h1>'+(score>=80?'평가 기준을 충족했습니다. 다음 진도는 선생님과 확인하세요.':D.title.includes('재평가')?'담당 선생님과 다음 학습을 정하세요.':'보충 자료에서 '+miss.join(', ')+'번을 연습한 뒤 재평가에 도전하세요.'))+'</section>'+review;scrollTo(0,0)
+}
+if(E){$('app').innerHTML='<section><h1>'+D.title+'</h1><p>10문항 · 각 10점 · 80점 이상 기준 충족</p><p>1~4번은 실행 없이 풉니다. 5~10번은 제시된 수와 연산을 그대로 사용해 전체 코드를 작성하세요. 시간 종료 시 자동 제출됩니다. 새로고침하면 답안이 사라집니다. 결과는 선생님께 직접 보여 주세요.</p><label>제한 시간 <input type="number" id="minutes" min="1" max="120" value="20">분</label> <button class="go" onclick="startExam()">평가 시작</button></section>';$('meter').value=0}else render()
+</script></html>
