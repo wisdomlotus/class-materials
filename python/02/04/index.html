@@ -1,15 +1,43 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>자기소개 카드 생성기 · 파이썬 선택 프로젝트</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:760px;padding:32px 20px 64px;font:16px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;color:#333d4b;word-break:keep-all;overflow-wrap:anywhere}
-a{color:#1b64da;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}header{border-bottom:1px solid #e5e8eb;padding-bottom:20px;margin-bottom:24px}small{display:block;color:#1b64da;margin-top:32px;font-weight:700}h1,h2,h3{color:#191f28;line-height:1.4}h1{font-size:28px;margin:4px 0 0}h2{margin:32px 0 12px;font-size:22px}h3{font-size:18px;margin:24px 0 8px}pre{background:#f2f4f6;padding:16px;border-radius:12px;overflow:auto}code{font:15px/1.6 Menlo,monospace}li{margin:8px 0}ol,ul{padding-left:24px}.task{list-style:none;margin-left:-24px}input{accent-color:#0064ff;width:16px;height:16px;vertical-align:middle}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border:1px solid #e5e8eb}th{background:#f2f4f6}label{cursor:pointer}
-</style></head><body><header><a href="../../../">← 파이썬 학생용 교재</a><small>02단원 · 선택 프로젝트</small><h1>자기소개 카드 생성기</h1></header><main><p>가상의 별명, 취미, 연습한 주 수를 한 줄씩 받아 작은 카드를 만드세요. 별명은 두 글자 이상, 주 수는 양의 정수로 정하세요.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>자기소개 카드 생성기 · 파이썬 선택 프로젝트</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#191f28;font:16px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}header{background:white;border-bottom:1px solid #e5e8eb;position:sticky;top:0;z-index:1}header div,main{max-width:1180px;margin:auto;padding:16px 24px}header div,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header b{margin-right:auto}main{display:grid;grid-template-columns:236px 1fr;gap:24px;padding-top:32px}article,aside{min-width:0}aside{position:sticky;top:96px;align-self:start}section{background:white;padding:24px;border-radius:10px;border:1px solid #e5e8eb;margin-bottom:16px}h1,h2,p{margin:0 0 12px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px}small,p{color:#4e5968}label,b,summary{font-weight:700}button,select,input{font:inherit;border:0;border-radius:12px;background:#e8f3ff;color:#1b64da;padding:8px 14px;font-weight:600;cursor:pointer}button:hover{filter:brightness(.96)}button.on,.go{background:#3182f6;color:white}aside button{background:transparent;color:#4e5968;width:100%;text-align:left;margin-bottom:4px}aside small{display:block;margin:16px 12px}progress{accent-color:#3182f6;width:115px}pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f4f6;font:16px/1.75 Menlo,monospace;padding:16px;border:0;border-radius:12px;width:100%;margin:8px 0 16px}textarea{background:#191f28;color:white;min-height:156px;resize:vertical;tab-size:4}summary{cursor:pointer;color:#1b64da}details{padding:12px 0;border-top:1px solid #e5e8eb}.pill,mark{background:#e8f3ff;color:#1b64da;border-radius:8px;padding:4px 8px;font-size:14px;font-weight:700}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>*{min-width:0}.warn{color:#e42939}#msg{white-space:pre-wrap;margin-top:12px}#nav{margin-bottom:16px}#task{white-space:pre-wrap}#clock{font-variant-numeric:tabular-nums}button:disabled{opacity:.5}footer{font-size:14px;color:#4e5968;padding:8px} @media(max-width:800px){main,.cols{display:block}main,header div{padding:12px}aside{position:static}aside button{width:auto}section{padding:16px}header progress{display:none}h1{font-size:24px}}
+
+:root{--sea:#086f67;--deep:#203547;--soft:#eaf5f2}
+body{background:#f2f6f5;color:var(--deep);line-height:1.8}
+header{z-index:5}header div,main{max-width:1104px}header div{padding-block:12px}header b:first-child{color:var(--sea);font-size:14px;letter-spacing:1px}#clock{margin:0}
+progress{accent-color:var(--sea)}button,select,input,.pill,mark{background:var(--soft);color:var(--sea);border-radius:10px}button.on,.go{background:var(--sea)}summary,.num,.kicker{color:var(--sea)}
+section{padding:32px;margin-bottom:24px}h1,h2{line-height:1.4;text-wrap:balance}h2{font-size:24px;margin:12px 0 20px}p{margin-bottom:20px}
+textarea,pre{background:#152c39;color:#f2f6f5;border-radius:10px;line-height:1.8}
+#app label+pre,#app #out{background:var(--soft);color:var(--deep)}
+.study main{display:block;padding-top:24px;max-width:1008px}
+.study #side{display:flex;gap:8px;align-items:center;overflow:auto;position:static;padding:0 0 8px;scrollbar-width:thin}
+.study #side button{width:auto;white-space:nowrap;margin:0;font-size:15px}
+.study #side button:last-child{margin-left:auto;background:white;color:var(--sea);border:1px solid #e5e8eb}
+.study #side:empty{display:none}
+.guide{display:flex;gap:20px;overflow:auto;white-space:nowrap;max-width:100%;scrollbar-width:thin}
+.guide a{color:var(--deep);font-size:15px;text-decoration:none;font-weight:600}
+.guide a:hover{text-decoration:underline}
+html{scroll-padding-top:112px}
+.hero{padding:40px 8px 24px}.hero h1{font-size:clamp(32px,4vw,48px);margin:12px 0 16px;letter-spacing:-.045em}.hero p{font-size:19px;max-width:760px}
+.kicker,.num{font-weight:700;font-size:15px;letter-spacing:.04em}.num{margin-right:16px}
+.read section{padding:36px 40px;font-size:18px;line-height:1.9}.read h2{margin-top:0;font-size:26px}
+.flow{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--sea)}.flow b{flex:1;background:var(--soft);text-align:center;padding:12px 8px;border-radius:10px}
+.sample{border-radius:10px;overflow:hidden;background:#152c39;color:white;margin-bottom:24px}.sample pre{margin:0;padding:20px}.codehead{display:flex;align-items:center;justify-content:space-between;background:#213d4c;padding:8px 16px;font-weight:600;font-size:14px;min-height:52px}.codehead button{padding:4px 12px;color:white;background:#405968}
+.result{background:var(--soft)}.result .codehead{background:var(--sea)}.result pre{background:transparent;color:var(--deep)}
+.note{background:var(--soft);border-left:4px solid var(--sea);padding:16px 20px;margin:20px 0;border-radius:0 10px 10px 0}.caution{background:#fff7e7;border-color:#c17612}
+.read details{padding:16px 0}.read summary{margin-bottom:8px}.read mark{font:600 16px Menlo,monospace}
+#nav{gap:8px}#nav button{min-width:44px}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #3182f6;outline-offset:2px}
+@media(max-width:800px){header div{gap:4px 12px}header b:first-child{font-size:12px}#status{font-size:13px}.guide{width:100%;gap:16px}.guide a{font-size:14px}.study main{padding:12px}.hero{padding:24px 4px 12px}.hero p{font-size:17px}section,.read section{padding:20px 16px;font-size:16px}.read h2,h2{font-size:21px}.flow{flex-direction:column;gap:4px}.flow b{width:100%}.flow span{transform:rotate(90deg)}.sample{margin-bottom:16px}button{padding:8px 12px}.study #side button{font-size:14px}.read mark{font-size:14px}html{scroll-padding-top:132px}}
+
+section{scroll-margin-top:100px;overflow-wrap:anywhere}aside a{display:block;padding:8px 12px;color:var(--sea);text-decoration:none;font-weight:700}aside a:hover{background:var(--soft)}li{margin:8px 0}ol,ul{padding-left:22px}.task{list-style:none;margin-left:-20px}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--sea)}#edit{height:430px}#values{min-height:108px}#notes{background:var(--soft);color:var(--deep)}#out{min-height:64px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d1d6db;padding:8px}input{max-width:100%}#result{white-space:pre-wrap;font-weight:600;color:var(--sea)}#result.bad{color:#b13d16}#hints pre{font-size:14px}#flow{padding:16px;background:var(--soft);color:var(--sea);font-weight:700;border-radius:12px}h1{margin:16px 0}#status{font-size:14px}button:disabled{cursor:default}aside small{white-space:pre-line} @media(max-width:800px){aside a{display:inline-block;padding:6px}aside small{margin:4px 6px}section{padding:16px}#edit{font-size:14px}header div{padding:10px 12px}}
+</style></head><body><header><div><b>IN-CODING · PYTHON LAB</b><span id="status"></span><progress id="meter" aria-label="완성 기록"></progress></div></header>
+<main><aside><a href="https://wisdomlotus.github.io/class-materials/">← 전체 목차</a><a href="#goal">01 목표와 설계</a><a href="#studio">02 코드 실습</a><a href="#finish">03 완성 기록</a><small id="log"></small></aside><article id="app">
+<section id="goal"><span class="pill">02단원 · 선택 프로젝트</span><h1>자기소개 카드 생성기</h1><p id="flow">별명과 취미 → 양 끝 글자 → 일수 계산</p><p>가상의 별명, 취미, 연습한 주 수를 한 줄씩 받아 작은 카드를 만드세요. 별명은 두 글자 이상, 주 수는 양의 정수로 정하세요.</p>
 <ol>
 <li>첫 줄은 대괄호 안에 별명의 첫 글자와 마지막 글자를 붙여 표시하세요.</li>
 <li>둘째 줄에 별명과 취미를 넣어 자연스러운 소개 문장을 만드세요.</li>
 <li>마지막 줄에 주 수를 일수로 계산해 넣으세요. f문자열을 한 번 이상 사용하세요.</li>
 </ol>
-<h2>시연 예시</h2>
+</section><section><h2>시연 예시</h2>
 <pre><code class="language-text">무지개
 그림
 3
@@ -19,7 +47,16 @@ a{color:#1b64da;text-decoration:none;font-weight:600}a:hover{text-decoration:und
 연습 기간 21일
 </code></pre>
 <p>다른 별명과 5주를 넣어 35일로 변하는지 확인하세요. 선택으로 취미의 첫 두 글자를 카드 아래에 붙여 보세요.</p>
-<h2>완성 기록</h2>
+</section>
+<section id="studio"><span class="pill">따라 하기 · 빈칸 채우기</span><h2>자기소개 카드 생성기 편집기</h2>
+<p id="guide"></p><p>시작 코드의 □를 모두 채우세요. 실행과 채점은 현재 코드의 출력과 기본 예시를 함께 검사합니다. 다른 방식으로 만든 작품은 직접 시연해 주세요.</p>
+<div id="inputbox"><label for="values">입력할 값 · 한 줄에 하나씩</label><textarea id="values"></textarea></div>
+<label for="edit">파이썬 코드</label><textarea spellcheck="false" id="edit"></textarea>
+<div class="bar"><button class="go" id="run">실행</button><button id="grade">채점</button><button id="copy">복사</button><button id="reset">초기화</button></div>
+<p role="status" id="result"></p><div id="hints"></div><label>실행 결과</label><pre id="out">아직 실행하지 않았어요.</pre>
+<div class="bar"><input id="file" aria-label="저장할 파일 이름" value="자기소개카드생성기"><button id="save">.py 저장</button></div>
+<small>첫 실행에는 인터넷 연결이 필요합니다. 새로고침하면 코드와 기록이 사라집니다.</small></section>
+<section id="finish"><h2>완성 기록</h2>
 <ul>
 <li class="task"><label><input type="checkbox"> 두 가지 입력으로 카드를 시연했습니다.</label></li>
 <li class="task"><label><input type="checkbox"> 글자로 남겨 둔 값과 정수로 바꾼 값을 설명했습니다.</label></li>
@@ -27,4 +64,68 @@ a{color:#1b64da;text-decoration:none;font-weight:600}a:hover{text-decoration:und
 </ul>
 <p>시연일과 설명한 부분 →</p>
 <p>다음에 바꾸고 싶은 점 →</p>
-</main></body></html>
+<label for="notes">내 시연과 수정 기록</label><textarea id="notes" placeholder="예상과 달랐던 결과와 수정한 부분을 적어 보세요."></textarea><button id="record">완성 기록 저장</button></section></article></main>
+<script>
+const D={"i": 2, "inp": "무지개\n그림\n3", "sol": "name = input()\nhobby = input()\nweeks = int(input())\nprint(f'[{name[0]}{name[-1]}]')\nprint(f'{name}의 취미는 {hobby}입니다.')\nprint(f'연습 기간 {weeks * 7}일')", "start": "name = input()\nhobby = input()\nweeks = int(input())\nprint(f'[{□}{□}]')\nprint(f'{name}의 취미는 {hobby}입니다.')\nprint(f'연습 기간 {□}일')", "hints": ["첫 글자와 끝 글자를 골라 카드 머리말을 만드세요.", "주 수를 정수로 바꾼 뒤 일주일의 길이를 곱하세요.", "name[□]\nname[□]\nweeks * □"], "title": "자기소개 카드 생성기"}, $=id=>document.getElementById(id)
+$('guide').textContent=['','','별명과 취미, 연습한 주 수를 바꿔 보세요. 시연 예시의 문장 형식을 사용하세요.','나이와 시간대를 차례로 넣으세요. 12세와 13세의 결과를 비교하세요.','2단과 3단의 답을 여섯 줄에 적으세요. 점수를 올리는 조건을 완성하세요.','표 수와 각 표를 적으세요. 마지막 공동 1위 부분은 선택 도전입니다. 생략하려면 best = 0부터 아래를 네 줄의 집계 결과가 나오도록 바꾸세요.','판마다 두 눈과 승자를 표시하고 마지막에 두 점수와 승자를 출력하세요. 실행할 때마다 눈이 달라져요.','choose가 간식, 음료, 합계, 잔돈을 튜플로 돌려주도록 완성하세요.','solve가 이동 횟수와 좌표 목록을 돌려주도록 완성하세요.','take와 attack을 완성하고, 승자가 없을 때만 공격 순서를 바꾸세요.','메뉴 번호와 제목, 쪽수를 순서대로 적고 마지막에 0을 넣으세요. 입력 안내 문구는 생략됩니다. 자유 주제는 시작 코드를 바꿔 사용하세요.'][D.i]
+let tries=0,fail=0,level=0,seen=false,first='',busy=false
+const checks=[...document.querySelectorAll('#finish input[type=checkbox]')]
+function progress(){
+ let n=checks.filter(x=>x.checked).length
+ $('meter').max=checks.length;$('meter').value=n;$('status').textContent='완성 기록 '+n+' / '+checks.length
+ $('log').textContent='검사 '+tries+'회 · 힌트 '+level+'단계\n풀이 '+(seen?'열람':'미열람')+' · '+(first||'도전 중')
+}
+checks.forEach(x=>x.onchange=progress)
+function hints(){
+ $('hints').replaceChildren()
+ ;[...D.hints,D.sol].forEach((s,i)=>{
+ const el=document.createElement('details'),sum=document.createElement('summary'),p=document.createElement(i<2?'p':'pre')
+ sum.textContent=['힌트 1 · 개념','힌트 2 · 순서','힌트 3 · 코드 뼈대','풀이 예시'][i]
+ p.textContent=s;el.append(sum,p)
+ if(!first&&fail<=i){sum.textContent+=' · 잠김';sum.onclick=e=>e.preventDefault();el.removeChild(p)}
+ else if(i<3){el.open=!!fail&&i===Math.min(3,fail)-1&&!first;el.ontoggle=()=>{if(el.open){level=Math.max(level,i+1);progress()}}}
+ else el.ontoggle=()=>{if(el.open){seen=true;progress()}}
+ $('hints').append(el)
+ })
+}
+function clearOutput(){$('out').textContent='아직 실행하지 않았어요.';$('result').textContent=''}
+function reset(){$('edit').value=D.start;$('values').value=D.inp;clearOutput()}
+$('inputbox').hidden=!D.inp;reset();hints();progress()
+$('edit').oninput=$('values').oninput=clearOutput
+$('reset').onclick=()=>{if(confirm('시작 코드와 입력값으로 되돌릴까요?'))reset()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('edit').value);$('copy').textContent='복사 완료';setTimeout(()=>$('copy').textContent='복사',1400)}catch{$('edit').select();document.execCommand('copy')}}
+function save(text,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=($('file').value.trim().replace(/\.py$/,'')||'project')+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('save').onclick=()=>save($('edit').value,'.py')
+$('record').onclick=()=>save([D.title,$('log').textContent,...checks.map(x=>(x.checked?'[완료] ':'[ ] ')+x.parentElement.textContent),$('notes').value].join('\n'),'_기록.txt')
+function engine(){
+ onmessage=async({data})=>{try{
+ const url='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'
+ importScripts(url+'pyodide.js')
+ const py=await loadPyodide({indexURL:url})
+ postMessage('ready')
+ py.globals.set('payload',JSON.stringify(data))
+ postMessage(JSON.parse(py.runPython("import io,sys,contextlib,json,random,ast,os,tempfile,traceback\ndef evaluate(payload):\n d=json.loads(payload)\n code,sol,i=d['code'],d['sol'],d['i']\n def run(src,values,seed=None):\n  if seed is not None:random.seed(seed)\n  buf=io.StringIO()\n  stream=io.StringIO(values+'\\n' if values else '')\n  def read(prompt=''):\n   v=stream.readline()\n   if not v:raise EOFError('입력할 값의 줄 수를 확인하세요.')\n   return v.rstrip('\\n')\n  env={'__name__':'__main__','__file__':os.path.abspath('project.py'),'input':read}\n  with contextlib.redirect_stdout(buf):\n   exec(compile(src,'project.py','exec'),env)\n  return buf.getvalue().rstrip(),env\n out=''\n try:\n  if '□' in code:return ['retry','','남아 있는 □를 파이썬 코드로 바꾸세요.']\n  out,env=run(code,d['values'])\n  cases={2:['파랑새\\n독서\\n5','달빛\\n수영\\n1'],3:[f'{a}\\n{t}' for a in (0,3,4,12,13,18,19,40) for t in (0,1)],4:['2\\n4\\n6\\n3\\n6\\n9','0\\n0\\n0\\n0\\n0\\n0','2\\n1\\n6\\n2\\n6\\n9'],5:['0','1\\n수영','3\\n피구\\n농구\\n피구'],6:['','',''],7:[''],8:[''],9:[''],10:['1\\n달\\n12\\n1\\n달\\n5\\n2\\n0','2\\n0','1\\n별\\n-1\\n2\\n0']}\n  def unsure(msg):return ['review',out,msg]\n  if i==10 and ('reading.json' not in code or 'def ' not in code):return unsure('자유 주제나 다른 저장 방식은 시연으로 확인해 주세요.')\n  for folder in ['sample','mine']:os.mkdir(folder)\n  for seed,v in enumerate(cases[i],21):\n   os.chdir('../sample' if seed>21 else 'sample')\n   want,_=run(sol,v,seed)\n   os.chdir('../mine')\n   got,e=run(code,v,seed)\n   if i==5 and got.splitlines()[:4]==want.splitlines()[:4] and len(got.splitlines())==4:continue\n   if got!=want:\n    msg=('입력 '+v.replace('\\n',' / ') if v else '기본 예시')+'에서 예상한 결과\\n'+want+'\\n내 결과\\n'+got\n    if i in (2,6,7,8,9,10):return unsure(msg+'\\n표현이나 풀이 방식이 다르면 선생님과 확인하세요.')\n    return ['retry',out,msg]\n  tree=list(ast.walk(ast.parse(code)))\n  if i==2 and not any(isinstance(x,ast.JoinedStr) for x in tree):return ['retry',out,'f문자열을 한 번 이상 넣으세요.']\n  if i in (4,7) and sum(isinstance(x,(ast.For,ast.While)) for x in tree)<2:return unsure('두 반복문을 사용하는지 확인하세요.')\n  if i==6:\n   if not all(k in e for k in ('roll','winner')):return unsure('roll과 winner 함수를 확인하세요.')\n   if any(e['winner'](a,b)!=('A' if a>b else 'B' if a<b else '무승부') for a in range(1,7) for b in range(1,7)):return ['retry',out,'승패 판정을 확인하세요.']\n  if i in (7,8,9):\n   key={7:'choose',8:'solve',9:'battle'}[i]\n   if key not in e:return unsure('함수와 예시 출력의 연결을 확인하세요.')\n   if i==7 and (e[key](1500)!=('떡','물',1500,0) or e[key](2499)!=('빵','물',2000,499)):return unsure('1500원과 2499원으로도 확인하세요.')\n   if i==8 and (e[key]([[0,0]])!=(1,[(0,0),(0,1)]) or e[key]([[1]])!=(-1,[])):return unsure('한 줄 미로와 시작이 막힌 경우를 확인하세요.')\n   if i==9:\n    with contextlib.redirect_stdout(io.StringIO()):\n     if 'Robot' not in e or e[key](e['Robot']('가',3,1),e['Robot']('나',4,4))!='나':return unsure('두 번째 로봇이 이기는 경우를 확인하세요.')\n  return ['ok',out,'기본 검사 통과 · '+str(len(cases[i]))+'가지 실행 예시를 확인했어요. 완성 기록에서 직접 시연해 보세요.']\n except BaseException as ex:\n  line=next((t.lineno for t in reversed(traceback.extract_tb(ex.__traceback__)) if t.filename=='project.py'),getattr(ex,'lineno',''))\n  return ['retry',out,(str(line)+'행 ' if line else '')+type(ex).__name__+' '+str(ex)]\njson.dumps(evaluate(payload),ensure_ascii=False)\n")))
+ }catch(e){postMessage(['infra','','실행 환경을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.'])}}
+}
+function execute(){
+ if(busy)return
+ let url=URL.createObjectURL(new Blob(['('+engine.toString()+')()'],{type:'text/javascript'})),w=new Worker(url);URL.revokeObjectURL(url)
+ busy=true;let timer
+ const lock=b=>['edit','values','run','grade','reset'].forEach(id=>$(id).disabled=b)
+ lock(true);$('result').textContent='파이썬을 준비하고 있어요…';$('out').textContent=''
+ function finish([state,out,msg]){
+ clearTimeout(timer);w.terminate();lock(false);busy=false
+ $('result').className=state==='ok'?'':'bad';$('result').textContent=(state==='review'?'선생님 확인 · ':'')+msg;$('out').textContent=out||'출력 없음'
+ if(state==='infra')return
+ tries++
+ if(state==='ok'){first||=level||seen?'도움 후 통과':'스스로 통과'}else fail++
+ hints();progress()
+ }
+ function timeout(){finish(['infra','','시간이 초과되어 검사를 보류했어요. 연결이나 반복문의 종료 조건을 확인하세요.'])}
+ timer=setTimeout(timeout,60000)
+ w.onmessage=({data})=>{if(data==='ready'){clearTimeout(timer);timer=setTimeout(timeout,5000);$('result').textContent='실행 중…'}else finish(data)}
+ w.onerror=()=>finish(['infra','','실행 환경 오류로 검사를 보류했어요.'])
+ w.postMessage({i:D.i,code:$('edit').value,sol:D.sol,values:$('values').value})
+}
+$('run').onclick=$('grade').onclick=execute
+</script></body></html>
