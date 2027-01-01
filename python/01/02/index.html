@@ -168,6 +168,7 @@ function showHelp(){
 }
 function updateHelp(err){
  const r=record(),msg=$('msg')
+ if(r.pending){showHelp();return}
  const needsHelp=!!err
  if(needsHelp)r.limit=Math.min(4,(r.limit||0)+1)
  showHelp()

@@ -38,13 +38,67 @@ const D={"title": "객체 협력", "units": [{"t": "인스턴스 분리", "note"
 let u=0,j=E?0:-2,answers={},done={},sent=false,timer,anim,worker,serial=0,queue={},started=false
 const engine=()=>{
 let lib
-onmessage=async({data:{id,c,inputs}})=>{
+onmessage=async({data:{id,c,inputs,reference}})=>{
 try{
 if(!lib){const url='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';importScripts(url+'pyodide.js');lib=loadPyodide({indexURL:url})}
 const py=await lib
-py.globals.set('src',c);py.globals.set('raw',JSON.stringify(inputs))
+py.globals.set('reference',reference);py.globals.set('src',c);py.globals.set('raw',JSON.stringify(inputs))
 let lines=JSON.parse(py.runPython(`
 import ast,json,sys,math,random,collections
+# Compare bindings in each scope without changing the code used for execution.
+def answer_shape(source):
+    tree=ast.parse(source)
+    class Bindings(ast.NodeVisitor):
+        def __init__(self):self.names={}
+        def bind(self,name):
+            self.names.setdefault(name,len(self.names))
+        def visit_Name(self,n):
+            if isinstance(n.ctx,ast.Store):self.bind(n.id)
+        def visit_FunctionDef(self,n):pass
+        def visit_ClassDef(self,n):pass
+    class Shape(ast.NodeTransformer):
+        def __init__(self):self.scopes=[]
+        def enter(self,body,args=()):
+            b=Bindings()
+            for a in args:b.bind(a.arg)
+            for n in body:b.visit(n)
+            self.scopes.append(b.names)
+        def key(self,name):
+            for i,s in reversed(list(enumerate(self.scopes))):
+                if name in s:return '@%d.%d'%(i,s[name])
+            return name
+        def visit_Name(self,n):
+            n.id=self.key(n.id)
+            return n
+        def visit_FunctionDef(self,n):
+            args=n.args
+            args.defaults=[self.visit(x) for x in args.defaults]
+            params=args.posonlyargs+args.args+args.kwonlyargs+[x for x in (args.vararg,args.kwarg) if x]
+            self.enter(n.body,params)
+            for a in params:a.arg=self.key(a.arg)
+            n.body=[self.visit(x) for x in n.body]
+            self.scopes.pop()
+            return n
+        def visit_AugAssign(self,n):
+            if isinstance(n.target,ast.Name) and isinstance(n.op,(ast.Add,ast.Sub,ast.Mult,ast.Div,ast.FloorDiv,ast.Mod)):
+                return self.visit(ast.Assign(targets=[n.target],value=ast.BinOp(ast.Name(n.target.id,ast.Load()),n.op,n.value),type_comment=None))
+            return self.generic_visit(n)
+        def visit_Call(self,n):
+            n=self.generic_visit(n)
+            if isinstance(n.func,ast.Name) and n.func.id=='range':
+                if len(n.args)==1:n.args.insert(0,ast.Constant(0))
+                if len(n.args)==2:n.args.append(ast.Constant(1))
+            return n
+        def visit_Compare(self,n):
+            n=self.generic_visit(n)
+            rev={ast.Lt:ast.Gt,ast.LtE:ast.GtE,ast.Gt:ast.Lt,ast.GtE:ast.LtE,ast.Eq:ast.Eq,ast.NotEq:ast.NotEq}
+            if len(n.ops)==1 and type(n.ops[0]) in rev and isinstance(n.left,ast.Constant) and isinstance(n.comparators[0],ast.Name):
+                n.left,n.comparators[0]=n.comparators[0],n.left
+                n.ops[0]=rev[type(n.ops[0])]()
+            return n
+    shape=Shape()
+    shape.enter(tree.body)
+    return ast.dump(shape.visit(tree))
 def trace(src,inputs):
     env={}
     out=[]
@@ -110,17 +164,20 @@ def trace(src,inputs):
         raise ValueError({RecursionError:"기저 조건과 호출할 때 줄어드는 값을 확인하세요.",AttributeError:"객체의 속성 이름과 초기화 순서를 확인하세요.",KeyError:"키가 있는지 확인하세요.",NameError:"함수 정의 순서, 지역 변수의 범위, import를 확인하세요.",IndexError:"항목 위치가 범위를 벗어났어요.",ValueError:"range의 간격은 0이 될 수 없어요. 입력한 숫자 형식도 확인하세요.",TypeError:"매개변수와 인수 개수, 반환값의 자료형을 확인하세요.",StopIteration:"입력 줄이 부족해요.",ZeroDivisionError:"0으로 나눌 수 없어요."}.get(type(ex),"식과 반복 범위를 확인하세요."))
     return [out,sig]
 def result(src,raw):
-    try:return json.dumps(trace(src,json.loads(raw)))
+    try:
+        result_data=trace(src,json.loads(raw))
+        result_data.append(bool(reference) and answer_shape(src)==answer_shape(reference))
+        return json.dumps(result_data)
     except SyntaxError as ex:raise ValueError(str(ex.lineno)+"행 · 들여쓰기, 따옴표, 괄호, 콜론(:), 비교 기호와 빈칸을 확인하세요.")
 result(src,raw)`))
-postMessage({id,lines:lines[0],sig:lines[1]})
+postMessage({id,lines:lines[0],sig:lines[1],equivalent:lines[2]})
 
 }catch(e){
  const m=Array.from(String(e).matchAll(/\nValueError: ([^\n]*)/g)).pop()
  postMessage(m?{id,error:m[1]}:{id,infra:true,error:'실행기를 준비하지 못했어요. 인터넷 연결을 확인하고 다시 시도하세요.'})
 }
 }}
-function run(c,inputs=[]){return new Promise(resolve=>{
+function run(c,inputs=[],reference=""){return new Promise(resolve=>{
  const fail=()=>{worker?.terminate();worker=null;Object.values(queue).forEach(f=>f({infra:true,error:'실행 환경을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.'}))}
  const id=++serial,tm=setTimeout(fail,60000)
  queue[id]=d=>{clearTimeout(tm);delete queue[id];resolve(d)}
@@ -131,7 +188,7 @@ function run(c,inputs=[]){return new Promise(resolve=>{
  w.onerror=w.onmessageerror=()=>{if(worker===w)fail()}
  w.onmessage=({data:d})=>{if(worker!==w)return;if(d.infra)fail();else queue[d.id]?.(d)}
  }
- worker.postMessage({id,c,inputs})
+ worker.postMessage({id,c,inputs,reference})
  }catch{fail()}
 })}
 const key=()=>u+'-'+j, item=()=>E?D.items[j]:j<0?D.units[u].example:D.units[u].rows[j], initial=x=>E&&x.t<2?'':x.c
@@ -201,6 +258,7 @@ function showHelp(){
 }
 function updateHelp(err){
  const r=record(),msg=$('msg')
+ if(r.pending){showHelp();return}
  const needsHelp=!!err
  if(needsHelp)r.limit=Math.min(4,(r.limit||0)+1)
  showHelp()
@@ -256,13 +314,13 @@ function downloadCode(){let a=document.createElement('a');let name=prompt('저�
 function check(d,x){
 if(d.error)return d.error
 if(d.lines.flatMap(r=>r[1]).join('\n')!==x.y)return '출력 순서와 값을 살펴보세요. '
-if(d.sig===x.sig)return ''
+if(d.equivalent||d.sig===x.sig)return ''
 if(x.sig.includes('ClassDef(')&&!d.sig.includes('ClassDef('))return '클래스를 정의하고 객체로 결과를 구하세요.'
 if(x.sig.includes('FunctionDef(')&&!d.sig.includes('FunctionDef('))return '결과를 직접 쓰지 말고 함수를 정의하고 호출하세요.'
 if(x.sig.includes('Import(')&&!d.sig.includes('Import('))return '모듈을 불러와 기능을 사용하세요.'
 if(x.sig.includes('Return(')&&!d.sig.includes('Return('))return '함수의 결과를 호출한 곳에 돌려주세요.'
 if(!d.sig.includes("id='input'")&&x.ins.length)return '주어진 값을 직접 쓰지 말고 한 줄씩 입력받으세요.'
-return '선생님 확인 · 출력은 같아요. 결과만 적었는지, 요구한 방법으로 풀었는지 함께 확인하세요.'
+return '선생님 확인 · 출력은 같아요. 풀이 방법이 달라 자동 채점을 보류했어요. 선생님께 코드를 보여 주세요.'
 }
 let steps,pos,source
 async function execute(grade){
@@ -270,9 +328,9 @@ const practice=!E&&j>=0
 const custom=practice&&!grade&&$('stdin')&&$('stdin').value!==item().ins.join('\n')
 if(practice&&!custom)grade=true
 const ed=$('edit'),c=ed.value,x=item();clearInterval(anim);$('msg').textContent='파이썬 실행 중…';$('trace').innerHTML=''
-const d=await run(c,grade?x.ins:($('stdin')?.value?$('stdin').value.split('\n'):[]));if(ed!==$('edit')||ed.value!==c)return
+const d=await run(c,grade?x.ins:($('stdin')?.value?$('stdin').value.split('\n'):[]),grade?x.a:'');if(ed!==$('edit')||ed.value!==c)return
 if(custom&&!d.infra){
- const original=await run(c,x.ins)
+ const original=await run(c,x.ins,x.a)
  if(ed!==$('edit')||ed.value!==c)return
  if(original.infra){$('msg').textContent=original.error;return}grade=true;d.checked=original
 }
@@ -301,7 +359,7 @@ for(const [i,x] of D.items.entries()){
 let v=answers['0-'+i]??'',err
 if(x.t<2)err=(x.t===0?v.trim().replace('①','1').replace('②','2'):v.trimEnd())===x.a?'':'다시 확인하세요.'
 else if(!v.trim())err='미작성'
-else{let d=await run(v,x.ins);if(d.infra){$('app').innerHTML='실행 환경 오류로 채점을 보류했습니다. 인터넷 연결을 확인하세요.<button onclick="sent=false;submitExam(true)">같은 답안 재채점</button>';return}err=check(d,x)}
+else{let d=await run(v,x.ins,x.a);if(d.infra){$('app').innerHTML='실행 환경 오류로 채점을 보류했습니다. 인터넷 연결을 확인하세요.<button onclick="sent=false;submitExam(true)">같은 답안 재채점</button>';return}err=check(d,x)}
 if(!err)score+=10;else if(err.includes('선생님 확인'))pending.push(i+1);else miss.push(i+1)
 review+='<section><h2>'+ (i+1)+'번 · '+esc(err||'정답')+'</h2><pre>'+esc(x.p)+(x.c?'\n'+esc(x.c):'')+'</pre>내 답안<pre>'+esc(v)+'</pre>정답 예시<pre>'+esc(x.a)+'</pre>'+esc(x.e)+'</section>'
 }
