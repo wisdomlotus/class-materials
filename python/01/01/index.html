@@ -168,7 +168,7 @@ function updateHelp(err){
  }else{
  const btn=document.createElement('button')
  btn.className='go'
- btn.textContent='풀이 예시 보기'
+ btn.textContent='풀이 예시 보기';btn.style.marginLeft='8px'
  btn.onclick=()=>{
  if(!el.open)el.querySelector('summary').click()
  el.scrollIntoView({block:'center'})

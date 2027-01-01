@@ -48,6 +48,67 @@ import ast,json
 # Compare bindings in each scope without changing the code used for execution.
 def answer_shape(source):
     tree=ast.parse(source)
+    # Shift a one-based counter only when it is local to this loop.
+    def isnum(x,value):
+        return isinstance(x,ast.Constant) and type(x.value) is int and x.value==value
+    def uses(node,name):
+        return [v for v in ast.walk(node) if isinstance(v,ast.Name) and v.id==name]
+    for loop in ast.walk(tree):
+        if not isinstance(loop,ast.For) or not isinstance(loop.target,ast.Name):continue
+        it=loop.iter
+        if not (isinstance(it,ast.Call) and isinstance(it.func,ast.Name) and it.func.id=='range' and len(it.args) in (2,3)):continue
+        if not isnum(it.args[0],1) or len(it.args)==3 and not isnum(it.args[2],1):continue
+        stop=it.args[1]
+        if not (isinstance(stop,ast.BinOp) and isinstance(stop.op,ast.Add) and isnum(stop.right,1) and isinstance(stop.left,ast.Name)):continue
+        index=loop.target.id
+        inside=[v for line in loop.body for v in uses(line,index)]
+        if not inside or len(uses(tree,index))!=1+len(inside) or any(not isinstance(v.ctx,ast.Load) for v in inside):continue
+        if any(isinstance(v,(ast.FunctionDef,ast.ClassDef)) for v in ast.walk(loop)):continue
+        class Offset(ast.NodeTransformer):
+            def visit_Name(self,n):
+                return ast.BinOp(n,ast.Add(),ast.Constant(1)) if n.id==index else n
+        loop.body=[Offset().visit(line) for line in loop.body]
+        it.args=[stop.left]
+    # Restrict integer rewrites to simple, single-scope programs.
+    ints=set()
+    def integer(v):
+        if isinstance(v,ast.Name):return v.id in ints
+        if isinstance(v,ast.Constant):return type(v.value) is int
+        if isinstance(v,ast.Call) and isinstance(v.func,ast.Name):return v.func.id in ('int','len')
+        if isinstance(v,ast.UnaryOp) and isinstance(v.op,(ast.USub,ast.UAdd)):return integer(v.operand)
+        return isinstance(v,ast.BinOp) and isinstance(v.op,(ast.Add,ast.Sub,ast.Mult,ast.FloorDiv,ast.Mod)) and integer(v.left) and integer(v.right)
+    if not any(isinstance(v,(ast.FunctionDef,ast.ClassDef)) for v in ast.walk(tree)):
+        for line in tree.body:
+            if isinstance(line,ast.Assign) and len(line.targets)==1 and isinstance(line.targets[0],ast.Name) and integer(line.value):ints.add(line.targets[0].id)
+            if isinstance(line,ast.For) and isinstance(line.target,ast.Name) and isinstance(line.iter,ast.Call) and isinstance(line.iter.func,ast.Name) and line.iter.func.id=='range':ints.add(line.target.id)
+        for _ in range(len(ints)+1):
+            valid=set()
+            for v in ast.walk(tree):
+                if isinstance(v,ast.Assign) and integer(v.value):valid.update(v.targets)
+                if isinstance(v,ast.AugAssign) and integer(v.value) and isinstance(v.op,(ast.Add,ast.Sub,ast.Mult,ast.Mod,ast.FloorDiv)):valid.add(v.target)
+                if isinstance(v,ast.For) and isinstance(v.iter,ast.Call) and isinstance(v.iter.func,ast.Name) and v.iter.func.id=='range':valid.add(v.target)
+            prev=len(ints)
+            ints.difference_update(v.id for v in ast.walk(tree) if isinstance(v,ast.Name) and isinstance(v.ctx,ast.Store) and v not in valid)
+            if prev==len(ints):break
+    class IntegerForms(ast.NodeTransformer):
+        def visit_Compare(self,n):
+            n=self.generic_visit(n)
+            if len(n.ops)!=1:return n
+            a,b=n.left,n.comparators[0]
+            if not (integer(a) and integer(b)):return n
+            if isinstance(a,ast.Constant) and isinstance(b,ast.Name) and isinstance(n.ops[0],(ast.Lt,ast.LtE,ast.Gt,ast.GtE)):
+                n.left,n.comparators[0]=b,a
+                n.ops[0]={ast.Lt:ast.Gt,ast.LtE:ast.GtE,ast.Gt:ast.Lt,ast.GtE:ast.LtE}[type(n.ops[0])]()
+            b=n.comparators[0]
+            if isinstance(b,ast.Constant) and isinstance(n.ops[0],(ast.Gt,ast.Lt)):
+                gt=isinstance(n.ops[0],ast.Gt)
+                n.ops=[ast.GtE() if gt else ast.LtE()]
+                n.comparators=[ast.Constant(b.value+(1 if gt else -1))]
+            elif isinstance(b,ast.BinOp) and isnum(b.right,1):
+                if isinstance(n.ops[0],ast.Lt) and isinstance(b.op,ast.Add):n.ops,n.comparators=[ast.LtE()],[b.left]
+                if isinstance(n.ops[0],ast.Gt) and isinstance(b.op,ast.Sub):n.ops,n.comparators=[ast.GtE()],[b.left]
+            return n
+    tree=IntegerForms().visit(tree)
     class Bindings(ast.NodeVisitor):
         def __init__(self):self.names={}
         def bind(self,name):
@@ -80,8 +141,11 @@ def answer_shape(source):
             self.scopes.pop()
             return n
         def visit_AugAssign(self,n):
-            if isinstance(n.target,ast.Name) and isinstance(n.op,(ast.Add,ast.Sub,ast.Mult,ast.Div,ast.FloorDiv,ast.Mod)):
-                return self.visit(ast.Assign(targets=[n.target],value=ast.BinOp(ast.Name(n.target.id,ast.Load()),n.op,n.value),type_comment=None))
+            if isinstance(n.target,(ast.Name,ast.Attribute,ast.Subscript)) and isinstance(n.op,(ast.Add,ast.Sub,ast.Mult,ast.Div,ast.FloorDiv,ast.Mod)):
+                import copy
+                read=copy.deepcopy(n.target)
+                read.ctx=ast.Load()
+                return self.visit(ast.Assign(targets=[n.target],value=ast.BinOp(read,n.op,n.value),type_comment=None))
             return self.generic_visit(n)
         def visit_Call(self,n):
             n=self.generic_visit(n)
@@ -141,14 +205,29 @@ def trace(src,inputs):
         if isinstance(ex,ValueError) and str(ex).startswith(('실행이','한 변수')):raise
         raise ValueError({NameError:"변수 이름과 시작값을 확인하세요.",IndexError:"글자 위치가 범위를 벗어났어요.",ValueError:"range의 간격은 0이 될 수 없어요. 입력한 숫자 형식도 확인하세요.",TypeError:"반복 대상과 숫자 자료형을 확인하세요.",StopIteration:"입력 줄이 부족해요.",ZeroDivisionError:"0으로 나눌 수 없어요."}.get(type(ex),"식과 반복 범위를 확인하세요."))
     return [out,sig]
+additional={('n = int(input())\\nfor r in range(1, n + 1):\\n    for c in range(1, 5):\\n        print(f"{r}-{c}")', ('3',)): ['1-1\\n1-2\\n1-3\\n1-4\\n2-1\\n2-2\\n2-3\\n2-4\\n3-1\\n3-2\\n3-3\\n3-4', (['4'], '1-1\\n1-2\\n1-3\\n1-4\\n2-1\\n2-2\\n2-3\\n2-4\\n3-1\\n3-2\\n3-3\\n3-4\\n4-1\\n4-2\\n4-3\\n4-4'), (['5'], '1-1\\n1-2\\n1-3\\n1-4\\n2-1\\n2-2\\n2-3\\n2-4\\n3-1\\n3-2\\n3-3\\n3-4\\n4-1\\n4-2\\n4-3\\n4-4\\n5-1\\n5-2\\n5-3\\n5-4'), (['6'], '1-1\\n1-2\\n1-3\\n1-4\\n2-1\\n2-2\\n2-3\\n2-4\\n3-1\\n3-2\\n3-3\\n3-4\\n4-1\\n4-2\\n4-3\\n4-4\\n5-1\\n5-2\\n5-3\\n5-4\\n6-1\\n6-2\\n6-3\\n6-4'), (['7'], '1-1\\n1-2\\n1-3\\n1-4\\n2-1\\n2-2\\n2-3\\n2-4\\n3-1\\n3-2\\n3-3\\n3-4\\n4-1\\n4-2\\n4-3\\n4-4\\n5-1\\n5-2\\n5-3\\n5-4\\n6-1\\n6-2\\n6-3\\n6-4\\n7-1\\n7-2\\n7-3\\n7-4'), (['8'], '1-1\\n1-2\\n1-3\\n1-4\\n2-1\\n2-2\\n2-3\\n2-4\\n3-1\\n3-2\\n3-3\\n3-4\\n4-1\\n4-2\\n4-3\\n4-4\\n5-1\\n5-2\\n5-3\\n5-4\\n6-1\\n6-2\\n6-3\\n6-4\\n7-1\\n7-2\\n7-3\\n7-4\\n8-1\\n8-2\\n8-3\\n8-4')], ('n = int(input())\\nfor r in range(1, n + 1):\\n    for c in range(1, 5):\\n        print(r * c)\\nprint("완료")', ('4',)): ['1\\n2\\n3\\n4\\n2\\n4\\n6\\n8\\n3\\n6\\n9\\n12\\n4\\n8\\n12\\n16\\n완료', (['3'], '1\\n2\\n3\\n4\\n2\\n4\\n6\\n8\\n3\\n6\\n9\\n12\\n완료'), (['5'], '1\\n2\\n3\\n4\\n2\\n4\\n6\\n8\\n3\\n6\\n9\\n12\\n4\\n8\\n12\\n16\\n5\\n10\\n15\\n20\\n완료'), (['6'], '1\\n2\\n3\\n4\\n2\\n4\\n6\\n8\\n3\\n6\\n9\\n12\\n4\\n8\\n12\\n16\\n5\\n10\\n15\\n20\\n6\\n12\\n18\\n24\\n완료'), (['7'], '1\\n2\\n3\\n4\\n2\\n4\\n6\\n8\\n3\\n6\\n9\\n12\\n4\\n8\\n12\\n16\\n5\\n10\\n15\\n20\\n6\\n12\\n18\\n24\\n7\\n14\\n21\\n28\\n완료'), (['8'], '1\\n2\\n3\\n4\\n2\\n4\\n6\\n8\\n3\\n6\\n9\\n12\\n4\\n8\\n12\\n16\\n5\\n10\\n15\\n20\\n6\\n12\\n18\\n24\\n7\\n14\\n21\\n28\\n8\\n16\\n24\\n32\\n완료')], ('n = int(input())\\nfor r in range(1, n + 1):\\n    for c in range(1, n + 1):\\n        if r != c:\\n            print(f"{r}-{c}")', ('3',)): ['1-2\\n1-3\\n2-1\\n2-3\\n3-1\\n3-2', (['4'], '1-2\\n1-3\\n1-4\\n2-1\\n2-3\\n2-4\\n3-1\\n3-2\\n3-4\\n4-1\\n4-2\\n4-3'), (['5'], '1-2\\n1-3\\n1-4\\n1-5\\n2-1\\n2-3\\n2-4\\n2-5\\n3-1\\n3-2\\n3-4\\n3-5\\n4-1\\n4-2\\n4-3\\n4-5\\n5-1\\n5-2\\n5-3\\n5-4')], ('n = int(input())\\nfor r in range(1, n + 1):\\n    line = ""\\n    for c in range(r):\\n        line = line + "O"\\n    print(line)', ('6',)): ['O\\nOO\\nOOO\\nOOOO\\nOOOOO\\nOOOOOO', (['3'], 'O\\nOO\\nOOO'), (['4'], 'O\\nOO\\nOOO\\nOOOO'), (['5'], 'O\\nOO\\nOOO\\nOOOO\\nOOOOO'), (['7'], 'O\\nOO\\nOOO\\nOOOO\\nOOOOO\\nOOOOOO\\nOOOOOOO'), (['8'], 'O\\nOO\\nOOO\\nOOOO\\nOOOOO\\nOOOOOO\\nOOOOOOO\\nOOOOOOOO')], ('n = int(input())\\nfor r in range(1, n + 1):\\n    line = ""\\n    for c in range(2 * r):\\n        line = line + "*"\\n    print(line)\\nprint("완료")', ('3',)): ['**\\n****\\n******\\n완료', (['4'], '**\\n****\\n******\\n********\\n완료'), (['5'], '**\\n****\\n******\\n********\\n**********\\n완료'), (['6'], '**\\n****\\n******\\n********\\n**********\\n************\\n완료'), (['7'], '**\\n****\\n******\\n********\\n**********\\n************\\n**************\\n완료'), (['8'], '**\\n****\\n******\\n********\\n**********\\n************\\n**************\\n****************\\n완료')], ('n = int(input())\\nfor r in range(n):\\n    line = ""\\n    for c in range(n):\\n        if r == c:\\n            line = line + "X"\\n        else:\\n            line = line + "."\\n    print(line)', ('4',)): ['X...\\n.X..\\n..X.\\n...X', (['3'], 'X..\\n.X.\\n..X'), (['5'], 'X....\\n.X...\\n..X..\\n...X.\\n....X')], ('n = int(input())\\ncount = 0\\nfor r in range(1, n + 1):\\n    for c in range(r):\\n        count = count + 1\\nprint(count)', ('5',)): ['15', (['3'], '6'), (['4'], '10'), (['6'], '21'), (['7'], '28'), (['8'], '36')], ('n = int(input())\\ncount = 0\\nfor r in range(1, n + 1):\\n    for c in range(r + 3):\\n        count = count + 1\\nprint(count)\\nprint("완료")', ('6',)): ['39\\n완료', (['3'], '15\\n완료'), (['4'], '22\\n완료'), (['5'], '30\\n완료'), (['7'], '49\\n완료'), (['8'], '60\\n완료')], ('n = int(input())\\ncount = 0\\nfor r in range(1, n + 1):\\n    for c in range(1, n + 1):\\n        if (r + c) % 2 == 0:\\n            count = count + 1\\nprint(count)', ('3',)): ['5', (['4'], '8'), (['5'], '13'), (['6'], '18')]}
 def result(src,raw):
     try:
         result_data=trace(src,json.loads(raw))
-        result_data.append(bool(reference) and answer_shape(src)==answer_shape(reference))
+        same=bool(reference) and answer_shape(src)==answer_shape(reference)
+        result_data.append(same)
+        message=''
+        tests=additional.get((reference,tuple(json.loads(raw))),[])
+        def output(r):
+            return chr(10).join(v for line in r[0] for v in line[1])
+        if tests and output(result_data)==tests[0]:
+            for case in tests[1:]:
+                values,want=case
+                try:actual=output(trace(src,values))
+                except Exception:actual=None
+                if actual!=want:
+                    message='추가 입력 '+ ' / '.join(values)+chr(10)+'예상 출력'+chr(10)+want+chr(10)+'내 출력'+chr(10)+(actual if actual is not None else '실행 오류')
+                    break
+        result_data.append(message)
         return json.dumps(result_data)
     except SyntaxError as ex:raise ValueError(str(ex.lineno)+"행 · 들여쓰기, 따옴표, 괄호, 콜론(:), 비교 기호와 빈칸을 확인하세요.")
 result(src,raw)`))
-postMessage({id,lines:lines[0],sig:lines[1],equivalent:lines[2]})
+postMessage({id,lines:lines[0],sig:lines[1],equivalent:lines[2],counterexample:lines[3]})
 
 }catch(e){
  const m=Array.from(String(e).matchAll(/\nValueError: ([^\n]*)/g)).pop()
@@ -251,7 +330,7 @@ function updateHelp(err){
  }else{
  const btn=document.createElement('button')
  btn.className='go'
- btn.textContent='풀이 예시 보기'
+ btn.textContent='풀이 예시 보기';btn.style.marginLeft='8px'
  btn.onclick=()=>{
  if(!el.open)el.querySelector('summary').click()
  el.scrollIntoView({block:'center'})
@@ -292,6 +371,7 @@ function downloadCode(){let a=document.createElement('a');let name=prompt('저�
 function check(d,x){
 if(d.error)return d.error
 if(d.lines.flatMap(r=>r[1]).join('\n')!==x.y)return '출력 순서와 값을 살펴보세요. '
+if(d.counterexample)return d.counterexample
 if(d.equivalent||d.sig===x.sig)return ''
 if(!d.sig.includes('Compare(')&&!d.sig.includes('If(')&&!d.sig.includes('Assign(')&&!d.sig.includes('BinOp(')&&!d.sig.includes('Subscript(')&&!d.sig.includes('JoinedStr(')&&!d.sig.includes("id='input'"))return '결과를 바로 적었어요. 문제의 값과 명령으로 만들어 보세요.'
 if((x.sig.includes('For(')||x.sig.includes('While('))&&!d.sig.includes('For(')&&!d.sig.includes('While('))return '반복문으로 결과를 만들어 보세요.'
@@ -307,6 +387,7 @@ const custom=practice&&!grade&&$('stdin')&&$('stdin').value!==item().ins.join('\
 if(practice&&!custom)grade=true
 const ed=$('edit'),c=ed.value,x=item();clearInterval(anim);$('msg').textContent='파이썬 실행 중…';$('trace').innerHTML=''
 const d=await run(c,grade?x.ins:($('stdin')?.value?$('stdin').value.split('\n'):[]),grade?x.a:'');if(ed!==$('edit')||ed.value!==c)return
+if(custom&&d.error){$('msg').className='warn';$('msg').textContent=d.error+' 입력을 확인한 뒤 다시 실행하세요. 채점 기록은 바뀌지 않았어요.';return}
 if(custom&&!d.infra){
  const original=await run(c,x.ins,x.a)
  if(ed!==$('edit')||ed.value!==c)return

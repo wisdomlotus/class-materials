@@ -183,7 +183,7 @@ function updateHelp(err){
  }else{
  const btn=document.createElement('button')
  btn.className='go'
- btn.textContent='풀이 예시 보기'
+ btn.textContent='풀이 예시 보기';btn.style.marginLeft='8px'
  btn.onclick=()=>{
  if(!el.open)el.querySelector('summary').click()
  el.scrollIntoView({block:'center'})
@@ -229,7 +229,7 @@ for(let n=0;n<want.length;n++)if(want[n]!==got[n])return (n+1)+'번째 줄을 �
 if(x.sig)for(let i=0;i<want.length;i++){
 const [ops,nums]=d.lines[i][2],[expected,values]=x.sig[i]
 if(expected.length&&!ops.length)return (i+1)+'행은 결과만 적었어요. 문제의 수로 계산식을 만드세요.'
-const norm=a=>a.map(o=>o==='Sub'?'Add':o).sort().join()
+const norm=a=>[...a].sort().join()
 if(nums.join()!==values.join()||norm(ops)!==norm(expected))return (i+1)+'행은 출력이 맞아요. 풀이에 사용한 수와 연산은 선생님 확인이 필요합니다.'}
 return ''
 }
