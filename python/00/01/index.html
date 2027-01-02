@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VS Code로 파이썬 연습하기 | 인코딩플러스</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#191f28;font:16px/1.65 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}header{background:white;border-bottom:1px solid #e5e8eb;position:sticky;top:0;z-index:1}header div,main{max-width:1180px;margin:auto;padding:16px 24px}header div,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header b{margin-right:auto}main{display:grid;grid-template-columns:236px 1fr;gap:24px;padding-top:32px}article,aside{min-width:0}aside{position:sticky;top:96px;align-self:start}section{background:white;padding:24px;border-radius:10px;border:1px solid #e5e8eb;margin-bottom:16px}h1,h2,p{margin:0 0 12px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px}small,p{color:#4e5968}label,b,summary{font-weight:700}button,select,input{font:inherit;border:0;border-radius:12px;background:#e8f3ff;color:#1b64da;padding:8px 14px;font-weight:600;cursor:pointer}button:hover{filter:brightness(.96)}button.on,.go{background:#3182f6;color:white}aside button{background:transparent;color:#4e5968;width:100%;text-align:left;margin-bottom:4px}aside small{display:block;margin:16px 12px}progress{accent-color:#3182f6;width:115px}pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f4f6;font:16px/1.75 Menlo,monospace;padding:16px;border:0;border-radius:12px;width:100%;margin:8px 0 16px}textarea{background:#191f28;color:white;min-height:156px;resize:vertical;tab-size:4}summary{cursor:pointer;color:#1b64da}details{padding:12px 0;border-top:1px solid #e5e8eb}.pill,mark{background:#e8f3ff;color:#1b64da;border-radius:8px;padding:4px 8px;font-size:14px;font-weight:700}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cols>*{min-width:0}.warn{color:#e42939}#msg{white-space:pre-wrap;margin-top:12px}#nav{margin-bottom:16px}#task{white-space:pre-wrap}#clock{font-variant-numeric:tabular-nums}button:disabled{opacity:.5}footer{font-size:14px;color:#4e5968;padding:8px} @media(max-width:800px){main,.cols{display:block}main,header div{padding:12px}aside{position:static}aside button{width:auto}section{padding:16px}header progress{display:none}h1{font-size:24px}}
+
+:root{--sea:#086f67;--deep:#203547;--soft:#eaf5f2}
+body{background:#f2f6f5;color:var(--deep);line-height:1.8}
+header{z-index:5}header div,main{max-width:1104px}header div{padding-block:12px}header b:first-child{color:var(--sea);font-size:14px;letter-spacing:1px}#clock{margin:0}
+progress{accent-color:var(--sea)}button,select,input,.pill,mark{background:var(--soft);color:var(--sea);border-radius:10px}button.on,.go{background:var(--sea)}summary,.num,.kicker{color:var(--sea)}
+section{padding:32px;margin-bottom:24px}h1,h2{line-height:1.4;text-wrap:balance}h2{font-size:24px;margin:12px 0 20px}p{margin-bottom:20px}
+textarea,pre{background:#152c39;color:#f2f6f5;border-radius:10px;line-height:1.8}
+#app label+pre,#app #out{background:var(--soft);color:var(--deep)}
+.study main{display:block;padding-top:24px;max-width:1008px}
+.study #side{display:flex;gap:8px;align-items:center;overflow:auto;position:static;padding:0 0 8px;scrollbar-width:thin}
+.study #side button{width:auto;white-space:nowrap;margin:0;font-size:15px}
+.study #side button:last-child{margin-left:auto;background:white;color:var(--sea);border:1px solid #e5e8eb}
+.study #side:empty{display:none}
+.guide{display:flex;gap:20px;overflow:auto;white-space:nowrap;max-width:100%;scrollbar-width:thin}
+.guide button{background:transparent;padding:0;color:var(--sea);font-size:15px}.guide a{color:var(--deep);font-size:15px;text-decoration:none;font-weight:600}
+.guide a:hover{text-decoration:underline}
+html{scroll-padding-top:112px}
+.hero{padding:40px 8px 24px}.hero h1{font-size:clamp(32px,4vw,48px);margin:12px 0 16px;letter-spacing:-.045em}.hero p{font-size:19px;max-width:760px}
+.kicker,.num{font-weight:700;font-size:15px;letter-spacing:.04em}.num{margin-right:16px}
+.read section{padding:36px 40px;font-size:18px;line-height:1.9}.read h2{margin-top:0;font-size:26px}
+.flow{display:flex;align-items:center;gap:12px;margin:24px 0;color:var(--sea)}.flow b{flex:1;background:var(--soft);text-align:center;padding:12px 8px;border-radius:10px}
+.sample{border-radius:10px;overflow:hidden;background:#152c39;color:white;margin-bottom:24px}.sample pre{margin:0;padding:20px}.codehead{display:flex;align-items:center;justify-content:space-between;background:#213d4c;padding:8px 16px;font-weight:600;font-size:14px;min-height:52px}.codehead button{padding:4px 12px;color:white;background:#405968}
+.result{background:var(--soft)}.result .codehead{background:var(--sea)}.result pre{background:transparent;color:var(--deep)}
+.note{background:var(--soft);border-left:4px solid var(--sea);padding:16px 20px;margin:20px 0;border-radius:0 10px 10px 0}.caution{background:#fff7e7;border-color:#c17612}
+.read details{padding:16px 0}.read summary{margin-bottom:8px}.read mark{font:600 16px Menlo,monospace}
+#nav{gap:8px}#nav button{min-width:44px}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #3182f6;outline-offset:2px}
+@media(max-width:800px){header div{gap:4px 12px}header b:first-child{font-size:12px}#status{font-size:13px}.guide{width:100%;gap:16px}.guide a{font-size:14px}.study main{padding:12px}.hero{padding:24px 4px 12px}.hero p{font-size:17px}section,.read section{padding:20px 16px;font-size:16px}.read h2,h2{font-size:21px}.flow{flex-direction:column;gap:4px}.flow b{width:100%}.flow span{transform:rotate(90deg)}.sample{margin-bottom:16px}button{padding:8px 12px}.study #side button{font-size:14px}.read mark{font-size:14px}html{scroll-padding-top:132px}}
+@media(max-width:760px){.study #side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.study #side button{margin:0!important;width:100%;padding:8px 4px;text-align:center;white-space:normal;font-size:13px}}
+#helpBox{margin:16px 0}#helpBox details[open]{background:#e8f3ff;padding:12px 16px;border-radius:12px}#helpBox details pre{white-space:pre-wrap;color:#191f28;background:transparent;padding:0;margin:8px 0;font:inherit}#helpBox p{font-size:14px;margin:8px 0}
+body{overflow-wrap:anywhere}a{color:var(--sea)}.link{display:inline-block;text-decoration:none;padding:8px 16px;background:var(--sea);color:white;border-radius:10px;font-weight:600}
+label{display:flex;gap:8px;align-items:flex-start;border-top:1px solid #e5e8eb;padding-top:16px;margin-top:16px;cursor:pointer}
+input{width:20px;height:20px;flex:none;margin:6px 0;accent-color:var(--sea)}
+code{font:600 16px Menlo,monospace;background:var(--soft);color:var(--sea);padding:4px 8px;border-radius:8px}
+ol{padding-left:24px}li{margin-bottom:8px}
+body[data-os=w] .m,body[data-os=m] .w{display:none}
+#side button[aria-pressed=true]{background:var(--sea);color:white}
+#side a{margin-left:auto;font-weight:600;font-size:15px;text-align:right}
+.guide a:hover,#side a:hover{text-decoration:underline}
+@media(max-width:760px){#side a{display:none}.guide{justify-content:space-between;gap:4px}.guide a{font-size:13px}html{scroll-padding-top:132px}}
+@media print{header{position:static}section{break-inside:avoid}.link:after{content:" " attr(href)}.link{color:black;background:white}}
+
+#side a{padding:8px 16px;background:white;border:1px solid #e5e8eb;border-radius:10px;text-decoration:none}
+.guide a:last-child{color:var(--sea)}
+.flow a{color:inherit;text-decoration:none;display:block}
+.flow a:hover{text-decoration:underline}
+.link{font-size:16px;margin-bottom:8px}
+.link:hover,#side a:hover{filter:brightness(.96)}
+.read label{color:var(--sea);font-size:16px}
+.read section>div[style] a{font-weight:600;text-decoration:none;font-size:16px}
+.read section>div[style] a:hover{text-decoration:underline}
+.read li::marker{color:var(--sea);font-weight:700}
+.read li{padding-left:4px}
+.read .bar{gap:16px; font-size:16px}
+</style>
+<body class="study" data-os="w">
+<header><div><b>IN-CODING · PYTHON LAB</b><output id="status" aria-live="polite"></output><progress max="4" value="0" aria-label="완료한 단계"></progress>
+<nav class="guide" aria-label="학습 단계"><a href="#intro">미리 읽기</a><a href="#step1">설치하기</a><a href="#step4">파일 준비</a><a href="#help">도움말</a></nav></div></header>
+<main><aside id="side" aria-label="운영체제 선택"><button aria-pressed="true">Windows</button><button aria-pressed="false">macOS</button><a href="#again">다음 연습</a></aside>
+<article id="app" class="read"><div class="hero" id="intro"><div class="kicker">수업 준비　/　00　파이썬 연습 환경　·　미리 읽기</div>
+<h1>VS Code에서 파이썬을 어떻게 시작할까요?</h1>
+<p>교재의 실습은 교재에서 진행해요. 그 밖의 연습은 내 컴퓨터에 파일로 저장하고 VS Code에서 실행해요.</p>
+</div>
+<section><h2><span class="num">00</span>오늘 배울 내용</h2><div class="note"><b>목표　</b>VS Code와 Python을 설치하고 <code>hello.py</code> 파일에서 사용할 인터프리터를 선택해요.</div>
+<p>위에서 Windows와 macOS 중 내 컴퓨터에 맞는 버튼을 누르세요. 이미 설치한 단계는 결과만 확인하고 체크해도 돼요. 설치 권한이 필요하면 선생님이나 보호자에게 도움을 요청하세요.</p>
+<div class="flow"><b><a href="#step1">VS Code 설치</a></b><span>→</span><b><a href="#step2">Python 설치</a></b><span>→</span><b><a href="#step3">확장 설치</a></b><span>→</span><b><a href="#step4">파일 준비</a></b></div></section>
+<section id="step1"><h2><span class="num">01</span>VS Code를 설치해요</h2>
+<a class="link" href="https://code.visualstudio.com/download">VS Code 공식 다운로드 →</a>
+<ol class="w"><li>Windows 아래에서 <b>User Installer</b>를 찾으세요. 설정 → 시스템 → 정보 → 시스템 종류에서 x64이면 <b>x64</b>, ARM이면 <b>Arm64</b>를 선택해요.</li><li>다운로드 폴더에서 <code>VSCodeUserSetup</code>으로 시작하는 파일을 열어요. 이용 약관을 확인하고 다음 → 설치 → 완료를 눌러요.</li><li>시작 메뉴에서 <b>Visual Studio Code</b>를 찾아 열어요.</li></ol>
+<ol class="m"><li>Mac 아래에서 <b>Universal</b>을 선택해요.</li><li>다운로드한 파일을 열어요. .dmg 파일이면 열린 창에서, .zip 파일이면 압축을 푼 뒤에 <b>Visual Studio Code</b> 앱을 응용 프로그램 폴더로 옮겨요.</li><li>응용 프로그램에서 <b>Visual Studio Code</b>를 열어요.</li></ol>
+<label><input type="checkbox">VS Code 창 왼쪽에 아이콘이 보여요.</label><div style="margin-top:16px"><a href="#step2">Python 설치로 이동 →</a></div></section>
+<section id="step2"><h2><span class="num">02</span>Python 3를 설치해요</h2>
+<p>터미널은 명령을 입력하고 결과를 보는 창이에요.</p>
+<div class="w"><a class="link" href="https://www.python.org/downloads/windows/">Windows용 Python 다운로드 →</a>
+<ol><li><b>Stable Releases</b>에서 <b>Python 3.14</b>로 시작하는 항목 중 가장 위에 있는 버전을 찾으세요.</li>
+<li>01에서 확인한 시스템 종류가 x64이면 <b>Windows installer (64-bit)</b>, ARM이면 <b>Windows installer (ARM64)</b>를 눌러요.</li>
+<li>다운로드 폴더에서 방금 받은 <b>python-3.14</b>로 시작하는 <code>.exe</code> 파일을 열어요.</li>
+<li>설치 창 아래의 <b>Add python.exe to PATH</b>에 체크하세요. 이렇게 하면 터미널에서 Python을 찾을 수 있어요.</li>
+<li><b>Install Now</b>를 누르고 <b>Setup was successful</b>이 나오면 <b>Close</b>를 눌러요.</li></ol>
+<div class="note"><b>설치 확인</b>　시작 메뉴에서 PowerShell을 새로 열고 아래 명령을 입력한 뒤 Enter를 누르세요.</div><pre>python --version</pre>
+<p><b>Python 3.14</b>로 시작하는 버전이 나오면 설치가 끝났어요.</p></div>
+<div class="m"><p>Command + Space를 누르고 <b>터미널</b>을 검색해서 여세요. 아래 명령을 입력하고 Return을 눌러요.</p><pre>python3 --version</pre>
+<p>이미 python.org에서 설치했고 <b>Python 3.</b>으로 시작하는 버전이 나오면 03으로 넘어가세요. 개발자 도구 설치 창이 뜨면 취소하세요.</p>
+<a class="link" href="https://www.python.org/downloads/macos/">Mac용 Python 다운로드 →</a>
+<ol><li>Stable Releases에서 최신 Python 3의 <b>macOS 64-bit universal2 installer</b>를 선택하세요.</li><li>받은 <code>.pkg</code> 파일을 열고 계속 → 약관 확인 및 동의 → 설치를 진행해요.</li><li>터미널을 새로 열고 <code>python3 --version</code>을 다시 실행하세요.</li></ol></div>
+<label><input type="checkbox">터미널에 Python 3으로 시작하는 버전이 나와요.</label><div style="margin-top:16px"><a href="#step3">확장 설치로 이동 →</a></div></section>
+<section id="step3"><h2><span class="num">03</span>Python과 Python Extension Pack을 설치해요</h2>
+<p>확장은 VS Code에 기능을 더해 줘요. Python 확장을 설치하면 편집기에서 파이썬 파일을 바로 실행할 수 있어요.</p>
+<ol><li>VS Code를 완전히 종료한 뒤 다시 열어요. 왼쪽의 네모 블록 모양 <b>확장(Extensions)</b>을 누르세요. 단축키는 <b class="w">Ctrl + Shift + X</b><b class="m">Command + Shift + X</b>예요.</li>
+<li>확장 검색창에 아래 단어를 입력하세요.<pre>python</pre></li>
+<li>검색 결과에서 <b>Python</b>을 선택해요. 게시자가 <b>Microsoft</b>인지 확인하고 <b>설치(Install)</b>를 누르세요.</li>
+<li>같은 검색 결과에서 아래로 내려가 <b>Python Extension Pack</b>을 찾으세요. 게시자가 <b>Don Jayamanne</b>인지 확인하고 <b>설치(Install)</b>를 누르세요.</li></ol>
+<div class="note"><b>확장 팩이란?</b>　여러 확장을 한 번에 설치할 수 있도록 묶어 놓은 거예요. 설치 목록에 다른 확장도 함께 생길 수 있어요.</div>
+<p>검색 결과에서 찾기 어려우면 아래 링크로 이름과 게시자를 확인하세요.</p>
+<div class="bar"><a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python">Python →</a>　<a href="https://marketplace.visualstudio.com/items?itemName=donjayamanne.python-extension-pack">Python Extension Pack →</a></div>
+<label><input type="checkbox">Python과 Python Extension Pack을 각각 눌러 두 곳 모두 제거(Uninstall) 버튼이 보이는지 확인했어요.</label><div style="margin-top:16px"><a href="#step4">파일 준비로 이동 →</a></div></section>
+<section id="step4"><h2><span class="num">04</span>첫 파일과 실행할 Python을 정해요</h2>
+<ol><li>VS Code의 <b>파일(File) → 폴더 열기(Open Folder)</b>를 누르세요. 문서 안에 <code>python-practice</code> 폴더를 새로 만들어 여세요. 신뢰 여부는 방금 직접 만든 빈 폴더인지 확인한 뒤 허용하세요.</li>
+<li>왼쪽 탐색기에서 폴더 이름 옆의 <b>새 파일(New File)</b>을 눌러 <code>hello.py</code>를 입력하고 Enter를 누르세요. 끝의 <b>.py</b>는 파이썬 파일이라는 표시예요.</li>
+<li><b class="w">Ctrl + Shift + P</b><b class="m">Command + Shift + P</b>로 명령 팔레트를 열고 <b>Python: Select Interpreter</b>를 찾아 누르세요.</li>
+<li>인터프리터는 코드를 읽고 실행하는 프로그램이에요. 02에서 확인한 버전과 같은 Python 3을 선택하세요.<span class="m"> 여러 개라면 python.org에서 설치한 버전을 선택해요. 경로에 <code>Python.framework</code>가 있는지 찾아보세요.</span></li></ol>
+<label><input type="checkbox">hello.py를 열었고 아래 상태 표시줄에 Python 버전이 보여요.</label><div style="margin-top:16px"><a href="#again">다음 연습으로 이동 →</a></div></section>
+<section id="again"><h2>다음 연습을 시작할 때</h2><p>VS Code에서 <b>파일 → 최근 항목 열기</b>로 <code>python-practice</code>를 여세요. 새 문제는 <code>practice01.py</code>, <code>practice02.py</code>처럼 파일을 나눠요. 이어서 풀 때는 왼쪽에서 기존 파일을 클릭하세요.</p><p class="note">문제 파일 열기 → 코드 작성 → 저장 → Run Python File → 결과 비교</p></section>
+<section id="help"><h2>어디에서 막혔나요?</h2>
+<details><summary>Python 버전이 나오지 않아요.</summary><p>설치가 끝났는지 확인하고 터미널을 완전히 닫았다가 다시 여세요. <span class="w">Windows에서는 <code>py --version</code>도 확인하세요.</span><span class="m">Mac에서는 python 뒤에 숫자 3을 붙여 <code>python3 --version</code>을 입력하세요.</span> 계속 실패하면 오류 문구를 선생님께 보여 주세요.</p></details>
+<details><summary>인터프리터 목록이 비어 있어요.</summary><p>02에서 버전을 다시 확인하세요. VS Code를 종료하고 다시 열어 03의 확장이 켜져 있는지 확인한 뒤 04의 명령을 다시 실행하세요.</p></details>
+<details><summary>오른쪽 위에 실행 버튼이 없어요.</summary><p>파일 이름이 hello.py.txt로 끝나면 이름을 hello.py로 바꾸세요. Python 확장이 켜져 있다면 코드 위에서 마우스 오른쪽 버튼을 눌러 Run Python → Run Python File in Terminal을 선택하세요.</p></details>
+<details><summary>결과가 바뀌지 않거나 SyntaxError가 떠요.</summary><p>열린 파일 이름과 저장 여부를 확인하세요. SyntaxError는 파이썬이 코드의 모양을 읽지 못했다는 뜻이에요. print는 소문자로 쓰고 여는 괄호와 닫는 괄호, 곧은 큰따옴표 두 개가 있는지 살펴보세요.</p></details></section>
+<footer>체크한 내용은 이 창을 새로 고치면 초기화돼요. 작성한 .py 파일은 컴퓨터에 남아요.<p><a href="https://code.visualstudio.com/docs/python/python-tutorial">VS Code 공식 Python 안내</a>　<a href="https://docs.python.org/3/using/windows.html">Windows 설치 안내</a></p><p>인코딩플러스　·　브랜드 지침 2026-07-16</p></footer>
+</article></main><script>
+const buttons=[...document.querySelectorAll('button')],checks=[...document.querySelectorAll('input')],state={w:[],m:[]};
+function update(){const os=document.body.dataset.os;state[os]=checks.map(c=>c.checked);const n=state[os].filter(Boolean).length;document.querySelector('progress').value=n;document.querySelector('output').textContent=n===4?'4 / 4 준비 완료':n+' / 4 완료'}
+buttons.forEach((b,i)=>b.onclick=()=>{const os=i?'m':'w';document.body.dataset.os=os;buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));checks.forEach((c,j)=>c.checked=!!state[os][j]);update()});
+checks.forEach(c=>c.onchange=update);document.querySelectorAll('a[href^=https]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});update()
+</script></body></html>
